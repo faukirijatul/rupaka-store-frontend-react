@@ -1,0 +1,17 @@
+# Rupaka — storefront robots policy
+# https://tokobaju-nine.vercel.app
+
+User-agent: *
+Allow: /
+
+# Authenticated / transactional routes carry no indexable content
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /place-order
+Disallow: /success
+Disallow: /profile
+Disallow: /login
+Disallow: /register
+
+Sitemap: https://tokobaju-nine.vercel.app/sitemap.xml

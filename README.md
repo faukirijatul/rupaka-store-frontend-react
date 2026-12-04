@@ -1,75 +1,696 @@
-# TokoBaju - Fullstack E-commerce Application
+# Rupaka Storefront — React · TypeScript · Redux Toolkit
 
-TokoBaju is a fullstack e-commerce application that allows users to browse, purchase, and manage clothing orders online. This application includes an interactive frontend and a robust backend to handle authentication, product management, shopping cart, and order processing.
+Customer-facing and admin frontend for **Rupaka**, an online clothing store. The application covers
+product discovery, a server-backed cart with guest fallback, profile management, checkout with Cash
+on Delivery or Stripe, customer order history, and a full admin console for products and orders.
 
-## Demo
-- **Frontend Demo**: [https://tokobaju-nine.vercel.app/](https://tokobaju-nine.vercel.app/)
-- **Backend Repository**: [https://github.com/faukirijatul/ecommerce-backend-express.git](https://github.com/faukirijatul/ecommerce-backend-express.git)
+| | |
+|---|---|
+| **Framework** | React 19 + TypeScript 5.6 |
+| **Build tool** | Vite 6 |
+| **Routing** | React Router 7 (`BrowserRouter`) |
+| **State** | Redux Toolkit 2 + React Redux 9, plus one React Context for shop-wide UI values |
+| **Styling** | Tailwind CSS 3 |
+| **HTTP** | Axios with `withCredentials` |
+| **Tests** | Vitest 3 + Testing Library + jsdom |
+| **Dev server** | `http://localhost:5173` |
 
-## Tech Stack
+Related: [Backend repository](https://github.com/faukirijatul/ecommerce-backend-express) ·
+[Live demo](https://tokobaju-nine.vercel.app)
 
-### Frontend
-The frontend is built with modern technologies to provide a responsive and interactive user experience.
+---
 
-- **Dependencies**:
-  - `@reduxjs/toolkit`: "^2.6.1" - State management with Redux Toolkit
-  - `axios`: "^1.8.4" - HTTP client for backend communication
-  - `date-fns`: "^4.1.0" - Utility for date manipulation and formatting
-  - `react`: "^19.0.0" - Core library for building UI
-  - `react-dom`: "^19.0.0" - DOM rendering for React
-  - `react-icons`: "^5.5.0" - Collection of icons for UI
-  - `react-redux`: "^9.2.0" - Redux integration with React
-  - `react-router-dom`: "^7.4.0" - Routing for application navigation
-  - `react-toastify`: "^11.0.5" - Toast notifications for user feedback
+## Table of contents
 
-- **Dev Dependencies**:
-  - `@eslint/js`: "^9.21.0" - Linting for JavaScript code
-  - `@types/react`: "^19.0.10" - Type definitions for React
-  - `@types/react-dom`: "^19.0.4" - Type definitions for React DOM
-  - `@vitejs/plugin-react`: "^4.3.4" - Vite plugin for React
-  - `autoprefixer`: "^10.4.21" - Adds vendor prefixes to CSS
-  - `eslint`: "^9.21.0" - Tool for code linting and formatting
-  - `eslint-plugin-react-hooks`: "^5.1.0" - Linting for React Hooks
-  - `eslint-plugin-react-refresh`: "^0.4.19" - Optimization for React Refresh
-  - `globals`: "^15.15.0" - Global definitions for ESLint
-  - `postcss`: "^8.5.3" - CSS processor
-  - `tailwindcss`: "^3.4.17" - Utility-first CSS framework
-  - `vite`: "^6.2.0" - Build tool and development server
+1. [Features](#features)
+2. [Tech stack](#tech-stack)
+3. [Architecture at a glance](#architecture-at-a-glance)
+4. [Project structure](#project-structure)
+5. [Getting started](#getting-started)
+6. [Environment variables](#environment-variables)
+7. [Available scripts](#available-scripts)
+8. [Routes](#routes)
+9. [State management](#state-management)
+10. [Cart and checkout flows](#cart-and-checkout-flows)
+11. [API integration and error handling](#api-integration-and-error-handling)
+12. [Styling and UI conventions](#styling-and-ui-conventions)
+13. [SEO and performance](#seo-and-performance)
+14. [Testing](#testing)
+15. [Build and deployment](#build-and-deployment)
+16. [Known limitations](#known-limitations)
+17. [Documentation index](#documentation-index)
 
-### Backend
-The backend is built with Express.js and MongoDB to handle business logic, authentication, and data storage.
+---
 
-- **Dependencies**:
-  - `bcrypt`: "^5.1.1" - Password hashing for security
-  - `cloudinary`: "^2.6.0" - Cloud image upload management
-  - `cookie-parser`: "^1.4.7" - Cookie parsing for authentication
-  - `cors`: "^2.8.5" - Enables Cross-Origin Resource Sharing
-  - `dotenv`: "^16.4.7" - Environment variable management
-  - `express`: "^4.21.2" - Web framework for Node.js
-  - `jsonwebtoken`: "^9.0.2" - JWT implementation for authentication
-  - `mongoose`: "^8.13.0" - ODM for MongoDB
-  - `morgan`: "^1.10.0" - HTTP request logging
-  - `multer`: "^1.4.5-lts.2" - Middleware for file uploads
-  - `stripe`: "^18.0.0" - Payment integration with Stripe
-  - `validator`: "^13.15.0" - Input data validation
+## Features
 
-## Key Features
-- **Authentication**: User registration, login, logout, and profile updates
-- **Product Management**: Display product listings with filtering and sorting
-- **Shopping Cart**: Add, edit, and remove items from the cart
-- **Orders**: Create orders (COD and Stripe), track status, and manage all orders (admin)
-- **Responsive UI**: Mobile-friendly design using Tailwind CSS
+- **Storefront** — hero, latest collection, best sellers, store policies, and a product page with a
+  gallery, per-size stock badges, quantity stepper and related products.
+- **Search and filtering** — a top search bar plus a collection page with multi-select category and
+  type filters, nine sort options, and server-side pagination. All filter state is mirrored in the
+  URL so views are shareable and survive reloads.
+- **Authentication** — login, registration with password confirmation, profile editing, cookie-based
+  sessions (no tokens in JS), and role-aware redirects.
+- **Guest cart** — visitors can add items before signing in; the cart is persisted in `localStorage`
+  and merged into the server cart immediately after login.
+- **Checkout** — delivery form with native validation, order summary, COD and Stripe flows, and a
+  `/success` page that verifies the Stripe payment and shows a verified/failed state.
+- **Order history** — customer timeline of orders with status colours, shipping details, totals and
+  per-item links back to the product page.
+- **Admin console** — protected `/admin` layout with sidebar navigation, order table with status
+  filters/sorting/pagination and inline status updates, plus product creation with drag-and-drop
+  image ordering and per-size quantities.
+- **UX polish** — Tailwind-based responsive layout, React Toastify notifications, skeleton loaders
+  for every async surface (collection, product, cart, orders), and explicit empty states when the API
+  returns no products (no `undefined.map` crashes).
+- **SEO** — static head tags (Open Graph, Twitter card, structured data), per-route metadata via
+  `SeoManager`, `robots.txt`, a sitemap, a web manifest and a branded 1200×630 social image.
+- **Load-time budget** — preloaded LCP image, route-level code splitting, Cloudinary delivery
+  transforms, lazy decoded images and immutable asset caching (Lighthouse 100/100/100/100 locally).
+- **Tests** — Vitest + Testing Library suite covering the API error helper, presentational components,
+  the cart reducer, route guards, SEO helpers, the image helper and the empty-list regression.
 
-## Running Locally
+## Tech stack
+
+### Runtime dependencies
+
+| Package | Version | Purpose |
+|---|---|---|
+| `react` / `react-dom` | ^19.0.0 | UI runtime |
+| `react-router-dom` | ^7.4.0 | Declarative routing, nested layouts, `useSearchParams` |
+| `@reduxjs/toolkit` | ^2.6.1 | Slices, `createAsyncThunk`, immutable reducers |
+| `react-redux` | ^9.2.0 | Typed `useSelector` / `useDispatch` bindings |
+| `axios` | ^1.8.4 | HTTP client with `withCredentials` for cookie auth |
+| `react-toastify` | ^11.0.5 | Success/error notifications |
+| `react-icons` | ^5.5.0 | Icon set used across the UI |
+| `date-fns` | ^4.1.0 | Order date formatting (`dd MMM yyyy, HH:mm`) |
+
+### Development dependencies
+
+| Package | Version | Purpose |
+|---|---|---|
+| `vite` / `@vitejs/plugin-react` | ^6.2.0 / ^4.3.4 | Dev server and production build |
+| `typescript` | ^5.6.3 | Type checking (`npm run typecheck`, `build`) |
+| `tailwindcss` / `postcss` / `autoprefixer` | ^3.4.17 | Utility-first styling pipeline |
+| `eslint` + plugins | ^9.21.0 | Linting (`eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`) |
+| `vitest` / `@vitest/coverage-v8` | ^3.0.8 | Test runner and coverage provider |
+| `@testing-library/react` / `jest-dom` / `user-event` | ^16.2.0 / ^6.6.3 / ^14.6.1 | Component testing utilities |
+| `jsdom` | ^26.0.0 | Browser-like DOM for tests |
+
+---
+
+## Architecture at a glance
+
+```text
+main.tsx
+ ├── Provider(store)                     Redux Toolkit store (user, product, cart, order)
+ ├── BrowserRouter                       React Router history
+ ├── ShopeContextProvider                context: currency, deliveryFee, search, cartData
+ │    └── App
+ │         ├── dispatches getUser() once on mount (session restore)
+ │         └── Routes
+ │              ├── "/" Layout           Navbar + SearchBar + <Outlet/> + Footer
+ │              │    ├── index           Home (Hero, LatestCollection, BestSeller, OurPolicy)
+ │              │    ├── collection      Collection (filters, sorting, pagination)
+ │              │    ├── product/:id     Product (gallery, size/quantity, add to cart)
+ │              │    ├── cart            Cart (server or local cart)
+ │              │    ├── place-order     PlaceOrder (delivery form + payment method)
+ │              │    ├── success         Success (Stripe verification)
+ │              │    ├── orders          Orders (customer history)
+ │              │    ├── profile         Profile (view/edit)
+ │              │    ├── login|register  AuthRoute wrapper (redirects when signed in)
+ │              │    └── *               NotFound
+ │              └── "/admin" AdminRoute → AdminLayout (navbar + sidebar)
+ │                   ├── orders          AllOrders (filters, status updates)
+ │                   ├── create[/:id]    CreateProduct
+ │                   ├── products        AllProducts → Collection
+ │                   ├── profile         Profile
+ │                   └── *               NotFound
+ └── ToastContainer                      global notifications
+```
+
+Design decisions:
+
+- **Two state layers.** Redux owns server-derived data and request status; the React context owns
+  small, UI-wide values (currency, delivery fee, search visibility) plus the derived `cartData`
+  reference, so leaf components avoid deep prop drilling.
+- **Thunks own the API.** Every request goes through a `createAsyncThunk` that rejects with
+  `getErrorMessage(...)`, so reducers always receive a string and toasts are dispatched from slice
+  `extraReducers`.
+- **Thin pages, reusable components.** Pages compose `Title`, `CartTotal`, skeletons and item cards;
+  page-specific table/form markup stays in the page.
+- **URL as the source of truth for filters.** `Collection` and `AllOrders` read filters from
+  `useSearchParams` and write them back with `navigate(..., { replace: true })`.
+
+## Project structure
+
+```text
+ecommerce-frontend-react/
+├── src/
+│   ├── main.tsx                    # Providers, router, toast container
+│   ├── App.tsx                     # Session restore + route table + guards
+│   ├── index.css                   # Tailwind layers and global styles
+│   ├── setupTests.ts               # Vitest setup (jest-dom matchers, cleanup)
+│   ├── types/index.ts              # Domain + Redux DTO types
+│   ├── components/
+│   │   ├── Navbar.tsx              # Desktop nav, cart badge, user menu, mobile drawer
+│   │   ├── SearchBar.tsx           # Toggleable search, syncs URL + context
+│   │   ├── Footer.tsx              # Newsletter + links
+│   │   ├── Hero.tsx                # Landing hero
+│   │   ├── LatestCollection.tsx    # 10 newest products (direct axios call)
+│   │   ├── BestSeller.tsx          # Top sold products (direct axios call)
+│   │   ├── RelatedProducts.tsx     # Same category/sub-category (direct axios call)
+│   │   ├── ProductItem.tsx         # Card + admin edit/delete affordances
+│   │   ├── CartTotal.tsx           # Subtotal, shipping, total
+│   │   ├── Title.tsx               # Two-tone section heading
+│   │   ├── Logo.tsx                # Brand mark + wordmark (header and footer)
+│   │   ├── Loading.tsx             # Full-screen spinner
+│   │   ├── LazyLoadingHome.tsx     # Inline spinner
+│   │   ├── CartSkeleton.tsx, ProductSkeleton.tsx,
+│   │   ├── ProductItemSkeleton.tsx, OrdersSkeleton.tsx
+│   │   └── admin/
+│   │       ├── AdminNavbar.tsx     # Admin header with user menu
+│   │       ├── AdminSidebar.tsx    # Orders / Create / Products navigation
+│   │       └── DeleteConfirmation.tsx
+│   ├── context/
+│   │   ├── ShopContext.tsx         # Context + useShopContext hook
+│   │   └── ShopeContextProvider.tsx# Provider, cart sync on login, getAmount()
+│   ├── lib/
+│   │   ├── apiError.ts             # getErrorMessage(error, fallback)
+│   │   ├── moveToTop.ts            # Smooth scroll to top
+│   │   └── routeProtector.tsx      # AdminRoute, AuthRoute
+│   ├── redux/
+│   │   ├── store.ts                # configureStore + RootState/AppDispatch
+│   │   ├── hooks.ts                # useAppDispatch, useAppSelector
+│   │   └── slices/
+│   │       ├── userSlice.ts
+│   │       ├── productSlice.ts
+│   │       ├── cartSlice.ts
+│   │       └── orderSlice.ts
+│   └── pages/
+│       ├── Login.tsx, Register.tsx
+│       ├── user/
+│       │   ├── Home.tsx, Collection.tsx, Product.tsx, Cart.tsx, PlaceOrder.tsx
+│       │   ├── Orders.tsx, Success.tsx, Profile.tsx
+│       │   ├── About.tsx, Contact.tsx, NotFound.tsx
+│       │   └── layout/Layout.tsx
+│       └── admin/
+│           ├── AllOrders.tsx, AllProducts.tsx, CreateProduct.tsx
+│           └── layout/AdminLayout.tsx
+├── docs/                           # Architecture, component catalogue, testing guide
+├── public/                         # Static, cacheable assets
+│   ├── favicon.svg, apple-touch-icon.png
+│   ├── robots.txt, sitemap.xml, site.webmanifest
+│   ├── brand/og-image.jpg          # 1200×630 social card
+│   └── images/hero-wardrobe.jpg    # Preloaded LCP image (93 KB, down from 523 KB PNG)
+├── index.html                      # SEO shell: meta, Open Graph, JSON-LD, no-JS fallback
+├── vite.config.ts                  # Single Vite + Vitest config (build target and test env)
+├── tailwind.config.js              # Content globs + custom animations
+├── eslint.config.js                # Flat ESLint config
+├── tsconfig.json                   # Strict TypeScript configuration
+├── vercel.json                     # SPA rewrite + immutable asset caching headers
+└── .env.example                    # VITE_API_URL / VITE_SITE_URL template
+```
+
+> The `docs/` directory contains [`ARCHITECTURE.md`](docs/ARCHITECTURE.md) (data flow, guards,
+> persistence), [`COMPONENTS.md`](docs/COMPONENTS.md) (page and component catalogue) and
+> [`TESTING.md`](docs/TESTING.md) (Vitest strategy).
+
+---
+
+## Getting started
 
 ### Prerequisites
-- Node.js (v16 or higher)
-- MongoDB (local or Atlas)
-- Stripe account for payments
-- Cloudinary account for image uploads
 
-### Frontend
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/username/tokobaju-frontend.git
-   cd tokobaju-frontend
+- **Node.js 20, 22 or 24** and npm (the suite is verified on Node 24; Node 26's experimental
+  `localStorage` global shadows the jsdom implementation used by the cart tests).
+- A running instance of the
+  [backend API](https://github.com/faukirijatul/ecommerce-backend-express) (default
+  `http://localhost:8500`).
+
+### Installation
+
+```bash
+# in the repository root
+npm install
+```
+
+### Configuration
+
+```bash
+cp .env.example .env
+# VITE_API_URL=http://localhost:8500
+```
+
+### Development
+
+```bash
+npm run dev
+# VITE ready — http://localhost:5173
+```
+
+Because authentication relies on cookies, the API must allow the frontend origin in `CLIENT_URL`
+(CORS) and the Axios instances must keep `withCredentials: true` (already configured in every slice).
+
+### Production build
+
+```bash
+npm run build     # tsc -p tsconfig.json && vite build → dist/
+npm run preview   # serve dist/ locally
+```
+
+## Environment variables
+
+Vite only exposes variables prefixed with `VITE_` to the browser bundle.
+
+| Variable | Required | Example | Description |
+|---|---|---|---|
+| `VITE_API_URL` | yes | `http://localhost:8500` | Origin of the backend API. Slices append `/api/v1/<group>`; a few components call `${VITE_API_URL}/api/v1/products` directly. |
+
+`.env.example`:
+
+```dotenv
+VITE_API_URL=http://localhost:8500
+```
+
+> All API URLs are absolute, so the backend must include the frontend origin in `CLIENT_URL` and the
+> production API must be reachable over HTTPS (production cookies are `secure` + `sameSite=none`).
+
+---
+
+## Available scripts
+
+| Script | Command | Description |
+|---|---|---|
+| `npm run dev` | `vite` | Start the dev server with HMR on port `5173`. |
+| `npm run build` | `tsc -p tsconfig.json && vite build` | Type-check, then emit the production bundle to `dist/`. |
+| `npm run preview` | `vite preview` | Serve the built bundle locally. |
+| `npm run typecheck` | `tsc -p tsconfig.json --noEmit` | Type-check without emitting. |
+| `npm run lint` | `eslint .` | Lint the repository (flat config, ignores `dist`). |
+| `npm test` | `vitest run` | Run the test suite once. |
+| `npm run test:watch` | `vitest` | Watch mode. |
+| `npm run test:coverage` | `vitest run --coverage` | Run with the V8 coverage provider. |
+
+Recommended gate before a pull request:
+
+```bash
+npm run typecheck && npm run lint && npm test
+```
+
+---
+
+## Routes
+
+| Path | Page | Guard | Notes |
+|---|---|---|---|
+| `/` | `Home` | — | Hero, latest collection, best sellers, policies |
+| `/collection` | `Collection` | — | Filters, sorting and pagination via query string |
+| `/product/:productId` | `Product` | — | Gallery, size selection, quantity, add to cart |
+| `/cart` | `Cart` | — | Works for guests (local cart) and signed-in users (server cart) |
+| `/place-order` | `PlaceOrder` | — | Delivery form; COD or Stripe |
+| `/success` | `Success` | — | Reads `orderId` + `session_id` and verifies the payment |
+| `/orders` | `Orders` | — | Customer order history (needs a session to return data) |
+| `/profile` | `Profile` | — | Renders a login prompt when signed out |
+| `/login` | `Login` | `AuthRoute` | Redirects signed-in users away |
+| `/register` | `Register` | `AuthRoute` | Password confirmation check |
+| `/about`, `/contact` | `About`, `Contact` | — | Static content |
+| `*` | `NotFound` | — | Fallback inside both layouts |
+| `/admin` | `AdminLayout` | `AdminRoute` | Admin shell |
+| `/admin/orders` | `AllOrders` | `AdminRoute` | Filters, sorting, pagination, inline status update |
+| `/admin/create` | `CreateProduct` | `AdminRoute` | Create a product |
+| `/admin/create/:productId` | `CreateProduct` | `AdminRoute` | Same form; update flow not wired to the API |
+| `/admin/products` | `AllProducts` | `AdminRoute` | Reuses the `Collection` grid with edit/delete actions |
+| `/admin/profile` | `Profile` | `AdminRoute` | Shared profile page |
+| `/admin/*` | `NotFound` | `AdminRoute` | Fallback |
+
+### Guard behaviour
+
+`src/lib/routeProtector.tsx`
+
+| Guard | Condition | Result |
+|---|---|---|
+| `AdminRoute` | `getUserLoading` | Renders `<Loading />` |
+| `AdminRoute` | signed in as non-admin | `<Navigate to="/" />` |
+| `AdminRoute` | not signed in | `<Navigate to="/" />` |
+| `AdminRoute` | signed in as admin | Renders children |
+| `AuthRoute` | `getUserLoading` | Renders `<Loading />` |
+| `AuthRoute` | signed in as admin | `<Navigate to="/admin/orders" />` |
+| `AuthRoute` | signed in as user | `<Navigate to="/" />` |
+| `AuthRoute` | signed out | Renders children (login/register) |
+
+Guards are client-side only; the API remains the authority for authorization.
+
+## State management
+
+### Store shape
+
+```ts
+// src/redux/store.ts
+const store = configureStore({
+  reducer: {
+    user: userSlice,       // session + profile requests
+    product: productSlice, // catalog, single product, admin CRUD
+    cart: cartSlice,       // cart items (+ localStorage persistence)
+    order: orderSlice,     // checkout, history, admin order management
+  },
+});
+```
+
+### Slices at a glance
+
+| Slice | State highlights | Thunks | Notes |
+|---|---|---|---|
+| `user` | `user`, `isAuthenticated`, per-operation `*Loading` / `*Error` | `registerUser`, `loginUser`, `getUser`, `logoutUser`, `updateUser` | `isAuthenticated` starts `true` so the first `getUser()` call is attempted for returning visitors. |
+| `product` | `products`, `product`, `totalPages`, CRUD flags | `createProduct`, `getAllProducts`, `getProduct`, `deleteProduct` | `createProduct` builds `FormData` (including `sizes` as JSON). A successful create appends to `products`; delete filters by `_id`. |
+| `cart` | `items`, per-operation flags + errors | `addToCart`, `bulkAddToCart`, `getCart`, `updateCartItem`, `removeFromCart` | Hydrated from `localStorage.cartItems`. Has sync reducers `addToLocalCart`, `updateLocalCart`, `removeFromLocalCart`, `clearLocalCart`. Clears on `logoutUser.fulfilled`, `createOrder.fulfilled` and `verifyPayment.fulfilled`. |
+| `order` | `orders`, `userOrders`, `order`, `totalPages`, verify flags | `createOrder` (COD), `createOrderStripe`, `verifyPayment`, `getUserOrders`, `getAllOrders`, `getOrderById`, `updateOrderStatus` | The Stripe thunk redirects with `window.location.replace(url)` on success. `updateOrderStatus` patches both `orders` and `userOrders`. |
+
+Typed hooks live in `src/redux/hooks.ts`:
+
+```ts
+export const useAppDispatch = () => useDispatch<AppDispatch>();
+export const useAppSelector = useSelector.withTypes<RootState>();
+```
+
+### Shop context
+
+`ShopContext` (`src/context/ShopContext.tsx`) exposes:
+
+| Value | Type | Source |
+|---|---|---|
+| `currency` | `string` | Constant `"Rp."` |
+| `deliveryFee` | `number` | Constant `10000` |
+| `search`, `setSearch` | `string`, setter | Local state, synced with the URL by `SearchBar`/`Collection` |
+| `showSearch`, `setShowSearch` | `boolean`, setter | Navbar toggle |
+| `cartData` | `CartItem[]` | `state.cart.items` |
+| `getAmount()` | `() => number` | `Σ price × quantity` over `cartData` |
+
+`useShopContext()` throws when used outside `ShopeContextProvider`, which makes a missing provider
+loud during development.
+
+### Session restore and cart sync
+
+```text
+App mounts
+  └── dispatch(getUser())
+        ├── 200 → user + isAuthenticated in the store
+        └── 401/403 → user stays null (guest)
+
+ShopeContextProvider (reacts to `user` changes)
+  ├── if no user → stop
+  ├── read localStorage["cartItems"]
+  │     └── if non-empty → dispatch(bulkAddToCart(...)) → remove localStorage key
+  └── dispatch(getCart())
+```
+
+## Cart and checkout flows
+
+### Guest versus signed-in cart
+
+| Action | Guest | Signed-in |
+|---|---|---|
+| Add (`Product` page) | `addToLocalCart` → `localStorage` | `addToCart` thunk → `POST /cart/add` |
+| Increase/decrease (`Cart` page) | `updateLocalCart` | `updateCartItem` → `PUT /cart/update` |
+| Remove (`Cart` page) | `removeFromLocalCart` | `removeFromCart` → `DELETE /cart/remove/:id/:size` |
+| After login | `bulkAddToCart` merges `localStorage`, then `getCart()` | — |
+| After logout / order placement | Cart slice emptied by `extraReducers` | Same |
+
+Totals always come from `getAmount()` in the context, so both modes render identically:
+`subtotal = Σ price × quantity`, `shipping = 10000`, `total = subtotal + shipping`.
+
+### Checkout
+
+```text
+PlaceOrder
+  deliveryData (required: fullName, email, street, city, state, country, phone;
+                optional: zipCode)
+  method ∈ { "online" (default), "cod" }
+        │
+        ├── method === "cod"  → dispatch(createOrder)
+        │        └── fulfilled → navigate("/orders")
+        │
+        └── method === "online" → dispatch(createOrderStripe)
+                 └── fulfilled → window.location.replace(stripeCheckoutUrl)
+                                   → Stripe hosted page
+                                   → /success?orderId=...&session_id=...
+                                        └── verifyPayment({ orderId, session_id })
+                                             ├── success → green check + "View Orders"
+                                             └── error   → red cross + "Back to Cart"
+```
+
+The success page handles three visual states: verifying (double spinner), verified (animated check
+with `animate-check` / `animate-pulse-ring`) and failed (animated cross with a link back to the cart).
+
+---
+
+## API integration and error handling
+
+Each slice creates its own Axios instance at module scope:
+
+```ts
+const api = axios.create({
+  baseURL: `${import.meta.env.VITE_API_URL}/api/v1/cart`,
+  withCredentials: true,      // sends the token/refreshToken cookies
+});
+```
+
+| Slice | Base path |
+|---|---|
+| `userSlice` | `/api/v1/users` |
+| `productSlice` | `/api/v1/products` |
+| `cartSlice` | `/api/v1/cart` |
+| `orderSlice` | `/api/v1/order` |
+
+`LatestCollection`, `BestSeller` and `RelatedProducts` call
+`${import.meta.env.VITE_API_URL}/api/v1/products` with plain `axios.get` because they are
+read-only, self-contained widgets.
+
+### Error normalisation
+
+```ts
+// src/lib/apiError.ts
+export const getErrorMessage = (error: unknown, fallback: string): string => {
+  if (axios.isAxiosError(error)) {
+    const data = error.response?.data as { message?: string } | undefined;
+    if (data?.message) return data.message;   // backend envelope message wins
+  }
+  if (error instanceof Error && error.message) return error.message;
+  return fallback;
+};
+```
+
+Every thunk rejects with a **string**, so reducers store `string | null` errors and can call
+`toast.error(...)` directly. This keeps the backend's human-readable messages (`"Not enough quantity
+available"`) in front of the user instead of generic Axios text.
+
+### Feedback patterns
+
+| Pattern | Where |
+|---|---|
+| Toast on success | `loginUser.fulfilled`, `registerUser.fulfilled`, `createProduct.fulfilled`, `createOrder.fulfilled`, `verifyPayment.fulfilled`, `updateOrderStatus.fulfilled` |
+| Toast on failure | Every `*.rejected` reducer |
+| Inline error text | `Profile` renders `updateUserError` |
+| Inline validation toasts | `Product` (select a size, not enough stock), `Register` (password mismatch) |
+| Skeletons | `ProductItemSkeleton`, `ProductSkeleton`, `CartSkeleton`, `OrdersSkeleton` |
+| Empty states | `Cart` ("Your cart is empty"), `Orders` ("No Orders Found"), `AllOrders` ("No orders match your current filters") |
+
+---
+
+## Styling and UI conventions
+
+- **Tailwind utility classes only** — no CSS modules, no styled-components. `src/index.css` holds the
+  `@tailwind` layers plus a few global rules (for example `.no-spinner`).
+- **Responsive breakpoints** — mobile-first: single column, then `sm:`/`md:`/`lg:` grid expansions.
+  The navbar collapses into a full-width drawer below `sm`.
+- **Custom animations** in `tailwind.config.js`: `fadeIn`, `check`, `xmark`, `pulseRing` (used by the
+  Stripe verification screen).
+- **Currency formatting** — amounts are rendered with `value.toLocaleString("id-ID")` and the `Rp.`
+  prefix from the context.
+- **Icons** come from `react-icons` — no icon assets are bundled.
+- **Accessibility basics** — inputs are paired with `<label>`s in `Collection`, images carry `alt`
+  text, and interactive elements are real `<button>`/`<Link>` elements.
+
+## SEO and performance
+
+The storefront is a client-side rendered SPA, so search metadata is shipped twice: static tags in
+`index.html` for crawlers that do not execute JavaScript, and a runtime controller that keeps those
+tags accurate as the user navigates.
+
+### Metadata pipeline
+
+| Layer | File | Responsibility |
+|---|---|---|
+| Static shell | `index.html` | Title, description, keywords, canonical, Open Graph, Twitter card, `Organization` / `WebSite` / `OnlineStore` JSON-LD, `<noscript>` fallback |
+| Route registry | `src/components/SeoManager.tsx` | Maps the active pathname (plus `category`/`subCategory`/`search` params and the loaded product) to a `PageSeo` object |
+| DOM writer | `src/lib/seo.ts` | `applySeo()` upserts title, description, `robots`, canonical, OG/Twitter tags and an optional JSON-LD block |
+
+Behaviour worth knowing:
+
+- **Tags are reused, never duplicated.** `applySeo()` looks up an existing tag by `id` *or* by its
+  identifying attribute before creating one, so the static `index.html` tags are updated in place.
+- **Product pages emit rich results.** A loaded product produces `Product` + `BreadcrumbList` JSON-LD
+  with `priceCurrency: "IDR"` and `InStock`/`OutOfStock` derived from `sizes[].quantity`.
+- **Private routes are `noindex`.** `/cart`, `/orders`, `/place-order`, `/success`, `/profile`,
+  `/login`, `/register` and `/admin/*` are excluded; unknown paths render as `noindex` 404 copy.
+- **Search result pages are `noindex`.** They duplicate the catalogue; filter pages canonicalise to
+  their parameterised URL.
+- **Canonicals are absolute.** `VITE_SITE_URL` (defaults to the Vercel demo origin) prefixes every
+  canonical and `og:url`. The static tags in `index.html` use the `__SITE_URL__` placeholder, which the
+  `rupaka-site-url` Vite plugin replaces at build/dev time, so a domain change only needs a new env
+  value.
+
+### Crawl infrastructure
+
+| File | Purpose |
+|---|---|
+| `public/robots.txt` | Allows the catalogue, disallows the private routes above, references the sitemap |
+| `public/sitemap.xml` | `/`, `/collection`, `/about`, `/contact` (product URLs are dynamic — submit them from the API or extend this file) |
+| `public/site.webmanifest` | Install metadata, `theme_color` `#2563eb`, SVG + PNG icons |
+| `public/brand/og-image.jpg` | 1200×630 social card used by `og:image` and `twitter:image` |
+
+### Loading performance
+
+| Change | Effect |
+|---|---|
+| Hero moved to `public/images/hero-wardrobe.jpg` (1045×807, quality 75) | 523 KB PNG → **93 KB**, and the file is `<link rel="preload" as="image" fetchpriority="high">` so the LCP candidate starts downloading before React mounts |
+| Route-level `React.lazy` + `Suspense` in `App.tsx` | Admin, cart, checkout and product screens ship as 2–8 KB chunks; the initial bundle only carries the landing page |
+| Global auth gate removed from `App.tsx` | The shell renders on the first paint; `<AdminRoute>` / `<AuthRoute>` still gate their own subtrees while `getUser` resolves |
+| Cloudinary `f_auto,q_auto,c_limit,w_*` via `src/lib/cloudinary.ts` | Product grids request AVIF/WebP at display size instead of full-resolution JPEGs |
+| `loading="lazy"`, `decoding="async"`, explicit `width`/`height`, `aspect-square` | Zero cumulative layout shift (measured CLS 0) and off-screen images deferred |
+| Dynamic `preconnect` to `VITE_API_URL` in `main.tsx` + static preconnect to `res.cloudinary.com` | Removes DNS/TLS cost from the first product request |
+| Vercel `Cache-Control: immutable` for `/assets`, `/images`, `/brand` | Repeat visits re-use hashed chunks from disk cache |
+| `vite.config.ts` targets `es2020` | Smaller output, no legacy transpilation for evergreen browsers |
+
+Measured on a local production build with Lighthouse 13 (mobile emulation, headless Chrome):
+
+| Page | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| `/` | 100 | 100 | 100 | 100 |
+| `/collection` | 97 | 100 | 100 | 100 |
+
+| Metric (landing page) | Value |
+|---|---|
+| First Contentful Paint | 0.8 s |
+| Largest Contentful Paint | 1.7 s |
+| Cumulative Layout Shift | 0 |
+| Total blocking time | 0 ms |
+| Total page weight | 226 KiB |
+
+> Local numbers are indicative only; verify with PageSpeed Insights against the deployed URL, where
+> the CDN also applies Brotli compression.
+
+---
+
+## Testing
+
+| | |
+|---|---|
+| Runner | Vitest 3 (`environment: "jsdom"`, explicit imports from `vitest`) |
+| Utilities | `@testing-library/react`, `@testing-library/jest-dom`, `user-event` |
+| Setup | `src/setupTests.ts` registers jest-dom matchers and cleans the DOM + `localStorage` after each test |
+| Location | Co-located: `src/**/*.test.{ts,tsx}` |
+| Config | `vite.config.ts` → `test: { environment: "jsdom", setupFiles: ["./src/setupTests.ts"], css: false, clearMocks: true }` |
+
+Current status: **8 files, 41 tests passing**. Overall coverage is low because most pages are untested;
+the covered modules (cart slice, error helper, `Title`, `CartTotal`, guards, SEO helpers, Cloudinary
+helper, `LatestCollection` states) are at 75–100%. See [`docs/TESTING.md#coverage`](docs/TESTING.md#coverage).
+
+```bash
+npm test               # run once
+npm run test:watch     # watch mode
+npm run test:coverage  # coverage table
+```
+
+| Suite | Covers |
+|---|---|
+| `src/lib/apiError.test.ts` | API message preference, Axios fallback, plain `Error`, unknown values |
+| `src/components/Title.test.tsx` | Both text parts render, merged heading `textContent` |
+| `src/components/CartTotal.test.tsx` | Subtotal/shipping/total maths, zero-cart default, currency prefix |
+| `src/redux/slices/cartSlice.test.ts` | Local reducers, `localStorage` persistence, thunk lifecycle, cart clearing on logout/order |
+| `src/lib/routeProtector.test.tsx` | `AdminRoute` / `AuthRoute` loading, redirects and children rendering |
+| `src/components/LatestCollection.test.tsx` | Missing `products` payload, failed request and populated grid — the regression guard for the `undefined.map` crash |
+| `src/lib/seo.test.ts` | Canonical URL building, truncation, meta/OG/robots updates, JSON-LD insert and removal |
+| `src/lib/cloudinary.test.ts` | Delivery-transformation rewriting and pass-through for non-Cloudinary URLs |
+
+See [`docs/TESTING.md`](docs/TESTING.md) for patterns and templates.
+
+---
+
+## Build and deployment
+
+```bash
+npm run build      # tsc -p tsconfig.json && vite build
+npm run preview    # verify the bundle locally
+```
+
+`vercel.json` keeps the SPA rewrite (so React Router handles deep links) and adds long-lived caching
+for hashed bundles and public media:
+
+```json
+{
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/images/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/brand/(.*)",  "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/(robots.txt|sitemap.xml|site.webmanifest)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
+  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
+```
+
+Deployment checklist:
+
+1. Set `VITE_API_URL` to the deployed HTTPS API origin (build-time variable — rebuild after changes).
+2. Set `VITE_SITE_URL` to the canonical public origin so `canonical`/`og:url` match the live domain
+   (the value is injected into `index.html` at build time through the `__SITE_URL__` placeholder).
+3. Configure the API's `CLIENT_URL` (CORS) and `ORIGIN` (Stripe redirects) with the frontend origin.
+4. Serve over HTTPS; production cookies are `secure` and `sameSite=none`.
+5. Confirm `/robots.txt` and `/sitemap.xml` return their own content (not the SPA shell) after the first
+   deploy, then submit the sitemap in Google Search Console.
+6. Re-run PageSpeed Insights on the deployed URL; CDN Brotli will beat the local Lighthouse numbers.
+
+---
+
+## Known limitations
+
+- **SPA rendering limits crawl fidelity.** `index.html` ships static meta tags and a `<noscript>`
+  summary, but per-route metadata (including product JSON-LD) is applied after React mounts. Googlebot
+  executes the bundle; other crawlers may only see the shell. Pre-rendering or SSR is the next step if
+  organic traffic becomes a priority.
+- **`sitemap.xml` lists static routes only.** Product URLs are not enumerated at build time; generate
+  them from the API (or a scheduled job) once the catalogue is large enough to matter.
+- **Product editing is not implemented end-to-end.** `/admin/create/:productId` renders the
+  "UPDATE PRODUCT" heading but still dispatches `createProduct`, so it creates a duplicate instead of
+  updating.
+- **`AllProducts` reuses the public `Collection` page.** The admin product list therefore shows the
+  customer-facing filters and pagination, with edit/delete actions layered onto each card.
+- **Three widgets bypass Redux.** `LatestCollection`, `BestSeller` and `RelatedProducts` call Axios
+  directly, so they refetch on every mount and do not share the `product` slice cache.
+- **No client-side guard for `/orders`, `/place-order` or `/success`.** They rely on API responses; a
+  signed-out visitor sees empty states rather than a redirect to `/login`.
+- **Admin guard is UX-only.** It reads `state.user.role`, populated from `/users/me`; the API remains
+  the authority.
+- **`CartTotal` uses provider constants.** Currency and delivery fee come from
+  `ShopeContextProvider`, so changing them requires a code change.
+- **No global Axios interceptor.** A `403` from an expired session surfaces as a toast rather than an
+  automatic redirect to `/login`.
+- **ESLint config targets `**/*.{js,jsx}` only**, so `.ts`/`.tsx` files are effectively unlinted;
+  `npm run typecheck` is the main static gate for TypeScript sources.
+
+---
+
+## Documentation index
+
+| Document | Contents |
+|---|---|
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Bootstrapping, routing, state architecture, data flows, persistence, error strategy |
+| [`docs/COMPONENTS.md`](docs/COMPONENTS.md) | Page and component catalogue with props, data sources and behaviours |
+| [`docs/TESTING.md`](docs/TESTING.md) | Vitest configuration, mocking patterns, existing suites, how to add tests |
+| [Backend repository](https://github.com/faukirijatul/ecommerce-backend-express) | Express API repository: setup, configuration and deployment notes |
+| [Backend API reference](https://github.com/faukirijatul/ecommerce-backend-express/blob/main/docs/API.md) | Endpoint reference for the API this app consumes |
+
+---
+
+## License
+
+Private project (`"private": true`) — provided for learning and portfolio purposes.

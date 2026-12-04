@@ -2,12 +2,160 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tokobaju | Online Shop</title>
+
+    <title>Rupaka — Everyday Apparel for Men, Women &amp; Kids</title>
+    <meta
+      name="description"
+      content="Shop curated everyday apparel for men, women and kids at Rupaka — timeless tops, bottoms, dresses and accessories with secure checkout and order tracking."
+    />
+    <meta
+      name="keywords"
+      content="Rupaka, online clothing store, everyday apparel, men fashion, women fashion, kids clothing, tops, bottoms, dresses, accessories, shop clothes online"
+    />
+    <meta name="author" content="Rupaka" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="canonical" href="__SITE_URL__/" />
+
+    <!-- Icons and install metadata -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rupaka" />
+    <meta
+      property="og:title"
+      content="Rupaka — Everyday Apparel for Men, Women &amp; Kids"
+    />
+    <meta
+      property="og:description"
+      content="Curated everyday apparel for men, women and kids — timeless tops, bottoms, dresses and accessories with secure checkout and order tracking."
+    />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:image"
+      content="__SITE_URL__/brand/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Rupaka — everyday apparel, thoughtfully made"
+    />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Rupaka — Everyday Apparel for Men, Women &amp; Kids"
+    />
+    <meta
+      name="twitter:description"
+      content="Curated everyday apparel for men, women and kids — timeless tops, bottoms, dresses and accessories."
+    />
+    <meta
+      name="twitter:image"
+      content="__SITE_URL__/brand/og-image.jpg"
+    />
+
+    <!-- Performance hints -->
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero-wardrobe.jpg"
+      fetchpriority="high"
+    />
+
+    <!-- Structured data: organization, website and store -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "__SITE_URL__/#organization",
+            "name": "Rupaka",
+            "url": "__SITE_URL__/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "__SITE_URL__/apple-touch-icon.png",
+              "width": 180,
+              "height": 180
+            },
+            "description": "Rupaka is an online clothing store offering curated everyday apparel for men, women and kids.",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "email": "faukiofficial@gmail.com",
+              "telephone": "+6287845352397",
+              "availableLanguage": ["en", "id"]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "__SITE_URL__/#website",
+            "url": "__SITE_URL__/",
+            "name": "Rupaka",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "__SITE_URL__/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "__SITE_URL__/collection?search={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "OnlineStore",
+            "@id": "__SITE_URL__/#store",
+            "name": "Rupaka",
+            "url": "__SITE_URL__/",
+            "image": "__SITE_URL__/brand/og-image.jpg",
+            "description": "Online clothing store for men, women and kids.",
+            "currenciesAccepted": "IDR",
+            "paymentAccepted": "Cash on Delivery, Credit Card",
+            "parentOrganization": {
+              "@id": "__SITE_URL__/#organization"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <noscript>
+      <div
+        style="
+          max-width: 720px;
+          margin: 0 auto;
+          padding: 24px;
+          font-family: system-ui, sans-serif;
+          line-height: 1.6;
+        "
+      >
+        <h1>Rupaka — Everyday Apparel</h1>
+        <p>
+          Rupaka is an online clothing store for men, women and kids. Shop
+          curated tops, bottoms, dresses and accessories with secure checkout,
+          cash on delivery and online card payment.
+        </p>
+        <p>
+          Please enable JavaScript to browse the full catalogue, or reach us at
+          <a href="mailto:faukiofficial@gmail.com">faukiofficial@gmail.com</a>.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
