@@ -1,17 +1,8 @@
 # Rupaka — storefront robots policy
-# https://tokobaju-nine.vercel.app
+# https://rupaka.fauki.com
 
 User-agent: *
 Allow: /
 
-# Authenticated / transactional routes carry no indexable content
-Disallow: /admin
-Disallow: /cart
-Disallow: /orders
-Disallow: /place-order
-Disallow: /success
-Disallow: /profile
-Disallow: /login
-Disallow: /register
-
-Sitemap: https://tokobaju-nine.vercel.app/sitemap.xml
+# Crawlers must be allowed to fetch pages to see their noindex directives.
+Sitemap: https://rupaka.fauki.com/sitemap.xml

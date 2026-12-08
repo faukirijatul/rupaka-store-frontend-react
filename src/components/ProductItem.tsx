@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FaEdit, FaTrash } from "react-icons/fa";
 
 import { useShopContext } from "../context/ShopContext";
@@ -31,39 +31,35 @@ const ProductItem = ({ productId, image, name, price, sold }: ProductItemProps) 
 
   return (
     <>
-      <div
-        className="text-gray-700 border bg-white cursor-pointer"
-        onClick={() => {
-          navigate(`/product/${productId}`);
-          moveToTop();
-        }}
-      >
-        <div className="overflow-hidden">
-          {image ? (
-            <img
-              src={optimizeImage(image, 500)}
-              alt={name}
-              width={500}
-              height={500}
-              loading="lazy"
-              decoding="async"
-              className="w-full aspect-square object-cover hover:scale-110 transition ease-in-out"
-            />
-          ) : (
-            <div className="w-full aspect-square bg-gray-100 flex items-center justify-center text-xs text-gray-500">
-              Image coming soon
-            </div>
-          )}
-        </div>
-        <div className="p-2 min-h-[90px] flex flex-col justify-between">
-          <p className="line-clamp-2 text-base leading-5 font-medium">{name}</p>
-          <div className="flex items-center justify-between">
-            <p className="text-sm font-medium">
-              {currency} {price.toLocaleString("id")}
-            </p>
-            <p className="text-gray-500 text-xs">Sold: {sold}x</p>
+      <div className="text-gray-700 border bg-white">
+        <Link to={`/product/${productId}`} onClick={moveToTop} className="block">
+          <div className="overflow-hidden">
+            {image ? (
+              <img
+                src={optimizeImage(image, 500)}
+                alt={name}
+                width={500}
+                height={500}
+                loading="lazy"
+                decoding="async"
+                className="w-full aspect-square object-cover hover:scale-110 transition ease-in-out"
+              />
+            ) : (
+              <div className="w-full aspect-square bg-gray-100 flex items-center justify-center text-xs text-gray-500">
+                Image coming soon
+              </div>
+            )}
           </div>
-        </div>
+          <div className="p-2 min-h-[90px] flex flex-col justify-between">
+            <p className="line-clamp-2 text-base leading-5 font-medium">{name}</p>
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium">
+                {currency} {price.toLocaleString("id")}
+              </p>
+              <p className="text-gray-500 text-xs">Sold: {sold}x</p>
+            </div>
+          </div>
+        </Link>
         {user && user.role === "admin" && (
           <div className="flex">
             <div

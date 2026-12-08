@@ -86,6 +86,10 @@ describe("LatestCollection", () => {
     renderLatestCollection();
 
     expect(await screen.findByText("Kaos Katun")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Kaos Katun/i })).toHaveAttribute(
+      "href",
+      "/product/p1"
+    );
     expect(
       screen.queryByText(/No products available at the moment/i)
     ).not.toBeInTheDocument();

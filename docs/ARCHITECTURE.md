@@ -17,19 +17,10 @@ each user journey moves data between the UI and the API.
 
 ## Bootstrapping
 
-```tsx
-// src/main.tsx
-createRoot(container).render(
-  <Provider store={store}>
-    <BrowserRouter>
-      <ShopeContextProvider>
-        <App />
-        <ToastContainer position="bottom-right" autoClose={5000} transition={Bounce} />
-      </ShopeContextProvider>
-    </BrowserRouter>
-  </Provider>
-);
-```
+`src/main.tsx` uses `createRoot` for SPA pages and `hydrateRoot` for product HTML containing the
+server-provided product bootstrap. `src/entry-server.tsx` uses `StaticRouter` and a fresh Redux store
+for each product request. `api/product.js` fetches public data, renders the app and inserts metadata
+into the built HTML; Vercel routes `/product/:productId` to this function.
 
 Provider order matters:
 
@@ -40,21 +31,9 @@ Provider order matters:
 | 3 | `ShopeContextProvider` | Depends on both Redux (`user`, `cart`) and the router, and wraps every page subtree. |
 | 4 | `ToastContainer` | Sits as a sibling of `App` so toasts survive route changes. |
 
-`App` performs the one-time session restore:
-
-```tsx
-const { getUserLoading } = useAppSelector((state) => state.user);
-
-useEffect(() => {
-  dispatch(getUser());
-}, [dispatch]);
-
-if (getUserLoading) return <Loading />;   // full-screen spinner while the session is probed
-```
-
-Because `getUserLoading` gates the whole router, the first paint of a returning session never flashes
-the logged-out navbar. If `/users/me` fails (guest), the thunk rejects, `getUserError` is stored and
-`user` stays `null`.
+Product HTML is always anonymous and safe for public CDN caching. After hydration, the local cart
+is restored and `App` probes `/users/me` to restore the session. A returning user may briefly see the
+guest navbar until that request completes.
 
 ---
 

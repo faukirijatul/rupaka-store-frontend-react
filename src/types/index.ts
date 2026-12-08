@@ -21,7 +21,7 @@ export interface User {
 }
 
 export interface ProductImage {
-  public_id: string;
+  public_id?: string;
   url: string;
 }
 

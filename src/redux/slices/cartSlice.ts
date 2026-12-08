@@ -19,6 +19,7 @@ const api = axios.create({
 });
 
 const loadCartFromStorage = (): CartItem[] => {
+  if (typeof window === "undefined") return [];
   try {
     const stored = localStorage.getItem("cartItems");
     if (!stored) return [];
@@ -128,6 +129,9 @@ const cartSlice = createSlice({
   name: "cart",
   initialState,
   reducers: {
+    restoreLocalCart: (state) => {
+      state.items = loadCartFromStorage();
+    },
     addToLocalCart: (state, action: PayloadAction<CartItem>) => {
       const { product, size, quantity } = action.payload;
       const existingIndex = state.items.findIndex(
@@ -236,6 +240,7 @@ const cartSlice = createSlice({
 });
 
 export const {
+  restoreLocalCart,
   addToLocalCart,
   updateLocalCart,
   removeFromLocalCart,

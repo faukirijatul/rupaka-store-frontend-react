@@ -21,6 +21,7 @@ rendered behaviour (components, route guards).
 
 ```bash
 npm test               # vitest run
+npm run build && npm run test:ssr  # built SSR handlers and dynamic sitemap
 npm run test:watch     # interactive watch mode
 npm run test:coverage  # V8 coverage report
 npx vitest run src/redux/slices/cartSlice.test.ts   # single file
@@ -52,7 +53,7 @@ export default defineConfig({
 | `setupFiles` | Registers jest-dom matchers and global cleanup before each file |
 | `css: false` | Tailwind classes are irrelevant to assertions; skipping CSS speeds up runs |
 | `clearMocks` | Call history is reset between tests automatically |
-| `include` | Co-located tests only — no separate `tests/` tree |
+| `include` | Co-located Vitest tests; `tests/ssr.test.js` runs separately with Node after the build |
 
 > **Config resolution:** `vite.config.ts` is the single config for both Vite and Vitest, so dev,
 > build and test runs always share the same plugins, aliases and build target.

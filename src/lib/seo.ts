@@ -1,22 +1,16 @@
 /**
  * Central SEO configuration for the Rupaka storefront.
  *
- * The site is a client-side rendered SPA, so document metadata is applied at
- * runtime whenever the active route changes. Static defaults for crawlers live
- * in `index.html`; this module keeps them in sync once React takes over.
+ * Metadata is updated at runtime whenever the active route changes. Product
+ * pages also render their metadata on the server before React takes over.
  */
 
-export const SITE_NAME = "Rupaka";
+import { DEFAULT_SITE_URL } from "./seoContent";
+export { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME } from "./seoContent";
 
 export const SITE_URL = (
-  import.meta.env.VITE_SITE_URL ?? "https://tokobaju-nine.vercel.app"
+  import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL
 ).replace(/\/$/, "");
-
-export const DEFAULT_TITLE =
-  "Rupaka — Everyday Apparel for Men, Women & Kids";
-
-export const DEFAULT_DESCRIPTION =
-  "Shop curated everyday apparel for men, women and kids at Rupaka — timeless tops, bottoms, dresses and accessories with secure checkout and order tracking.";
 
 export const DEFAULT_IMAGE = `${SITE_URL}/brand/og-image.jpg`;
 

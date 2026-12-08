@@ -16,7 +16,7 @@ on Delivery or Stripe, customer order history, and a full admin console for prod
 | **Dev server** | `http://localhost:5173` |
 
 Related: [Backend repository](https://github.com/faukirijatul/ecommerce-backend-express) ·
-[Live demo](https://tokobaju-nine.vercel.app)
+[Live demo](https://rupaka.fauki.com)
 
 ---
 
@@ -200,7 +200,7 @@ ecommerce-frontend-react/
 ├── docs/                           # Architecture, component catalogue, testing guide
 ├── public/                         # Static, cacheable assets
 │   ├── favicon.svg, apple-touch-icon.png
-│   ├── robots.txt, sitemap.xml, site.webmanifest
+│   ├── robots.txt, sitemap-static.xml, site.webmanifest
 │   ├── brand/og-image.jpg          # 1200×630 social card
 │   └── images/hero-wardrobe.jpg    # Preloaded LCP image (93 KB, down from 523 KB PNG)
 ├── index.html                      # SEO shell: meta, Open Graph, JSON-LD, no-JS fallback
@@ -208,7 +208,7 @@ ecommerce-frontend-react/
 ├── tailwind.config.js              # Content globs + custom animations
 ├── eslint.config.js                # Flat ESLint config
 ├── tsconfig.json                   # Strict TypeScript configuration
-├── vercel.json                     # SPA rewrite + immutable asset caching headers
+├── vercel.json                     # SSR/sitemap routing, SPA rewrite and cache headers
 └── .env.example                    # VITE_API_URL / VITE_SITE_URL template
 ```
 
@@ -255,7 +255,7 @@ Because authentication relies on cookies, the API must allow the frontend origin
 ### Production build
 
 ```bash
-npm run build     # tsc -p tsconfig.json && vite build → dist/
+npm run build     # client bundle → dist/, product SSR bundle → dist-ssr/
 npm run preview   # serve dist/ locally
 ```
 
@@ -266,11 +266,13 @@ Vite only exposes variables prefixed with `VITE_` to the browser bundle.
 | Variable | Required | Example | Description |
 |---|---|---|---|
 | `VITE_API_URL` | yes | `http://localhost:8500` | Origin of the backend API. Slices append `/api/v1/<group>`; a few components call `${VITE_API_URL}/api/v1/products` directly. |
+| `VITE_SITE_URL` | yes | `http://localhost:5173` | Canonical storefront origin used for metadata. |
 
 `.env.example`:
 
 ```dotenv
 VITE_API_URL=http://localhost:8500
+VITE_SITE_URL=http://localhost:5173
 ```
 
 > All API URLs are absolute, so the backend must include the frontend origin in `CLIENT_URL` and the
@@ -283,7 +285,7 @@ VITE_API_URL=http://localhost:8500
 | Script | Command | Description |
 |---|---|---|
 | `npm run dev` | `vite` | Start the dev server with HMR on port `5173`. |
-| `npm run build` | `tsc -p tsconfig.json && vite build` | Type-check, then emit the production bundle to `dist/`. |
+| `npm run build` | `tsc -p tsconfig.json && vite build && vite build --ssr ...` | Type-check and emit client and product SSR bundles. |
 | `npm run preview` | `vite preview` | Serve the built bundle locally. |
 | `npm run typecheck` | `tsc -p tsconfig.json --noEmit` | Type-check without emitting. |
 | `npm run lint` | `eslint .` | Lint the repository (flat config, ignores `dist`). |
@@ -512,16 +514,16 @@ available"`) in front of the user instead of generic Axios text.
 
 ## SEO and performance
 
-The storefront is a client-side rendered SPA, so search metadata is shipped twice: static tags in
-`index.html` for crawlers that do not execute JavaScript, and a runtime controller that keeps those
-tags accurate as the user navigates.
+Product pages are server-rendered on Vercel and hydrated by React. Other pages remain client-rendered;
+the build generates route-specific HTML metadata for the four static public pages.
 
 ### Metadata pipeline
 
 | Layer | File | Responsibility |
 |---|---|---|
 | Static shell | `index.html` | Title, description, keywords, canonical, Open Graph, Twitter card, `Organization` / `WebSite` / `OnlineStore` JSON-LD, `<noscript>` fallback |
-| Route registry | `src/components/SeoManager.tsx` | Maps the active pathname (plus `category`/`subCategory`/`search` params and the loaded product) to a `PageSeo` object |
+| Product SSR | `api/product.js`, `src/entry-server.tsx` | Fetches public product data and renders product content, metadata and JSON-LD before hydration |
+| Route registry | `src/lib/seoContent.ts`, `src/components/SeoManager.tsx` | Shared static-page metadata plus dynamic metadata for filters, search and products |
 | DOM writer | `src/lib/seo.ts` | `applySeo()` upserts title, description, `robots`, canonical, OG/Twitter tags and an optional JSON-LD block |
 
 Behaviour worth knowing:
@@ -530,11 +532,11 @@ Behaviour worth knowing:
   identifying attribute before creating one, so the static `index.html` tags are updated in place.
 - **Product pages emit rich results.** A loaded product produces `Product` + `BreadcrumbList` JSON-LD
   with `priceCurrency: "IDR"` and `InStock`/`OutOfStock` derived from `sizes[].quantity`.
-- **Private routes are `noindex`.** `/cart`, `/orders`, `/place-order`, `/success`, `/profile`,
+- **Private routes are `noindex`.** Vercel sends an `X-Robots-Tag` header for `/cart`, `/orders`, `/place-order`, `/success`, `/profile`,
   `/login`, `/register` and `/admin/*` are excluded; unknown paths render as `noindex` 404 copy.
 - **Search result pages are `noindex`.** They duplicate the catalogue; filter pages canonicalise to
   their parameterised URL.
-- **Canonicals are absolute.** `VITE_SITE_URL` (defaults to the Vercel demo origin) prefixes every
+- **Canonicals are absolute.** `VITE_SITE_URL` (defaults to `https://rupaka.fauki.com`) prefixes every
   canonical and `og:url`. The static tags in `index.html` use the `__SITE_URL__` placeholder, which the
   `rupaka-site-url` Vite plugin replaces at build/dev time, so a domain change only needs a new env
   value.
@@ -543,8 +545,9 @@ Behaviour worth knowing:
 
 | File | Purpose |
 |---|---|
-| `public/robots.txt` | Allows the catalogue, disallows the private routes above, references the sitemap |
-| `public/sitemap.xml` | `/`, `/collection`, `/about`, `/contact` (product URLs are dynamic — submit them from the API or extend this file) |
+| `public/robots.txt` | Allows crawling so crawlers can see noindex directives, and references the sitemap |
+| `/sitemap.xml` | Sitemap index generated by `api/sitemap.js`, including paginated product sitemaps |
+| `public/sitemap-static.xml` | `/`, `/collection`, `/about` and `/contact` |
 | `public/site.webmanifest` | Install metadata, `theme_color` `#2563eb`, SVG + PNG icons |
 | `public/brand/og-image.jpg` | 1200×630 social card used by `og:image` and `twitter:image` |
 
@@ -591,12 +594,13 @@ Measured on a local production build with Lighthouse 13 (mobile emulation, headl
 | Location | Co-located: `src/**/*.test.{ts,tsx}` |
 | Config | `vite.config.ts` → `test: { environment: "jsdom", setupFiles: ["./src/setupTests.ts"], css: false, clearMocks: true }` |
 
-Current status: **8 files, 41 tests passing**. Overall coverage is low because most pages are untested;
+Overall coverage is low because most pages are untested;
 the covered modules (cart slice, error helper, `Title`, `CartTotal`, guards, SEO helpers, Cloudinary
 helper, `LatestCollection` states) are at 75–100%. See [`docs/TESTING.md#coverage`](docs/TESTING.md#coverage).
 
 ```bash
 npm test               # run once
+npm run build && npm run test:ssr  # SSR, metadata, sitemap and failure responses
 npm run test:watch     # watch mode
 npm run test:coverage  # coverage table
 ```
@@ -619,46 +623,37 @@ See [`docs/TESTING.md`](docs/TESTING.md) for patterns and templates.
 ## Build and deployment
 
 ```bash
-npm run build      # tsc -p tsconfig.json && vite build
-npm run preview    # verify the bundle locally
+npm run build      # build client and server bundles
+npm run preview    # preview the static SPA (does not run Vercel functions)
 ```
 
-`vercel.json` keeps the SPA rewrite (so React Router handles deep links) and adds long-lived caching
-for hashed bundles and public media:
-
-```json
-{
-  "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/images/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/brand/(.*)",  "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/(robots.txt|sitemap.xml|site.webmanifest)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }] }
-  ],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
-}
-```
+`vercel.json` routes product pages and sitemap requests to Node functions, serves route-specific
+metadata for static pages, falls back to the SPA elsewhere, and sends noindex headers for private
+pages. Product HTML is public and anonymous; session and local-cart state are restored after hydration.
+SSR product responses are cached for 60 seconds at the CDN, with up to 300 seconds of stale content;
+the sitemap uses 300 and 600 seconds respectively. Missing products return 404; API failures return
+503 without caching. `npm run dev` and `npm run preview` do not execute the Vercel functions.
 
 Deployment checklist:
 
-1. Set `VITE_API_URL` to the deployed HTTPS API origin (build-time variable — rebuild after changes).
-2. Set `VITE_SITE_URL` to the canonical public origin so `canonical`/`og:url` match the live domain
-   (the value is injected into `index.html` at build time through the `__SITE_URL__` placeholder).
-3. Configure the API's `CLIENT_URL` (CORS) and `ORIGIN` (Stripe redirects) with the frontend origin.
+1. Use `VITE_API_URL=https://rupaka-api.fauki.com` and `VITE_SITE_URL=https://rupaka.fauki.com`
+   for production builds. `.env.production` supplies these defaults; hosting environment variables
+   and `.env.local` take precedence, so remove or override stale values and rebuild. Set the same
+   values as runtime environment variables for the Vercel functions. `vercel-build` builds both
+   bundles so the function can include the server bundle and matching HTML template.
+2. Configure the API's `CLIENT_URL` and `ORIGIN` as `https://rupaka.fauki.com` in the hosting dashboard.
+3. Assign the respective custom domains to the frontend and backend deployments.
 4. Serve over HTTPS; production cookies are `secure` and `sameSite=none`.
-5. Confirm `/robots.txt` and `/sitemap.xml` return their own content (not the SPA shell) after the first
-   deploy, then submit the sitemap in Google Search Console.
+5. After deployment, verify a product page's HTML and metadata, a nonexistent product's 404, and
+   `/sitemap.xml` and its product pages; then submit the sitemap in Google Search Console.
 6. Re-run PageSpeed Insights on the deployed URL; CDN Brotli will beat the local Lighthouse numbers.
 
 ---
 
 ## Known limitations
 
-- **SPA rendering limits crawl fidelity.** `index.html` ships static meta tags and a `<noscript>`
-  summary, but per-route metadata (including product JSON-LD) is applied after React mounts. Googlebot
-  executes the bundle; other crawlers may only see the shell. Pre-rendering or SSR is the next step if
-  organic traffic becomes a priority.
-- **`sitemap.xml` lists static routes only.** Product URLs are not enumerated at build time; generate
-  them from the API (or a scheduled job) once the catalogue is large enough to matter.
+- **Non-product pages remain client-rendered.** Their initial metadata is available, but page content
+  still requires JavaScript. Product SSR and dynamic sitemaps require Vercel Functions and API access.
 - **Product editing is not implemented end-to-end.** `/admin/create/:productId` renders the
   "UPDATE PRODUCT" heading but still dispatches `createProduct`, so it creates a duplicate instead of
   updating.

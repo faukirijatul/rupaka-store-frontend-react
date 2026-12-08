@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { IoIosMenu, IoMdClose } from "react-icons/io";
 import { IoCartOutline, IoSearchOutline } from "react-icons/io5";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { CiUser } from "react-icons/ci";
 
 import { useShopContext } from "../context/ShopContext";
@@ -32,7 +32,7 @@ const Navbar = () => {
   const dispatch = useAppDispatch();
   const { user, logoutLoading } = useAppSelector((state) => state.user);
   const navigate = useNavigate();
-  const pathname = window.location.pathname;
+  const { pathname } = useLocation();
 
   const cartCount = cartData.reduce((acc, curr) => acc + curr.quantity, 0);
 

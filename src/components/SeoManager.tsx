@@ -2,16 +2,14 @@ import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
 
 import {
-  DEFAULT_DESCRIPTION,
-  DEFAULT_TITLE,
   SITE_NAME,
-  SITE_URL,
   applySeo,
   truncate,
   type PageSeo,
 } from "../lib/seo";
+import { STATIC_ROUTES } from "../lib/seoContent";
+import { buildProductSeo } from "../lib/productSeo";
 import { useAppSelector } from "../redux/hooks";
-import type { Product } from "../types";
 
 /** Routes that must never be indexed (account, checkout and admin areas). */
 const NO_INDEX_ROUTES: Record<string, string> = {
@@ -23,100 +21,6 @@ const NO_INDEX_ROUTES: Record<string, string> = {
   "/login": "Sign In",
   "/register": "Create Account",
 };
-
-const STATIC_ROUTES: Record<string, PageSeo> = {
-  "/": {
-    title: DEFAULT_TITLE,
-    description: DEFAULT_DESCRIPTION,
-    path: "/",
-  },
-  "/collection": {
-    title: `Shop All Clothing Online — ${SITE_NAME}`,
-    description:
-      "Browse the full Rupaka catalogue: tops, bottoms, dresses and accessories for men, women and kids. Filter by category, sort by best sellers and check real stock.",
-    path: "/collection",
-  },
-  "/about": {
-    title: `About ${SITE_NAME} — Our Story and Mission`,
-    description:
-      "Rupaka is built around one idea: everyday clothing that is thoughtfully designed, honestly priced and easy to shop online.",
-    path: "/about",
-  },
-  "/contact": {
-    title: `Contact ${SITE_NAME} — Support and Careers`,
-    description:
-      "Questions about an order, sizing or returns? Reach the Rupaka support team by email or WhatsApp — we reply within one business day.",
-    path: "/contact",
-  },
-};
-
-const buildProductSeo = (product: Product, pathname: string): PageSeo => {
-  const inStock = product.sizes?.some((size) => size.quantity > 0) ?? false;
-  const image = product.image?.[0]?.url;
-  const url = `${SITE_URL}${pathname}`;
-
-  return {
-    title: `${product.name} — ${SITE_NAME}`,
-    description: truncate(
-      product.description ||
-        `Buy the ${product.name} at ${SITE_NAME}. ${product.category} / ${product.subCategory} with secure checkout and fast delivery.`
-    ),
-    path: pathname,
-    type: "product",
-    image,
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Product",
-          "@id": `${url}#product`,
-          name: product.name,
-          description: truncate(product.description, 300),
-          sku: product._id,
-          category: `${product.category} > ${product.subCategory}`,
-          image: product.image?.map((img) => img.url) ?? [],
-          brand: { "@type": "Brand", name: SITE_NAME },
-          offers: {
-            "@type": "Offer",
-            url,
-            priceCurrency: "IDR",
-            price: product.price,
-            availability: inStock
-              ? "https://schema.org/InStock"
-              : "https://schema.org/OutOfStock",
-            itemCondition: "https://schema.org/NewCondition",
-            seller: { "@id": `${SITE_URL}/#organization` },
-          },
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": `${url}#breadcrumb`,
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: `${SITE_URL}/`,
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Collection",
-              item: `${SITE_URL}/collection`,
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: product.name,
-              item: url,
-            },
-          ],
-        },
-      ],
-    },
-  };
-};
-
 
 const buildCollectionSeo = (search: string): PageSeo => {
   const params = new URLSearchParams(search);
@@ -173,19 +77,18 @@ const SeoManager = () => {
     }
 
     if (pathname.startsWith("/product/")) {
-      return product && pathname.includes(product._id)
+      return product && pathname === `/product/${product._id}`
         ? buildProductSeo(product, pathname)
         : {
             title: `Loading product — ${SITE_NAME}`,
             description: STATIC_ROUTES["/collection"]!.description,
             path: pathname,
-            noIndex: true,
           };
     }
 
     if (pathname === "/collection") return buildCollectionSeo(search);
 
-    const staticRoute = STATIC_ROUTES[pathname];
+    const staticRoute = STATIC_ROUTES[pathname as keyof typeof STATIC_ROUTES];
     if (staticRoute) return staticRoute;
 
     const noIndexLabel = NO_INDEX_ROUTES[pathname];

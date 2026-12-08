@@ -7,6 +7,7 @@ import Loading from "./components/Loading";
 import { AdminRoute, AuthRoute } from "./lib/routeProtector";
 import { useAppDispatch } from "./redux/hooks";
 import { getUser } from "./redux/slices/userSlice";
+import Product from "./pages/user/Product";
 
 // Route-level code splitting keeps the initial bundle focused on the landing
 // page; every other screen loads its own chunk on demand.
@@ -14,7 +15,6 @@ const NotFound = lazy(() => import("./pages/user/NotFound"));
 const Collection = lazy(() => import("./pages/user/Collection"));
 const Contact = lazy(() => import("./pages/user/Contact"));
 const About = lazy(() => import("./pages/user/About"));
-const Product = lazy(() => import("./pages/user/Product"));
 const Cart = lazy(() => import("./pages/user/Cart"));
 const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));

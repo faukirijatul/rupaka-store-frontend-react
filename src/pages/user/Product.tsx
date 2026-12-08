@@ -19,7 +19,9 @@ const Product = () => {
   );
   const { user } = useAppSelector((state) => state.user);
   const { currency } = useShopContext();
-  const [image, setImage] = useState("");
+  const [image, setImage] = useState(
+    () => (product?._id === productId ? product.image?.[0]?.url ?? "" : "")
+  );
   const [size, setSize] = useState<ProductSize>({
     size: "",
     quantity: 0,

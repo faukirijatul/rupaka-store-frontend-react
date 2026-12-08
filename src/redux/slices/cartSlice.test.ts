@@ -8,11 +8,13 @@ import cartReducer, {
   getCart,
   removeFromCart,
   removeFromLocalCart,
+  restoreLocalCart,
   updateCartItem,
   updateLocalCart,
   type CartState,
 } from "./cartSlice";
 import { logoutUser } from "./userSlice";
+import { createStore } from "../store";
 
 const buildProduct = (overrides: Partial<Product> = {}): Product => ({
   _id: "p1",
@@ -63,6 +65,18 @@ const cartResponse = (products: CartItem[]) => ({
 });
 
 describe("cartSlice", () => {
+  it("restores a guest cart after hydrating an anonymous product page", () => {
+    const item = buildItem();
+    localStorage.setItem("cartItems", JSON.stringify([item]));
+    const store = createStore(item.product);
+
+    expect(store.getState().cart.items).toEqual([]);
+    expect(store.getState().product.product).toEqual(item.product);
+    store.dispatch(restoreLocalCart());
+    expect(store.getState().cart.items).toEqual([item]);
+    expect(createStore(item.product).getState().cart.items).toEqual([]);
+  });
+
   it("adds a new item to the local cart and persists it", () => {
     const item = buildItem();
 

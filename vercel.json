@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/product.js": {
+      "includeFiles": "{dist/index.html,dist-ssr/**}"
+    }
+  },
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -37,12 +42,24 @@
       ]
     },
     {
-      "source": "/(robots.txt|sitemap.xml|site.webmanifest)",
+      "source": "/(robots.txt|sitemap-static.xml|site.webmanifest)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600"
         }
+      ]
+    },
+    {
+      "source": "/(cart|orders|place-order|success|profile|login|register)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     },
     {
@@ -58,6 +75,12 @@
     }
   ],
   "rewrites": [
+    { "source": "/product/:productId", "destination": "/api/product?productId=:productId" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/sitemap-products-:page(\\d+).xml", "destination": "/api/sitemap?page=:page" },
+    { "source": "/collection", "destination": "/collection.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/contact", "destination": "/contact.html" },
     {
       "source": "/(.*)",
       "destination": "/index.html"

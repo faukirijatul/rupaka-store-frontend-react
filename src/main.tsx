@@ -1,12 +1,10 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import { Bounce, ToastContainer } from "react-toastify";
-import { Provider } from "react-redux";
 
 import "./index.css";
-import App from "./App";
-import { ShopeContextProvider } from "./context/ShopeContextProvider";
-import store from "./redux/store";
+import Storefront, { StorefrontContent } from "./components/Storefront";
+import store, { createStore } from "./redux/store";
+import type { Product } from "./types";
 
 // Warm up the API connection as early as possible so the first product
 // request does not pay for DNS + TLS negotiation.
@@ -34,19 +32,20 @@ if (!container) {
   throw new Error("Root element not found");
 }
 
-createRoot(container).render(
-  <Provider store={store}>
+const bootstrap = document.getElementById("product-bootstrap");
+const product = bootstrap?.textContent
+  ? (JSON.parse(bootstrap.textContent) as Product)
+  : undefined;
+const app = (
+  <Storefront store={product ? createStore(product) : store} restoreCart={!!product}>
     <BrowserRouter>
-      <ShopeContextProvider>
-        <App />
-        <ToastContainer
-          position="bottom-right"
-          autoClose={5000}
-          hideProgressBar={false}
-          theme="light"
-          transition={Bounce}
-        />
-      </ShopeContextProvider>
+      <StorefrontContent />
     </BrowserRouter>
-  </Provider>
+  </Storefront>
 );
+
+if (product) {
+  hydrateRoot(container, app);
+} else {
+  createRoot(container).render(app);
+}
