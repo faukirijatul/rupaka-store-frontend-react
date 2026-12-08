@@ -57,6 +57,9 @@ export default defineConfig(({ mode }) => {
     define: {
       __SITE_URL__: JSON.stringify(siteUrl),
     },
+    ssr: {
+      noExternal: true,
+    },
     build: {
       target: "es2020",
       cssCodeSplit: true,
