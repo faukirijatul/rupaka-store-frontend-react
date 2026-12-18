@@ -21,12 +21,7 @@ export function Logo({ className = "", markClassName = "h-9 w-9", textClassName 
 
   return (
     <span className={`flex items-center gap-2 ${className}`}>
-      <svg
-        className={`shrink-0 ${markClassName}`}
-        viewBox="0 0 64 64"
-        aria-hidden="true"
-        focusable="false"
-      >
+      <svg className={`shrink-0 ${markClassName}`} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#2563eb" />
@@ -42,6 +37,4 @@ export function Logo({ className = "", markClassName = "h-9 w-9", textClassName 
       <span className={`tracking-tight ${textClassName}`}>Rupaka</span>
     </span>
   );
-};
-
-
+}

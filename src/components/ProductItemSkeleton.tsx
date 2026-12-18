@@ -5,19 +5,19 @@ export function ProductItemSkeleton() {
         <div key={index} className="border border-gray-200 rounded-lg">
           {/* Image skeleton */}
           <div className="w-full h-48 bg-gray-200"></div>
-          
+
           {/* Content skeleton */}
           <div className="p-3 md:p-4 space-y-3">
             {/* Name skeleton */}
             <div className="h-4 bg-gray-200 rounded w-3/4"></div>
             <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-            
+
             {/* Price and sold skeleton */}
             <div className="flex justify-between">
               <div className="h-4 bg-gray-200 rounded w-1/3"></div>
               <div className="h-4 bg-gray-200 rounded w-1/4"></div>
             </div>
-            
+
             {/* Admin controls skeleton */}
             <div className="flex border-t border-gray-200">
               <div className="w-1/2 h-8 bg-gray-200 border-r border-gray-200"></div>
@@ -28,5 +28,4 @@ export function ProductItemSkeleton() {
       ))}
     </div>
   );
-};
-
+}

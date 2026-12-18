@@ -33,9 +33,7 @@ if (!container) {
 }
 
 const bootstrap = document.getElementById("product-bootstrap");
-const product = bootstrap?.textContent
-  ? (JSON.parse(bootstrap.textContent) as Product)
-  : undefined;
+const product = bootstrap?.textContent ? (JSON.parse(bootstrap.textContent) as Product) : undefined;
 const app = (
   <Storefront store={product ? createStore(product) : store} restoreCart={!!product}>
     <BrowserRouter>

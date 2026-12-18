@@ -50,87 +50,81 @@ const initialState: OrderState = {
 };
 
 // create order
-export const createOrder = createAsyncThunk<
-  OrderResponse,
-  CreateOrderPayload,
-  { rejectValue: string }
->("order/createOrder", async (data, { rejectWithValue }) => {
-  try {
-    const response = await api.post<OrderResponse>("/orders", data);
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Create order failed"));
+export const createOrder = createAsyncThunk<OrderResponse, CreateOrderPayload, { rejectValue: string }>(
+  "order/createOrder",
+  async (data, { rejectWithValue }) => {
+    try {
+      const response = await api.post<OrderResponse>("/orders", data);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Create order failed"));
+    }
   }
-});
+);
 
-export const createOrderStripe = createAsyncThunk<
-  StripeOrderResponse,
-  CreateOrderPayload,
-  { rejectValue: string }
->("order/createOrderStripe", async (data, { rejectWithValue }) => {
-  try {
-    const response = await api.post<StripeOrderResponse>("/orders", data);
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Create order failed"));
+export const createOrderStripe = createAsyncThunk<StripeOrderResponse, CreateOrderPayload, { rejectValue: string }>(
+  "order/createOrderStripe",
+  async (data, { rejectWithValue }) => {
+    try {
+      const response = await api.post<StripeOrderResponse>("/orders", data);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Create order failed"));
+    }
   }
-});
+);
 
 // get user orders
-export const getUserOrders = createAsyncThunk<
-  OrdersResponse,
-  void,
-  { rejectValue: string }
->("order/getUserOrders", async (_, { rejectWithValue }) => {
-  try {
-    const response = await api.get<OrdersResponse>("/orders");
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Get user orders failed"));
+export const getUserOrders = createAsyncThunk<OrdersResponse, void, { rejectValue: string }>(
+  "order/getUserOrders",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await api.get<OrdersResponse>("/orders");
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Get user orders failed"));
+    }
   }
-});
+);
 
-export const verifyPayment = createAsyncThunk<
-  OrderResponse,
-  VerifyPaymentPayload,
-  { rejectValue: string }
->("order/verifyPayment", async ({ orderId, session_id }, { rejectWithValue }) => {
-  try {
-    const response = await api.post<OrderResponse>("/orders/verify-stripe", {
-      orderId,
-      session_id,
-    });
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Verify payment failed"));
+export const verifyPayment = createAsyncThunk<OrderResponse, VerifyPaymentPayload, { rejectValue: string }>(
+  "order/verifyPayment",
+  async ({ orderId, session_id }, { rejectWithValue }) => {
+    try {
+      const response = await api.post<OrderResponse>("/orders/verify-stripe", {
+        orderId,
+        session_id,
+      });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Verify payment failed"));
+    }
   }
-});
+);
 
-export const getAllOrders = createAsyncThunk<
-  OrdersResponse,
-  OrderQuery | void,
-  { rejectValue: string }
->("order/getAllOrders", async (params, { rejectWithValue }) => {
-  try {
-    const response = await api.get<OrdersResponse>("/orders/all", { params: params ?? {} });
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Get orders failed"));
+export const getAllOrders = createAsyncThunk<OrdersResponse, OrderQuery | void, { rejectValue: string }>(
+  "order/getAllOrders",
+  async (params, { rejectWithValue }) => {
+    try {
+      const response = await api.get<OrdersResponse>("/orders/all", { params: params ?? {} });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Get orders failed"));
+    }
   }
-});
+);
 
-export const getOrderById = createAsyncThunk<
-  OrderResponse,
-  string,
-  { rejectValue: string }
->("order/getOrderById", async (orderId, { rejectWithValue }) => {
-  try {
-    const response = await api.get<OrderResponse>(`/orders/${orderId}`);
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Get order failed"));
+export const getOrderById = createAsyncThunk<OrderResponse, string, { rejectValue: string }>(
+  "order/getOrderById",
+  async (orderId, { rejectWithValue }) => {
+    try {
+      const response = await api.get<OrderResponse>(`/orders/${orderId}`);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Get order failed"));
+    }
   }
-});
+);
 
 export const updateOrderStatus = createAsyncThunk<
   OrderResponse,
@@ -141,9 +135,7 @@ export const updateOrderStatus = createAsyncThunk<
     const response = await api.put<OrderResponse>(`/orders/${orderId}`, { status });
     return response.data;
   } catch (error) {
-    return rejectWithValue(
-      getErrorMessage(error, "Update order status failed")
-    );
+    return rejectWithValue(getErrorMessage(error, "Update order status failed"));
   }
 });
 
@@ -181,9 +173,7 @@ const orderSlice = createSlice({
       })
       .addCase(getUserOrders.fulfilled, (state, action) => {
         state.getUserOrdersLoading = false;
-        state.userOrders = Array.isArray(action.payload?.orders)
-          ? action.payload.orders
-          : [];
+        state.userOrders = Array.isArray(action.payload?.orders) ? action.payload.orders : [];
       })
       .addCase(getUserOrders.rejected, (state, action) => {
         state.getUserOrdersLoading = false;
@@ -208,9 +198,7 @@ const orderSlice = createSlice({
       })
       .addCase(getAllOrders.fulfilled, (state, action) => {
         state.getOrdersLoading = false;
-        state.orders = Array.isArray(action.payload?.orders)
-          ? action.payload.orders
-          : [];
+        state.orders = Array.isArray(action.payload?.orders) ? action.payload.orders : [];
         state.totalPages = action.payload?.pages || 1;
       })
       .addCase(getAllOrders.rejected, (state, action) => {
@@ -235,16 +223,12 @@ const orderSlice = createSlice({
         state.updateOrderLoading = false;
         state.order = action.payload.order;
         // Update orders array if exists
-        const index = state.orders.findIndex(
-          (o) => o._id === action.payload.order._id
-        );
+        const index = state.orders.findIndex((o) => o._id === action.payload.order._id);
         if (index !== -1) {
           state.orders[index] = action.payload.order;
         }
         // Update userOrders array if exists
-        const userIndex = state.userOrders.findIndex(
-          (o) => o._id === action.payload.order._id
-        );
+        const userIndex = state.userOrders.findIndex((o) => o._id === action.payload.order._id);
         if (userIndex !== -1) {
           state.userOrders[userIndex] = action.payload.order;
         }

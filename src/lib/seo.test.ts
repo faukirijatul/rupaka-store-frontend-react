@@ -2,8 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { SITE_URL, applySeo, canonicalUrl, truncate } from "./seo";
 
-const metaContent = (selector: string) =>
-  document.querySelector(selector)?.getAttribute("content") ?? null;
+const metaContent = (selector: string) => document.querySelector(selector)?.getAttribute("content") ?? null;
 
 describe("seo helpers", () => {
   it("builds absolute canonical URLs", () => {
@@ -30,17 +29,11 @@ describe("seo helpers", () => {
     });
 
     expect(document.title).toBe("Collection — Rupaka");
-    expect(metaContent('meta[name="description"]')).toBe(
-      "Browse the catalogue"
-    );
+    expect(metaContent('meta[name="description"]')).toBe("Browse the catalogue");
     expect(metaContent('meta[name="robots"]')).toContain("index, follow");
     expect(metaContent('meta[property="og:type"]')).toBe("product");
-    expect(metaContent('meta[property="og:image"]')).toBe(
-      "https://cdn.test/og.jpg"
-    );
-    expect(
-      document.querySelector('#link-canonical')?.getAttribute("href")
-    ).toBe(`${SITE_URL}/collection`);
+    expect(metaContent('meta[property="og:image"]')).toBe("https://cdn.test/og.jpg");
+    expect(document.querySelector("#link-canonical")?.getAttribute("href")).toBe(`${SITE_URL}/collection`);
     expect(document.getElementById("page-structured-data")).not.toBeNull();
   });
 

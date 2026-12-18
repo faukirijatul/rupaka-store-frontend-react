@@ -37,5 +37,4 @@ export function CartSkeleton() {
       </div>
     </div>
   );
-};
-
+}

@@ -33,6 +33,4 @@ export function CartTotal() {
       </div>
     </div>
   );
-};
-
-
+}

@@ -2,10 +2,7 @@ export function OrdersSkeleton() {
   return (
     <div className="animate-pulse space-y-8">
       {[1, 2].map((_, index) => (
-        <div
-          key={index}
-          className="border rounded-lg shadow-sm overflow-hidden"
-        >
+        <div key={index} className="border rounded-lg shadow-sm overflow-hidden">
           {/* Skeleton header */}
           <div className="bg-gray-50 p-4 flex flex-col md:flex-row md:justify-between gap-2">
             <div className="space-y-2">
@@ -70,5 +67,4 @@ export function OrdersSkeleton() {
       ))}
     </div>
   );
-};
-
+}

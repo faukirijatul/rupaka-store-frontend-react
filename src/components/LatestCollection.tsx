@@ -17,19 +17,14 @@ export function LatestCollection() {
     setLoading(true);
     const getLatest = async () => {
       try {
-        const response = await axios.get<ProductsResponse>(
-          `${import.meta.env.VITE_API_URL}/api/v1/products`,
-          {
-            params: {
-              limit: 10,
-            },
-          }
-        );
+        const response = await axios.get<ProductsResponse>(`${import.meta.env.VITE_API_URL}/api/v1/products`, {
+          params: {
+            limit: 10,
+          },
+        });
         // The API is expected to return an array, but a failed or empty
         // response must never crash the render.
-        setLatestProduct(
-          Array.isArray(response.data?.products) ? response.data.products : []
-        );
+        setLatestProduct(Array.isArray(response.data?.products) ? response.data.products : []);
       } catch (error) {
         console.error("Error fetching latest products:", error);
         setLatestProduct([]);
@@ -47,9 +42,8 @@ export function LatestCollection() {
           <Title text1="LATEST" text2="COLLECTION" />
         </div>
         <p className="w-full md:w-3/4 lg:w-1/2 mx-auto text-sm md:text-base text-gray-600 mt-4">
-          Discover our newest arrivals featuring this season's must-have styles.
-          From casual everyday wear to elegant statement pieces, we've curated
-          the perfect collection for the modern fashion enthusiast.
+          Discover our newest arrivals featuring this season's must-have styles. From casual everyday wear to elegant
+          statement pieces, we've curated the perfect collection for the modern fashion enthusiast.
         </p>
       </div>
 
@@ -75,9 +69,7 @@ export function LatestCollection() {
           {/* Empty State */}
           {latestProduct.length === 0 && !loading && (
             <div className="text-center py-16">
-              <p className="text-gray-500">
-                No products available at the moment. Check back soon!
-              </p>
+              <p className="text-gray-500">No products available at the moment. Check back soon!</p>
             </div>
           )}
         </>
@@ -100,17 +92,10 @@ export function LatestCollection() {
             viewBox="0 0 24 24"
             stroke="currentColor"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M14 5l7 7m0 0l-7 7m7-7H3"
-            />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
           </svg>
         </button>
       </div>
     </div>
   );
-};
-
-
+}

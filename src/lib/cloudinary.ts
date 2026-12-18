@@ -9,8 +9,5 @@ export const optimizeImage = (url?: string, width = 500): string => {
     return url;
   }
 
-  return url.replace(
-    "/upload/",
-    `/upload/f_auto,q_auto,c_limit,w_${width}/`
-  );
+  return url.replace("/upload/", `/upload/f_auto,q_auto,c_limit,w_${width}/`);
 };

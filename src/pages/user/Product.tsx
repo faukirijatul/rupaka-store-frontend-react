@@ -14,14 +14,10 @@ import type { ProductSize } from "../../types";
 export function Product() {
   const { productId = "" } = useParams();
   const dispatch = useAppDispatch();
-  const { product, getProductLoading } = useAppSelector(
-    (state) => state.product
-  );
+  const { product, getProductLoading } = useAppSelector((state) => state.product);
   const { user } = useAppSelector((state) => state.user);
   const { currency } = useShopContext();
-  const [image, setImage] = useState(
-    () => (product?._id === productId ? product.image?.[0]?.url ?? "" : "")
-  );
+  const [image, setImage] = useState(() => (product?._id === productId ? (product.image?.[0]?.url ?? "") : ""));
   const [size, setSize] = useState<ProductSize>({
     size: "",
     quantity: 0,
@@ -52,9 +48,7 @@ export function Product() {
     }
 
     if (user) {
-      const result = await dispatch(
-        addToCart({ productId, size: size.size, quantity: Number(quantity) })
-      );
+      const result = await dispatch(addToCart({ productId, size: size.size, quantity: Number(quantity) }));
       if (addToCart.rejected.match(result)) {
         toast.error(result.payload || "Failed to add to cart");
       } else {
@@ -120,15 +114,10 @@ export function Product() {
                   <p>Select Size:</p>
                   <div className="flex flex-wrap gap-2">
                     {product.sizes?.map((item) => (
-                      <div
-                        key={item.size}
-                        className="flex flex-col items-center gap-1"
-                      >
+                      <div key={item.size} className="flex flex-col items-center gap-1">
                         <button
                           className={`border border-gray-700 py-1 px-3 ${
-                            item.size === size.size
-                              ? "bg-gray-700 text-white"
-                              : ""
+                            item.size === size.size ? "bg-gray-700 text-white" : ""
                           }`}
                           onClick={() => setSize(item)}
                         >
@@ -196,9 +185,7 @@ export function Product() {
                 <div className="flex gap-3">
                   <button
                     className={`bg-gray-700 active:bg-gray-900 text-white py-2 px-4 ${
-                      !size.size || !quantity
-                        ? "opacity-50 cursor-not-allowed"
-                        : ""
+                      !size.size || !quantity ? "opacity-50 cursor-not-allowed" : ""
                     }`}
                     onClick={handleAddToCart}
                     disabled={!size.size || !quantity}
@@ -216,16 +203,10 @@ export function Product() {
             </div>
 
             {/* related products */}
-            <RelatedProducts
-              category={product.category}
-              subCategory={product.subCategory}
-              productId={productId}
-            />
+            <RelatedProducts category={product.category} subCategory={product.subCategory} productId={productId} />
           </div>
         )
       )}
     </div>
   );
-};
-
-
+}

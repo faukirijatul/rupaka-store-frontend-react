@@ -17,19 +17,14 @@ export function BestSeller() {
     setLoading(true);
     const getBestSellers = async () => {
       try {
-        const response = await axios.get<ProductsResponse>(
-          `${import.meta.env.VITE_API_URL}/api/v1/products`,
-          {
-            params: {
-              sortBy: "sold",
-              sortOrder: "desc",
-              limit: 10,
-            },
-          }
-        );
-        setBestSeller(
-          Array.isArray(response.data?.products) ? response.data.products : []
-        );
+        const response = await axios.get<ProductsResponse>(`${import.meta.env.VITE_API_URL}/api/v1/products`, {
+          params: {
+            sortBy: "sold",
+            sortOrder: "desc",
+            limit: 10,
+          },
+        });
+        setBestSeller(Array.isArray(response.data?.products) ? response.data.products : []);
       } catch (error) {
         console.error("Error fetching best sellers:", error);
         setBestSeller([]);
@@ -47,9 +42,8 @@ export function BestSeller() {
           <Title text1="BEST" text2="SELLERS" />
         </div>
         <p className="w-full md:w-3/4 lg:w-1/2 mx-auto text-sm md:text-base text-gray-600 mt-4">
-          Explore our top-performing products loved by customers worldwide.
-          These best-selling items combine quality, style, and value that keep
-          shoppers coming back for more.
+          Explore our top-performing products loved by customers worldwide. These best-selling items combine quality,
+          style, and value that keep shoppers coming back for more.
         </p>
       </div>
 
@@ -75,9 +69,7 @@ export function BestSeller() {
           {/* Empty State */}
           {bestSeller.length === 0 && !loading && (
             <div className="text-center py-16">
-              <p className="text-gray-500">
-                No best sellers available at the moment. Check back soon!
-              </p>
+              <p className="text-gray-500">No best sellers available at the moment. Check back soon!</p>
             </div>
           )}
         </>
@@ -100,17 +92,10 @@ export function BestSeller() {
             viewBox="0 0 24 24"
             stroke="currentColor"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M14 5l7 7m0 0l-7 7m7-7H3"
-            />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
           </svg>
         </button>
       </div>
     </div>
   );
-};
-
-
+}

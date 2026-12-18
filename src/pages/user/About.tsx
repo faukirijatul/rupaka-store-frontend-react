@@ -17,23 +17,20 @@ export function About() {
 
         <div className="flex flex-col gap-3">
           <p className="text-justify">
-            Rupaka began with a simple observation: shopping for everyday
-            clothing online should be quick, honest and free of guesswork. What
-            started as a small catalogue of wardrobe staples has grown into a
-            curated store for men, women and kids.
+            Rupaka began with a simple observation: shopping for everyday clothing online should be quick, honest and
+            free of guesswork. What started as a small catalogue of wardrobe staples has grown into a curated store for
+            men, women and kids.
           </p>
           <p className="text-justify">
-            Every piece we carry is chosen for fit, fabric and versatility —
-            from everyday tops and bottoms to dresses and accessories. We keep
-            stock counts accurate in real time, source from trusted suppliers,
-            and ship from Bogor, Indonesia to customers across the country.
+            Every piece we carry is chosen for fit, fabric and versatility — from everyday tops and bottoms to dresses
+            and accessories. We keep stock counts accurate in real time, source from trusted suppliers, and ship from
+            Bogor, Indonesia to customers across the country.
           </p>
           <h2 className="text-xl font-semibold">Our Mission</h2>
           <p className="text-justify">
-            Our mission at Rupaka is to make good clothing accessible: clear
-            sizing, real availability, fair prices and a checkout that respects
-            your time. From browsing to delivery and order tracking, we aim to
-            keep the experience simple and dependable.
+            Our mission at Rupaka is to make good clothing accessible: clear sizing, real availability, fair prices and
+            a checkout that respects your time. From browsing to delivery and order tracking, we aim to keep the
+            experience simple and dependable.
           </p>
         </div>
       </div>
@@ -46,30 +43,25 @@ export function About() {
         <div className="border p-4 md:p-8 flex flex-col gap-5">
           <h3 className="font-bold">1. Exclusive Selection</h3>
           <p>
-            We offer a considered range of products for every wardrobe. From
-            tops and bottoms to dresses and accessories, our selection is
-            curated for men, women and kids.
+            We offer a considered range of products for every wardrobe. From tops and bottoms to dresses and
+            accessories, our selection is curated for men, women and kids.
           </p>
         </div>
         <div className="border p-4 md:p-8 flex flex-col gap-5">
           <h3 className="font-bold">2. Fast Shipping</h3>
           <p>
-            With our fast shipping rates, customers can enjoy their purchases
-            quickly and easily. From the moment they place their order to the
-            moment they receive their product, we're there to help.
+            With our fast shipping rates, customers can enjoy their purchases quickly and easily. From the moment they
+            place their order to the moment they receive their product, we're there to help.
           </p>
         </div>
         <div className="border p-4 md:p-8 flex flex-col gap-5">
           <h3 className="font-bold">3. Customer Support</h3>
           <p>
-            Rupaka offers a dedicated customer support team who are here to help
-            you with any questions or concerns you may have. From troubleshooting
-            orders to resolving issues, we're here to support you.
+            Rupaka offers a dedicated customer support team who are here to help you with any questions or concerns you
+            may have. From troubleshooting orders to resolving issues, we're here to support you.
           </p>
         </div>
       </div>
     </div>
   );
-};
-
-
+}

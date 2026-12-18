@@ -4,9 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { ShopContext, type ShopContextValue } from "../context/ShopContext";
 import { CartTotal } from "./CartTotal";
 
-const buildContextValue = (
-  overrides: Partial<ShopContextValue> = {}
-): ShopContextValue => ({
+const buildContextValue = (overrides: Partial<ShopContextValue> = {}): ShopContextValue => ({
   currency: "Rp",
   deliveryFee: 20000,
   search: "",
@@ -38,12 +36,8 @@ describe("CartTotal", () => {
 
     const [subtotal, shipping, total] = screen.getAllByText(/^Rp /);
 
-    expect(subtotal).toHaveTextContent(
-      `Rp ${(200000).toLocaleString("id")}`
-    );
-    expect(shipping).toHaveTextContent(
-      `Rp ${(20000).toLocaleString("id")}`
-    );
+    expect(subtotal).toHaveTextContent(`Rp ${(200000).toLocaleString("id")}`);
+    expect(shipping).toHaveTextContent(`Rp ${(20000).toLocaleString("id")}`);
     expect(total).toHaveTextContent(`Rp ${(220000).toLocaleString("id")}`);
   });
 
@@ -53,9 +47,7 @@ describe("CartTotal", () => {
     const [subtotal, shipping, total] = screen.getAllByText(/^Rp /);
 
     expect(subtotal).toHaveTextContent("Rp 0");
-    expect(shipping).toHaveTextContent(
-      `Rp ${(15000).toLocaleString("id")}`
-    );
+    expect(shipping).toHaveTextContent(`Rp ${(15000).toLocaleString("id")}`);
     expect(total).toHaveTextContent(`Rp ${(15000).toLocaleString("id")}`);
   });
 });

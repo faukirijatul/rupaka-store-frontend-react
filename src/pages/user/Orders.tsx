@@ -12,9 +12,7 @@ import { getUserOrders } from "../../redux/slices/orderSlice";
 export function Orders() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const { getUserOrdersLoading, userOrders } = useAppSelector(
-    (state) => state.order
-  );
+  const { getUserOrdersLoading, userOrders } = useAppSelector((state) => state.order);
 
   useEffect(() => {
     dispatch(getUserOrders());
@@ -42,22 +40,13 @@ export function Orders() {
       ) : userOrders && userOrders.length > 0 ? (
         <div className="space-y-8">
           {userOrders.map((order) => (
-            <div
-              key={order._id}
-              className="border rounded-lg shadow-sm overflow-hidden"
-            >
+            <div key={order._id} className="border rounded-lg shadow-sm overflow-hidden">
               {/* Order header */}
               <div className="bg-gray-50 p-4 flex flex-col md:flex-row md:justify-between md:items-center gap-2">
                 <div>
-                  <p className="font-medium">
-                    Order #{order._id.substring(order._id.length - 8)}
-                  </p>
-                  <p className="text-sm text-gray-500">
-                    Placed on: {formatDate(order.createdAt)}
-                  </p>
-                  <p className="text-sm text-gray-500">
-                    Last updated: {formatDate(order.updatedAt)}
-                  </p>
+                  <p className="font-medium">Order #{order._id.substring(order._id.length - 8)}</p>
+                  <p className="text-sm text-gray-500">Placed on: {formatDate(order.createdAt)}</p>
+                  <p className="text-sm text-gray-500">Last updated: {formatDate(order.updatedAt)}</p>
                 </div>
                 <div className="flex flex-col md:items-end">
                   <div className="flex items-center gap-2">
@@ -66,18 +55,16 @@ export function Orders() {
                         order.status === "Delivered"
                           ? "bg-green-500"
                           : order.status === "Shipped"
-                          ? "bg-blue-500"
-                          : order.status === "Cancelled"
-                          ? "bg-red-500"
-                          : "bg-yellow-500"
+                            ? "bg-blue-500"
+                            : order.status === "Cancelled"
+                              ? "bg-red-500"
+                              : "bg-yellow-500"
                       }`}
                     ></div>
                     <p className="text-sm md:text-base">{order.status}</p>
                   </div>
                   <p className="text-sm">
-                    {order.paymentMethod === "cod"
-                      ? "Cash on Delivery"
-                      : "Online Payment"}
+                    {order.paymentMethod === "cod" ? "Cash on Delivery" : "Online Payment"}
                     {order.payment ? " (Paid)" : " (Pending)"}
                   </p>
                 </div>
@@ -90,16 +77,13 @@ export function Orders() {
                     <div>
                       <p className="text-sm font-medium mb-1">Shipping to:</p>
                       <p className="text-sm">
-                        {order.deliveryData.fullName} |{" "}
-                        {order.deliveryData.phone}
+                        {order.deliveryData.fullName} | {order.deliveryData.phone}
                       </p>
                       <p className="text-sm">{order.deliveryData.email}</p>
                       <p className="text-sm">
-                        {order.deliveryData.street &&
-                          order.deliveryData.street + ", "}
+                        {order.deliveryData.street && order.deliveryData.street + ", "}
                         {order.deliveryData.state}, {order.deliveryData.city}
-                        {order.deliveryData.zipCode &&
-                          ", " + order.deliveryData.zipCode}
+                        {order.deliveryData.zipCode && ", " + order.deliveryData.zipCode}
                       </p>
                     </div>
 
@@ -113,8 +97,7 @@ export function Orders() {
                       Subtotal: {currency} {order.amount.toLocaleString("id")}
                     </p>
                     <p className="text-sm">
-                      Shipping: {currency}{" "}
-                      {order.deliveryFee.toLocaleString("id")}
+                      Shipping: {currency} {order.deliveryFee.toLocaleString("id")}
                     </p>
                     <p className="text-sm font-medium">
                       Total: {currency} {order.totalAmount.toLocaleString("id")}
@@ -136,13 +119,10 @@ export function Orders() {
                           className="w-16 sm:w-20 h-16 sm:h-20 object-cover rounded"
                         />
                         <div className="">
-                          <p className="font-medium text-base line-clamp-2">
-                            {item.product.name}
-                          </p>
+                          <p className="font-medium text-base line-clamp-2">{item.product.name}</p>
                           <div className="flex flex-wrap items-center gap-3 mt-2 text-base text-gray-700">
                             <p className="text-lg">
-                              {currency}{" "}
-                              {item.product.price.toLocaleString("id")}
+                              {currency} {item.product.price.toLocaleString("id")}
                             </p>
                             <p className="">Quantity: {item.quantity}</p>
                             <p className="">Size: {item.size}</p>
@@ -169,12 +149,8 @@ export function Orders() {
         </div>
       ) : (
         <div className="text-center py-20">
-          <h2 className="text-xl font-medium text-gray-700 mb-4">
-            No Orders Found
-          </h2>
-          <p className="text-gray-500 mb-6">
-            You haven't placed any orders yet. Start shopping now!
-          </p>
+          <h2 className="text-xl font-medium text-gray-700 mb-4">No Orders Found</h2>
+          <p className="text-gray-500 mb-6">You haven't placed any orders yet. Start shopping now!</p>
           <button
             className="bg-gray-700 text-white py-2 px-4 hover:bg-gray-900 transition-colors rounded"
             onClick={() => navigate("/collection")}
@@ -185,6 +161,4 @@ export function Orders() {
       )}
     </div>
   );
-};
-
-
+}

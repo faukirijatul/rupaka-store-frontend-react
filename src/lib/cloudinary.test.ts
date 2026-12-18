@@ -4,8 +4,7 @@ import { optimizeImage } from "./cloudinary";
 
 describe("optimizeImage", () => {
   it("adds auto format, auto quality and width to Cloudinary URLs", () => {
-    const url =
-      "https://res.cloudinary.com/demo/image/upload/v1712345678/rupaka/products/p1.jpg";
+    const url = "https://res.cloudinary.com/demo/image/upload/v1712345678/rupaka/products/p1.jpg";
 
     expect(optimizeImage(url, 400)).toBe(
       "https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,c_limit,w_400/v1712345678/rupaka/products/p1.jpg"

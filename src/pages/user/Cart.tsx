@@ -7,12 +7,7 @@ import { CartTotal } from "../../components/CartTotal";
 import { CartSkeleton } from "../../components/CartSkeleton";
 import { useShopContext } from "../../context/ShopContext";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import {
-  removeFromCart,
-  removeFromLocalCart,
-  updateCartItem,
-  updateLocalCart,
-} from "../../redux/slices/cartSlice";
+import { removeFromCart, removeFromLocalCart, updateCartItem, updateLocalCart } from "../../redux/slices/cartSlice";
 
 export function Cart() {
   const { cartData, currency } = useShopContext();
@@ -21,11 +16,7 @@ export function Cart() {
   const { getCartLoading } = useAppSelector((state) => state.cart);
   const dispatch = useAppDispatch();
 
-  const increaseQuantity = async (
-    productId: string,
-    size: string,
-    currentQuantity: number
-  ) => {
+  const increaseQuantity = async (productId: string, size: string, currentQuantity: number) => {
     if (user) {
       const result = await dispatch(
         updateCartItem({
@@ -38,17 +29,11 @@ export function Cart() {
         toast.error(result.payload || "Failed to update quantity");
       }
     } else {
-      dispatch(
-        updateLocalCart({ productId, size, quantity: currentQuantity + 1 })
-      );
+      dispatch(updateLocalCart({ productId, size, quantity: currentQuantity + 1 }));
     }
   };
 
-  const decreaseQuantity = async (
-    productId: string,
-    size: string,
-    currentQuantity: number
-  ) => {
+  const decreaseQuantity = async (productId: string, size: string, currentQuantity: number) => {
     if (currentQuantity > 1) {
       if (user) {
         const result = await dispatch(
@@ -62,9 +47,7 @@ export function Cart() {
           toast.error(result.payload || "Failed to update quantity");
         }
       } else {
-        dispatch(
-          updateLocalCart({ productId, size, quantity: currentQuantity - 1 })
-        );
+        dispatch(updateLocalCart({ productId, size, quantity: currentQuantity - 1 }));
       }
     }
   };
@@ -93,12 +76,8 @@ export function Cart() {
         <CartSkeleton />
       ) : !cartData || cartData.length === 0 ? (
         <div className="text-center py-20">
-          <h2 className="text-xl font-medium text-gray-700 mb-4">
-            Your cart is empty
-          </h2>
-          <p className="text-gray-500 mb-6">
-            Looks like you haven't added any items yet.
-          </p>
+          <h2 className="text-xl font-medium text-gray-700 mb-4">Your cart is empty</h2>
+          <p className="text-gray-500 mb-6">Looks like you haven't added any items yet.</p>
           <button
             className="bg-gray-700 text-white py-2 px-4 hover:bg-gray-900 transition-colors rounded"
             onClick={() => navigate("/collection")}
@@ -115,11 +94,7 @@ export function Cart() {
                 className="py-4 border-t border-b text-gray-700 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4"
               >
                 <div className="flex items-start gap-6">
-                  <img
-                    src={product.product.image[0].url}
-                    alt={product.product.name}
-                    className="w-16 sm:w-20 border"
-                  />
+                  <img src={product.product.image[0].url} alt={product.product.name} className="w-16 sm:w-20 border" />
                   <div>
                     <p
                       className="text-base sm:text-lg font-medium line-clamp-2 leading-6 sm:leading-6"
@@ -129,12 +104,9 @@ export function Cart() {
                     </p>
                     <div className="flex items-center gap-5 mt-2">
                       <p>
-                        {currency}{" "}
-                        {product.product.price.toLocaleString("id-ID")}
+                        {currency} {product.product.price.toLocaleString("id-ID")}
                       </p>
-                      <p className="px-2 sm:px-3 sm:py-1 border bg-slate-50">
-                        {product.size}
-                      </p>
+                      <p className="px-2 sm:px-3 sm:py-1 border bg-slate-50">{product.size}</p>
                     </div>
                   </div>
                 </div>
@@ -145,11 +117,7 @@ export function Cart() {
                         className="border border-gray-700 py-1 px-3 active:bg-gray-200"
                         onClick={() => {
                           if (product.quantity > 1) {
-                            decreaseQuantity(
-                              product.product._id,
-                              product.size,
-                              product.quantity
-                            );
+                            decreaseQuantity(product.product._id, product.size, product.quantity);
                           }
                         }}
                       >
@@ -163,29 +131,18 @@ export function Cart() {
                       />
                       <button
                         className="border border-gray-700 py-1 px-3 active:bg-gray-200"
-                        onClick={() =>
-                          increaseQuantity(
-                            product.product._id,
-                            product.size,
-                            product.quantity
-                          )
-                        }
+                        onClick={() => increaseQuantity(product.product._id, product.size, product.quantity)}
                       >
                         +
                       </button>
                     </div>
                     <p className="font-semibold">
-                      {currency}{" "}
-                      {(
-                        product.product.price * product.quantity
-                      ).toLocaleString("id")}
+                      {currency} {(product.product.price * product.quantity).toLocaleString("id")}
                     </p>
                   </div>
                   <AiOutlineDelete
                     className="text-2xl hover:text-red-400 cursor-pointer"
-                    onClick={() =>
-                      handleDelete(product.product._id, product.size)
-                    }
+                    onClick={() => handleDelete(product.product._id, product.size)}
                   />
                 </div>
               </div>
@@ -210,6 +167,4 @@ export function Cart() {
       )}
     </div>
   );
-};
-
-
+}

@@ -58,72 +58,65 @@ const initialState: CartState = {
   removeFromCartError: null,
 };
 
-export const addToCart = createAsyncThunk<
-  CartResponse,
-  CartItemInput,
-  { rejectValue: string }
->("cart/addToCart", async (data, { rejectWithValue }) => {
-  try {
-    const response = await api.post<CartResponse>("/", { action: "add", ...data });
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Add to cart failed"));
+export const addToCart = createAsyncThunk<CartResponse, CartItemInput, { rejectValue: string }>(
+  "cart/addToCart",
+  async (data, { rejectWithValue }) => {
+    try {
+      const response = await api.post<CartResponse>("/", { action: "add", ...data });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Add to cart failed"));
+    }
   }
-});
+);
 
-export const bulkAddToCart = createAsyncThunk<
-  CartResponse,
-  BulkCartItemInput[],
-  { rejectValue: string }
->("cart/bulkAddToCart", async (products, { rejectWithValue }) => {
-  try {
-    const response = await api.post<CartResponse>("/", { action: "bulk-add", products });
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Bulk add to cart failed"));
+export const bulkAddToCart = createAsyncThunk<CartResponse, BulkCartItemInput[], { rejectValue: string }>(
+  "cart/bulkAddToCart",
+  async (products, { rejectWithValue }) => {
+    try {
+      const response = await api.post<CartResponse>("/", { action: "bulk-add", products });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Bulk add to cart failed"));
+    }
   }
-});
+);
 
-export const getCart = createAsyncThunk<
-  CartResponse,
-  void,
-  { rejectValue: string }
->("cart/getCart", async (_, { rejectWithValue }) => {
-  try {
-    const response = await api.get<CartResponse>("/");
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Get cart failed"));
+export const getCart = createAsyncThunk<CartResponse, void, { rejectValue: string }>(
+  "cart/getCart",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await api.get<CartResponse>("/");
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Get cart failed"));
+    }
   }
-});
+);
 
-export const updateCartItem = createAsyncThunk<
-  CartResponse,
-  UpdateCartItemPayload,
-  { rejectValue: string }
->("cart/updateCartItem", async (item, { rejectWithValue }) => {
-  try {
-    const response = await api.put<CartResponse>("/", { action: "update", ...item });
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Update cart item failed"));
+export const updateCartItem = createAsyncThunk<CartResponse, UpdateCartItemPayload, { rejectValue: string }>(
+  "cart/updateCartItem",
+  async (item, { rejectWithValue }) => {
+    try {
+      const response = await api.put<CartResponse>("/", { action: "update", ...item });
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Update cart item failed"));
+    }
   }
-});
+);
 
-export const removeFromCart = createAsyncThunk<
-  CartResponse,
-  RemoveFromCartPayload,
-  { rejectValue: string }
->("cart/removeFromCart", async ({ productId, size }, { rejectWithValue }) => {
-  try {
-    const response = await api.delete<CartResponse>(
-      `/products/${productId}/${size}`
-    );
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Remove from cart failed"));
+export const removeFromCart = createAsyncThunk<CartResponse, RemoveFromCartPayload, { rejectValue: string }>(
+  "cart/removeFromCart",
+  async ({ productId, size }, { rejectWithValue }) => {
+    try {
+      const response = await api.delete<CartResponse>(`/products/${productId}/${size}`);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Remove from cart failed"));
+    }
   }
-});
+);
 
 const cartSlice = createSlice({
   name: "cart",
@@ -134,9 +127,7 @@ const cartSlice = createSlice({
     },
     addToLocalCart: (state, action: PayloadAction<CartItem>) => {
       const { product, size, quantity } = action.payload;
-      const existingIndex = state.items.findIndex(
-        (item) => item.product._id === product._id && item.size === size
-      );
+      const existingIndex = state.items.findIndex((item) => item.product._id === product._id && item.size === size);
       if (existingIndex !== -1) {
         state.items[existingIndex].quantity += quantity;
       } else {
@@ -146,22 +137,15 @@ const cartSlice = createSlice({
     },
     updateLocalCart: (state, action: PayloadAction<UpdateCartItemPayload>) => {
       const { productId, size, quantity } = action.payload;
-      const itemIndex = state.items.findIndex(
-        (item) => item.product._id === productId && item.size === size
-      );
+      const itemIndex = state.items.findIndex((item) => item.product._id === productId && item.size === size);
       if (itemIndex !== -1) {
         state.items[itemIndex].quantity = quantity;
         localStorage.setItem("cartItems", JSON.stringify(state.items));
       }
     },
-    removeFromLocalCart: (
-      state,
-      action: PayloadAction<RemoveFromCartPayload>
-    ) => {
+    removeFromLocalCart: (state, action: PayloadAction<RemoveFromCartPayload>) => {
       const { productId, size } = action.payload;
-      state.items = state.items.filter(
-        (item) => !(item.product._id === productId && item.size === size)
-      );
+      state.items = state.items.filter((item) => !(item.product._id === productId && item.size === size));
       localStorage.setItem("cartItems", JSON.stringify(state.items));
     },
     clearLocalCart: (state) => {
@@ -239,11 +223,6 @@ const cartSlice = createSlice({
   },
 });
 
-export const {
-  restoreLocalCart,
-  addToLocalCart,
-  updateLocalCart,
-  removeFromLocalCart,
-  clearLocalCart,
-} = cartSlice.actions;
+export const { restoreLocalCart, addToLocalCart, updateLocalCart, removeFromLocalCart, clearLocalCart } =
+  cartSlice.actions;
 export default cartSlice.reducer;

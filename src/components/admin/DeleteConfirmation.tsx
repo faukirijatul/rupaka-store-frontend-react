@@ -18,8 +18,7 @@ export function DeleteConfirmation({
       <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
         <h2 className="text-xl font-semibold mb-4">Confirm Deletion</h2>
         <p className="text-gray-700">
-          Are you sure you want to delete{" "}
-          <span className="font-medium">"{productName}"</span>?
+          Are you sure you want to delete <span className="font-medium">"{productName}"</span>?
         </p>
         <p className="text-gray-700 mb-6">This action cannot be undone.</p>
         <div className="flex justify-end gap-4">
@@ -40,6 +39,4 @@ export function DeleteConfirmation({
       </div>
     </div>
   );
-};
-
-
+}

@@ -13,9 +13,7 @@ export const createStore = (product?: Product) => {
       cart: cartReducer,
       order: orderSlice,
     },
-    preloadedState: product
-      ? { cart: { ...cartReducer(undefined, { type: "@@INIT" }), items: [] } }
-      : undefined,
+    preloadedState: product ? { cart: { ...cartReducer(undefined, { type: "@@INIT" }), items: [] } } : undefined,
   });
   if (product) {
     store.dispatch(getProduct.fulfilled({ success: true, product }, "", product._id));

@@ -6,6 +6,4 @@ export function AllProducts() {
       <Collection />
     </div>
   );
-};
-
-
+}

@@ -9,13 +9,9 @@ import type { UpdateUserPayload } from "../../types";
 
 export function Profile() {
   const dispatch = useAppDispatch();
-  const {
-    user,
-    isAuthenticated,
-    getUserLoading,
-    updateUserLoading,
-    updateUserError,
-  } = useAppSelector((state) => state.user);
+  const { user, isAuthenticated, getUserLoading, updateUserLoading, updateUserError } = useAppSelector(
+    (state) => state.user
+  );
 
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
@@ -89,12 +85,8 @@ export function Profile() {
       <div className="border-t pt-16 min-h-[60vh]">
         <Title text1="YOUR" text2="PROFILE" />
         <div className="text-center py-20">
-          <h2 className="text-xl font-medium text-gray-700 mb-4">
-            Please Login
-          </h2>
-          <p className="text-gray-500 mb-6">
-            You need to be logged in to view your profile.
-          </p>
+          <h2 className="text-xl font-medium text-gray-700 mb-4">Please Login</h2>
+          <p className="text-gray-500 mb-6">You need to be logged in to view your profile.</p>
         </div>
       </div>
     );
@@ -111,9 +103,7 @@ export function Profile() {
           <div className="space-y-6">
             {/* Name */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Name
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
               {isEditing ? (
                 <input
                   type="text"
@@ -130,9 +120,7 @@ export function Profile() {
 
             {/* Email */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Email
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
               {isEditing ? (
                 <input
                   type="email"
@@ -150,9 +138,7 @@ export function Profile() {
             {/* Password */}
             {isEditing && (
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  New Password (optional)
-                </label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">New Password (optional)</label>
                 <input
                   type="password"
                   name="password"
@@ -166,29 +152,19 @@ export function Profile() {
 
             {/* Role */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Role
-              </label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Role</label>
               <p className="text-gray-900 capitalize">{user.role}</p>
             </div>
 
             {/* Timestamps */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Joined At
-                </label>
-                <p className="text-gray-900">
-                  {new Date(user.createdAt).toLocaleString()}
-                </p>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Joined At</label>
+                <p className="text-gray-900">{new Date(user.createdAt).toLocaleString()}</p>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Last Updated
-                </label>
-                <p className="text-gray-900">
-                  {new Date(user.updatedAt).toLocaleString()}
-                </p>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Last Updated</label>
+                <p className="text-gray-900">{new Date(user.updatedAt).toLocaleString()}</p>
               </div>
             </div>
 
@@ -232,14 +208,10 @@ export function Profile() {
             </div>
 
             {/* Error Message */}
-            {updateUserError && (
-              <p className="text-red-500 text-sm">{updateUserError}</p>
-            )}
+            {updateUserError && <p className="text-red-500 text-sm">{updateUserError}</p>}
           </div>
         </form>
       </div>
     </div>
   );
-};
-
-
+}

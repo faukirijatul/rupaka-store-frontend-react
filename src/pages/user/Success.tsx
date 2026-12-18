@@ -6,8 +6,7 @@ import { verifyPayment } from "../../redux/slices/orderSlice";
 
 export function Success() {
   const dispatch = useAppDispatch();
-  const { verifyPaymentSuccess, verifyPaymentError, verifyPaymentLoading } =
-    useAppSelector((state) => state.order);
+  const { verifyPaymentSuccess, verifyPaymentError, verifyPaymentLoading } = useAppSelector((state) => state.order);
   const [searchParams] = useSearchParams();
   const orderId = searchParams.get("orderId");
   const session_id = searchParams.get("session_id");
@@ -28,9 +27,7 @@ export function Success() {
                 <div className="w-12 h-12 border-4 border-blue-200 rounded-full animate-spin animate-reverse border-t-blue-400"></div>
               </div>
             </div>
-            <p className="text-lg font-medium text-gray-600 animate-pulse">
-              Verifying your payment...
-            </p>
+            <p className="text-lg font-medium text-gray-600 animate-pulse">Verifying your payment...</p>
           </div>
         )}
 
@@ -46,22 +43,14 @@ export function Success() {
                   viewBox="0 0 24 24"
                   xmlns="http://www.w3.org/2000/svg"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M5 13l4 4L19 7"
-                  ></path>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                 </svg>
               </div>
               <div className="absolute inset-0 animate-pulse-ring w-20 h-20 rounded-full border-4 border-green-300"></div>
             </div>
-            <h1 className="text-2xl font-semibold text-green-600">
-              Payment Successful!
-            </h1>
+            <h1 className="text-2xl font-semibold text-green-600">Payment Successful!</h1>
             <p className="text-gray-600 max-w-md">
-              Your order (ID: {orderId}) has been successfully verified. Thank
-              you for your purchase!
+              Your order (ID: {orderId}) has been successfully verified. Thank you for your purchase!
             </p>
             <Link
               to="/orders"
@@ -84,23 +73,15 @@ export function Success() {
                   viewBox="0 0 24 24"
                   xmlns="http://www.w3.org/2000/svg"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M6 18L18 6M6 6l12 12"
-                  ></path>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
                 </svg>
               </div>
               <div className="absolute inset-0 animate-pulse-ring w-20 h-20 rounded-full border-4 border-red-300"></div>
             </div>
-            <h1 className="text-2xl font-semibold text-red-600">
-              Payment Verification Failed
-            </h1>
+            <h1 className="text-2xl font-semibold text-red-600">Payment Verification Failed</h1>
             <p className="text-gray-600 max-w-md">
               There was an issue verifying your payment
-              {orderId ? ` (Order ID: ${orderId})` : ""}. Please contact support
-              if this persists.
+              {orderId ? ` (Order ID: ${orderId})` : ""}. Please contact support if this persists.
             </p>
             <Link
               to="/cart"
@@ -113,6 +94,4 @@ export function Success() {
       </div>
     </div>
   );
-};
-
-
+}

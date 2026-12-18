@@ -23,11 +23,8 @@ interface CollectionFilters {
 
 export function Collection() {
   const dispatch = useAppDispatch();
-  const { products, totalPages, getAllProductsLoading } = useAppSelector(
-    (state) => state.product
-  );
-  const { search: contextSearch, setSearch: setContextSearch } =
-    useShopContext();
+  const { products, totalPages, getAllProductsLoading } = useAppSelector((state) => state.product);
+  const { search: contextSearch, setSearch: setContextSearch } = useShopContext();
   const navigate = useNavigate();
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
@@ -55,13 +52,7 @@ export function Collection() {
       setContextSearch(searchFromUrl);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    location.search,
-    contextSearch,
-    setContextSearch,
-    searchParams,
-    filters.search,
-  ]);
+  }, [location.search, contextSearch, setContextSearch, searchParams, filters.search]);
 
   // Fetch products when filters change
   useEffect(() => {
@@ -80,16 +71,11 @@ export function Collection() {
       queryParams.set("search", newFilters.search);
     }
     newFilters.category.forEach((cat) => queryParams.append("category", cat));
-    newFilters.subCategory.forEach((subCat) =>
-      queryParams.append("subCategory", subCat)
-    );
-    if (newFilters.sortBy !== "createdAt")
-      queryParams.set("sortBy", newFilters.sortBy);
-    if (newFilters.sortOrder !== "desc")
-      queryParams.set("sortOrder", newFilters.sortOrder);
+    newFilters.subCategory.forEach((subCat) => queryParams.append("subCategory", subCat));
+    if (newFilters.sortBy !== "createdAt") queryParams.set("sortBy", newFilters.sortBy);
+    if (newFilters.sortOrder !== "desc") queryParams.set("sortOrder", newFilters.sortOrder);
     if (newFilters.page !== 1) queryParams.set("page", String(newFilters.page));
-    if (newFilters.limit !== 40)
-      queryParams.set("limit", String(newFilters.limit));
+    if (newFilters.limit !== 40) queryParams.set("limit", String(newFilters.limit));
 
     navigate(`${location.pathname}?${queryParams.toString()}`, {
       replace: true,
@@ -171,10 +157,7 @@ export function Collection() {
     <div className="flex flex-col sm:flex-row gap-1 sm:gap-10 pt-10 border-t min-h-[80vh]">
       {/* Filter Options */}
       <div className="min-w-[200px]">
-        <p
-          className="my-2 text-xl flex items-center cursor-pointer gap-2"
-          onClick={() => setShowFilter(!showFilter)}
-        >
+        <p className="my-2 text-xl flex items-center cursor-pointer gap-2" onClick={() => setShowFilter(!showFilter)}>
           <span>Filters</span>
           <FaChevronDown
             className={`${
@@ -183,11 +166,7 @@ export function Collection() {
           />
         </p>
         {/* Category Filter */}
-        <div
-          className={`border border-gray-300 pl-5 py-3 my-5 ${
-            showFilter ? "" : "hidden"
-          } sm:block`}
-        >
+        <div className={`border border-gray-300 pl-5 py-3 my-5 ${showFilter ? "" : "hidden"} sm:block`}>
           <p className="mb-3 text-sm font-medium">Categories</p>
           <div className="flex flex-col gap-2 text-sm font-light text-gray-700">
             {["Men", "Women", "Kids"].map((category) => (
@@ -208,29 +187,23 @@ export function Collection() {
         </div>
 
         {/* Sub Category Filter */}
-        <div
-          className={`border border-gray-300 pl-5 py-3 my-5 ${
-            showFilter ? "" : "hidden"
-          } sm:block`}
-        >
+        <div className={`border border-gray-300 pl-5 py-3 my-5 ${showFilter ? "" : "hidden"} sm:block`}>
           <p className="mb-3 text-sm font-medium">Type</p>
           <div className="flex flex-col gap-2 text-sm font-light text-gray-700">
-            {["Topwear", "Bottomwear", "Dresses", "Accessories"].map(
-              (subCategory) => (
-                <p key={subCategory} className="flex gap-2">
-                  <input
-                    type="checkbox"
-                    value={subCategory}
-                    id={subCategory}
-                    checked={filters.subCategory.includes(subCategory)}
-                    onChange={() => handleSubCategory(subCategory)}
-                  />
-                  <label htmlFor={subCategory} className="cursor-pointer">
-                    {subCategory}
-                  </label>
-                </p>
-              )
-            )}
+            {["Topwear", "Bottomwear", "Dresses", "Accessories"].map((subCategory) => (
+              <p key={subCategory} className="flex gap-2">
+                <input
+                  type="checkbox"
+                  value={subCategory}
+                  id={subCategory}
+                  checked={filters.subCategory.includes(subCategory)}
+                  onChange={() => handleSubCategory(subCategory)}
+                />
+                <label htmlFor={subCategory} className="cursor-pointer">
+                  {subCategory}
+                </label>
+              </p>
+            ))}
           </div>
         </div>
       </div>
@@ -277,12 +250,9 @@ export function Collection() {
             </div>
             {filteredProducts.length === 0 && (
               <div className="text-center py-16">
-                <p className="text-gray-600 font-medium">
-                  No products match your filters.
-                </p>
+                <p className="text-gray-600 font-medium">No products match your filters.</p>
                 <p className="text-sm text-gray-500 mt-2">
-                  Try clearing the category filters or search for something
-                  else.
+                  Try clearing the category filters or search for something else.
                 </p>
               </div>
             )}
@@ -305,9 +275,7 @@ export function Collection() {
             <button
               key={index}
               onClick={() => handlePageChange(index + 1)}
-              className={`mx-2 px-4 py-2 border rounded ${
-                filters.page === index + 1 ? "bg-black text-white" : ""
-              }`}
+              className={`mx-2 px-4 py-2 border rounded ${filters.page === index + 1 ? "bg-black text-white" : ""}`}
             >
               {index + 1}
             </button>
@@ -326,6 +294,4 @@ export function Collection() {
       </div>
     </div>
   );
-};
-
-
+}

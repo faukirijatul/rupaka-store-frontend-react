@@ -9,31 +9,25 @@ interface RouteProps {
 }
 
 export function AdminRoute({ children }: RouteProps) {
-  const { user, getUserLoading, isAuthenticated } = useAppSelector(
-    (state) => state.user
-  );
+  const { user, getUserLoading, isAuthenticated } = useAppSelector((state) => state.user);
 
   if (getUserLoading) return <Loading />;
 
-  if (user && user.role !== "admin" && !getUserLoading)
-    return <Navigate to="/" />;
+  if (user && user.role !== "admin" && !getUserLoading) return <Navigate to="/" />;
   if (!user && !getUserLoading && !isAuthenticated) return <Navigate to="/" />;
   if (!user && !getUserLoading) return <Navigate to="/" />;
 
   return <>{children}</>;
-};
+}
 
 export function AuthRoute({ children }: RouteProps) {
-  const { user, getUserLoading, isAuthenticated } = useAppSelector(
-    (state) => state.user
-  );
+  const { user, getUserLoading, isAuthenticated } = useAppSelector((state) => state.user);
 
   if (getUserLoading) return <Loading />;
 
-  if (user && user.role === "admin" && !getUserLoading)
-    return <Navigate to="/admin/orders" />;
+  if (user && user.role === "admin" && !getUserLoading) return <Navigate to="/admin/orders" />;
 
   if (user && !getUserLoading && isAuthenticated) return <Navigate to="/" />;
 
   return <>{children}</>;
-};
+}

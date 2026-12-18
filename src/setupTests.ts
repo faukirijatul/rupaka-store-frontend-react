@@ -6,11 +6,7 @@ import { afterEach } from "vitest";
 // unless the process is started with --localstorage-file. When that shadows the
 // jsdom implementation, tests that touch storage fail, so point the global back
 // at the window implementation.
-if (
-  typeof globalThis.localStorage === "undefined" &&
-  typeof window !== "undefined" &&
-  window.localStorage
-) {
+if (typeof globalThis.localStorage === "undefined" && typeof window !== "undefined" && window.localStorage) {
   Object.defineProperty(globalThis, "localStorage", {
     value: window.localStorage,
     configurable: true,

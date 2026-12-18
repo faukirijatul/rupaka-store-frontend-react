@@ -7,10 +7,7 @@ export function ProductSkeleton() {
           <div className="w-full h-96 bg-gray-200 border rounded"></div>
           <div className="grid grid-cols-5 gap-1 mt-5 w-full">
             {[...Array(5)].map((_, index) => (
-              <div
-                key={index}
-                className="h-16 bg-gray-200 border border-gray-300 rounded"
-              ></div>
+              <div key={index} className="h-16 bg-gray-200 border border-gray-300 rounded"></div>
             ))}
           </div>
         </div>
@@ -19,7 +16,7 @@ export function ProductSkeleton() {
         <div className="w-full sm:w-1/2">
           <div className="h-6 bg-gray-200 rounded w-3/4 mb-2"></div>
           <div className="h-8 bg-gray-200 rounded w-1/2 p-2 py-2"></div>
-          
+
           {/* Size selection skeleton */}
           <div className="flex flex-col gap-2 my-8">
             <div className="h-4 bg-gray-200 rounded w-1/4"></div>
@@ -78,5 +75,4 @@ export function ProductSkeleton() {
       </div>
     </div>
   );
-};
-
+}

@@ -24,8 +24,7 @@ export const STATIC_ROUTES = {
   },
   "/contact": {
     title: `Contact ${SITE_NAME} — Support and Careers`,
-    description:
-      "Questions about an order, sizing or returns? Reach the Rupaka support team by email or WhatsApp.",
+    description: "Questions about an order, sizing or returns? Reach the Rupaka support team by email or WhatsApp.",
     path: "/contact",
   },
 } as const;

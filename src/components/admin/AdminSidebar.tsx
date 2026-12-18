@@ -27,6 +27,4 @@ export function AdminSidebar() {
       </div>
     </div>
   );
-};
-
-
+}

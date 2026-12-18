@@ -3,13 +3,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 
 import { getErrorMessage } from "../../lib/apiError";
-import type {
-  AuthResponse,
-  LoginPayload,
-  RegisterPayload,
-  UpdateUserPayload,
-  User,
-} from "../../types";
+import type { AuthResponse, LoginPayload, RegisterPayload, UpdateUserPayload, User } from "../../types";
 
 const api = axios.create({
   baseURL: `${import.meta.env.VITE_API_URL}/api/v1`,
@@ -46,72 +40,65 @@ const initialState: UserState = {
   updateUserError: null,
 };
 
-export const registerUser = createAsyncThunk<
-  AuthResponse,
-  RegisterPayload,
-  { rejectValue: string }
->("users/registerUser", async (userData, { rejectWithValue }) => {
-  try {
-    const response = await api.post<AuthResponse>("/auth/register", userData);
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Register failed"));
+export const registerUser = createAsyncThunk<AuthResponse, RegisterPayload, { rejectValue: string }>(
+  "users/registerUser",
+  async (userData, { rejectWithValue }) => {
+    try {
+      const response = await api.post<AuthResponse>("/auth/register", userData);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Register failed"));
+    }
   }
-});
+);
 
-export const loginUser = createAsyncThunk<
-  AuthResponse,
-  LoginPayload,
-  { rejectValue: string }
->("users/loginUser", async (userData, { rejectWithValue }) => {
-  try {
-    const response = await api.post<AuthResponse>("/auth/login", userData);
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Login failed"));
+export const loginUser = createAsyncThunk<AuthResponse, LoginPayload, { rejectValue: string }>(
+  "users/loginUser",
+  async (userData, { rejectWithValue }) => {
+    try {
+      const response = await api.post<AuthResponse>("/auth/login", userData);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Login failed"));
+    }
   }
-});
+);
 
-export const getUser = createAsyncThunk<
-  AuthResponse,
-  void,
-  { rejectValue: string }
->("users/getUser", async (_, { rejectWithValue }) => {
-  try {
-    const response = await api.get<AuthResponse>("/users/me");
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Get user failed"));
+export const getUser = createAsyncThunk<AuthResponse, void, { rejectValue: string }>(
+  "users/getUser",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await api.get<AuthResponse>("/users/me");
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Get user failed"));
+    }
   }
-});
+);
 
-export const logoutUser = createAsyncThunk<
-  { success: boolean; message: string },
-  void,
-  { rejectValue: string }
->("users/logoutUser", async (_, { rejectWithValue }) => {
-  try {
-    const response = await api.post<{ success: boolean; message: string }>(
-      "/auth/logout"
-    );
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Logout failed"));
+export const logoutUser = createAsyncThunk<{ success: boolean; message: string }, void, { rejectValue: string }>(
+  "users/logoutUser",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await api.post<{ success: boolean; message: string }>("/auth/logout");
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Logout failed"));
+    }
   }
-});
+);
 
-export const updateUser = createAsyncThunk<
-  AuthResponse,
-  UpdateUserPayload,
-  { rejectValue: string }
->("users/updateUser", async (userData, { rejectWithValue }) => {
-  try {
-    const response = await api.put<AuthResponse>("/users/profile", userData);
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, "Update user failed"));
+export const updateUser = createAsyncThunk<AuthResponse, UpdateUserPayload, { rejectValue: string }>(
+  "users/updateUser",
+  async (userData, { rejectWithValue }) => {
+    try {
+      const response = await api.put<AuthResponse>("/users/profile", userData);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, "Update user failed"));
+    }
   }
-});
+);
 
 const authSlice = createSlice({
   name: "auth",

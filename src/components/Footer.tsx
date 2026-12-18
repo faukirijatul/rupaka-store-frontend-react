@@ -8,20 +8,12 @@ export function Footer() {
     <>
       <div className="flex flex-col sm:grid grid-cols-[3fr_1fr_1fr] gap-14 my-10 mt-20 text-sm">
         <div>
-          <Link
-            to="/"
-            className="inline-flex items-center"
-            onClick={() => moveToTop()}
-          >
-            <Logo
-              markClassName="h-8 w-8"
-              textClassName="text-2xl font-semibold"
-            />
+          <Link to="/" className="inline-flex items-center" onClick={() => moveToTop()}>
+            <Logo markClassName="h-8 w-8" textClassName="text-2xl font-semibold" />
           </Link>
           <p className="w-full md:w-2/3 text-gray-600 mt-5">
-            Rupaka is your one-stop shop for stylish and affordable clothing. We
-            are committed to providing high-quality products and excellent
-            customer service.
+            Rupaka is your one-stop shop for stylish and affordable clothing. We are committed to providing high-quality
+            products and excellent customer service.
           </p>
         </div>
 
@@ -55,18 +47,12 @@ export function Footer() {
           <p className="font-medium text-xl mb-5">GET IN TOUCH</p>
           <ul className="flex flex-col gap-1 text-gray-600">
             <li>
-              <a
-                href="https://wa.me/6287845352397"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href="https://wa.me/6287845352397" target="_blank" rel="noopener noreferrer">
                 +6287845352397
               </a>
             </li>
             <li>
-              <a href="mailto:faukiofficial@gmail.com">
-                faukiofficial@gmail.com
-              </a>
+              <a href="mailto:faukiofficial@gmail.com">faukiofficial@gmail.com</a>
             </li>
           </ul>
         </div>
@@ -76,11 +62,7 @@ export function Footer() {
         <hr />
         <p className="text-center text-gray-500 my-5">
           © {new Date().getFullYear()}.{" "}
-          <Link
-            to="/"
-            className="font-medium"
-            onClick={() => moveToTop()}
-          >
+          <Link to="/" className="font-medium" onClick={() => moveToTop()}>
             Rupaka
           </Link>{" "}
           - All rights reserved
@@ -88,6 +70,4 @@ export function Footer() {
       </div>
     </>
   );
-};
-
-
+}

@@ -6,6 +6,4 @@ export function Loading() {
       <ImSpinner className="animate-spin text-5xl text-gray-800" />
     </div>
   );
-};
-
-
+}

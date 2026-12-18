@@ -83,9 +83,7 @@ describe("cartSlice", () => {
     const state = cartReducer(buildState(), addToLocalCart(item));
 
     expect(state.items).toEqual([item]);
-    expect(JSON.parse(localStorage.getItem("cartItems") ?? "[]")).toEqual([
-      item,
-    ]);
+    expect(JSON.parse(localStorage.getItem("cartItems") ?? "[]")).toEqual([item]);
   });
 
   it("increments the quantity of a matching item instead of duplicating", () => {
@@ -142,10 +140,7 @@ describe("cartSlice", () => {
   });
 
   it("clears the local cart", () => {
-    const state = cartReducer(
-      buildState({ items: [buildItem()] }),
-      clearLocalCart()
-    );
+    const state = cartReducer(buildState({ items: [buildItem()] }), clearLocalCart());
 
     expect(state.items).toEqual([]);
     expect(JSON.parse(localStorage.getItem("cartItems") ?? "null")).toEqual([]);

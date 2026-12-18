@@ -35,10 +35,7 @@ const createTestStore = (userState: Partial<UserState> = {}) => {
   });
 };
 
-const renderRoute = (
-  element: React.ReactElement,
-  userState: Partial<UserState> = {}
-) =>
+const renderRoute = (element: React.ReactElement, userState: Partial<UserState> = {}) =>
   render(
     <Provider store={createTestStore(userState)}>
       <MemoryRouter initialEntries={["/protected"]}>

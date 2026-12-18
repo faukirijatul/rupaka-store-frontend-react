@@ -79,15 +79,10 @@ export function Login() {
 
       <div className="w-full flex justify-center text-sm mt-1">
         Don't have an account?
-        <Link
-          to="/register"
-          className="text-gray-700 hover:text-gray-900 font-medium ml-1"
-        >
+        <Link to="/register" className="text-gray-700 hover:text-gray-900 font-medium ml-1">
           Register
         </Link>
       </div>
     </form>
   );
-};
-
-
+}

@@ -14,9 +14,7 @@ export interface ShopContextValue {
   getAmount: () => number;
 }
 
-export const ShopContext = createContext<ShopContextValue | undefined>(
-  undefined
-);
+export const ShopContext = createContext<ShopContextValue | undefined>(undefined);
 
 export const useShopContext = (): ShopContextValue => {
   const context = useContext(ShopContext);

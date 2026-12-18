@@ -6,18 +6,10 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useShopContext } from "../context/ShopContext";
 
 export function SearchBar() {
-  const {
-    showSearch,
-    setShowSearch,
-    search: contextSearch,
-    setSearch: setContextSearch,
-  } = useShopContext();
+  const { showSearch, setShowSearch, search: contextSearch, setSearch: setContextSearch } = useShopContext();
   const navigate = useNavigate();
   const location = useLocation();
-  const searchParams = useMemo(
-    () => new URLSearchParams(location.search),
-    [location.search]
-  );
+  const searchParams = useMemo(() => new URLSearchParams(location.search), [location.search]);
 
   // Local state for input to allow typing
   const [localSearch, setLocalSearch] = useState(contextSearch || "");
@@ -84,14 +76,9 @@ export function SearchBar() {
             }
           }}
         />
-        <IoSearchOutline
-          className="text-2xl cursor-pointer"
-          onClick={handleSearch}
-        />
+        <IoSearchOutline className="text-2xl cursor-pointer" onClick={handleSearch} />
       </div>
       <IoMdClose className="text-2xl cursor-pointer" onClick={handleClear} />
     </div>
   );
-};
-
-
+}

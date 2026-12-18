@@ -21,7 +21,7 @@ interface ShopeContextProviderProps {
   children: ReactNode;
 }
 
-export function ShopeContextProvider({children}: { children: ReactNode }) {
+export function ShopeContextProvider({ children }: { children: ReactNode }) {
   const currency = "Rp.";
   const deliveryFee = 10000;
   const [search, setSearch] = useState("");
@@ -84,4 +84,4 @@ export function ShopeContextProvider({children}: { children: ReactNode }) {
   );
 
   return <ShopContext.Provider value={value}>{children}</ShopContext.Provider>;
-};
+}

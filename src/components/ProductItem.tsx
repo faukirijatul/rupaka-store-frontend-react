@@ -95,6 +95,4 @@ export function ProductItem({ productId, image, name, price, sold }: ProductItem
       )}
     </>
   );
-};
-
-
+}

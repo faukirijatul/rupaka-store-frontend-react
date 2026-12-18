@@ -40,11 +40,7 @@ describe("LatestCollection", () => {
 
     renderLatestCollection();
 
-    await waitFor(() =>
-      expect(
-        screen.getByText(/No products available at the moment/i)
-      ).toBeInTheDocument()
-    );
+    await waitFor(() => expect(screen.getByText(/No products available at the moment/i)).toBeInTheDocument());
   });
 
   it("renders the empty state instead of crashing when the request fails", async () => {
@@ -52,11 +48,7 @@ describe("LatestCollection", () => {
 
     renderLatestCollection();
 
-    await waitFor(() =>
-      expect(
-        screen.getByText(/No products available at the moment/i)
-      ).toBeInTheDocument()
-    );
+    await waitFor(() => expect(screen.getByText(/No products available at the moment/i)).toBeInTheDocument());
   });
 
   it("renders a product card when products are returned", async () => {
@@ -86,12 +78,7 @@ describe("LatestCollection", () => {
     renderLatestCollection();
 
     expect(await screen.findByText("Kaos Katun")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Kaos Katun/i })).toHaveAttribute(
-      "href",
-      "/product/p1"
-    );
-    expect(
-      screen.queryByText(/No products available at the moment/i)
-    ).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Kaos Katun/i })).toHaveAttribute("href", "/product/p1");
+    expect(screen.queryByText(/No products available at the moment/i)).not.toBeInTheDocument();
   });
 });

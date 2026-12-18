@@ -14,8 +14,6 @@ describe("Title", () => {
   it("merges the two parts into a single heading", () => {
     render(<Title text1="LATEST" text2="COLLECTIONS" />);
 
-    expect(screen.getByText(/LATEST/).textContent).toBe(
-      "LATEST COLLECTIONS"
-    );
+    expect(screen.getByText(/LATEST/).textContent).toBe("LATEST COLLECTIONS");
   });
 });

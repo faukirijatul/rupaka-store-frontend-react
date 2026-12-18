@@ -10,9 +10,7 @@ export function Hero() {
         <div className="text-center sm:text-left max-w-md">
           <div className="flex items-center gap-2 justify-center sm:justify-start mb-3">
             <p className="w-8 md:w-12 h-[2px] bg-blue-400"></p>
-            <p className="font-medium text-sm md:text-base text-gray-600">
-              Fashion & Style
-            </p>
+            <p className="font-medium text-sm md:text-base text-gray-600">Fashion & Style</p>
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4 text-blue-600">
@@ -20,8 +18,7 @@ export function Hero() {
           </h1>
 
           <p className="text-gray-600 mb-6 text-sm md:text-base">
-            Discover our curated collection of timeless pieces designed for the
-            modern fashion enthusiast
+            Discover our curated collection of timeless pieces designed for the modern fashion enthusiast
           </p>
 
           <div className="flex items-center gap-4 justify-center sm:justify-start">
@@ -43,12 +40,7 @@ export function Hero() {
                 viewBox="0 0 24 24"
                 stroke="currentColor"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M14 5l7 7m0 0l-7 7m7-7H3"
-                />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
             </div>
           </div>
@@ -73,6 +65,4 @@ export function Hero() {
       </div>
     </div>
   );
-};
-
-
+}

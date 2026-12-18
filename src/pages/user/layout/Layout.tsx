@@ -17,6 +17,4 @@ export function Layout() {
       <Footer />
     </div>
   );
-};
-
-
+}

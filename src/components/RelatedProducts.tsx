@@ -17,20 +17,15 @@ export function RelatedProducts({ category, subCategory, productId }: RelatedPro
   useEffect(() => {
     const getRelated = async () => {
       try {
-        const response = await axios.get<ProductsResponse>(
-          `${import.meta.env.VITE_API_URL}/api/v1/products`,
-          {
-            params: {
-              category,
-              subCategory,
-              limit: 11,
-            },
-          }
-        );
+        const response = await axios.get<ProductsResponse>(`${import.meta.env.VITE_API_URL}/api/v1/products`, {
+          params: {
+            category,
+            subCategory,
+            limit: 11,
+          },
+        });
 
-        const products = Array.isArray(response.data?.products)
-          ? response.data.products
-          : [];
+        const products = Array.isArray(response.data?.products) ? response.data.products : [];
 
         setRelated(products.filter((p) => p._id !== productId));
       } catch (error) {
@@ -64,6 +59,4 @@ export function RelatedProducts({ category, subCategory, productId }: RelatedPro
       </div>
     </div>
   );
-};
-
-
+}

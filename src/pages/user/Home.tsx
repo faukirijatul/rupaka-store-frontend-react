@@ -12,6 +12,4 @@ export function Home() {
       <OurPolicy />
     </div>
   );
-};
-
-
+}

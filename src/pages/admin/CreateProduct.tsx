@@ -87,9 +87,7 @@ export function CreateProduct() {
   };
 
   // Handle form input changes
-  const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
@@ -114,9 +112,7 @@ export function CreateProduct() {
 
   const handleQuantityChange = (size: string, quantity: string) => {
     setFormData((prev) => {
-      const updatedSizes = prev.sizes.map((s) =>
-        s.size === size ? { ...s, quantity: parseInt(quantity) || 0 } : s
-      );
+      const updatedSizes = prev.sizes.map((s) => (s.size === size ? { ...s, quantity: parseInt(quantity) || 0 } : s));
       return { ...prev, sizes: updatedSizes };
     });
   };
@@ -171,9 +167,7 @@ export function CreateProduct() {
                   </button>
                 </div>
                 {/* Drag handle */}
-                <div className="text-center text-gray-500 cursor-move flex justify-center items-center">
-                  . . .
-                </div>
+                <div className="text-center text-gray-500 cursor-move flex justify-center items-center">. . .</div>
               </div>
             ))}
 
@@ -261,9 +255,7 @@ export function CreateProduct() {
         </div>
 
         <div className="space-y-2">
-          <h3 className="text-lg font-semibold text-gray-700">
-            Select Sizes and Quantities
-          </h3>
+          <h3 className="text-lg font-semibold text-gray-700">Select Sizes and Quantities</h3>
           <div className="flex flex-wrap gap-2">
             {SIZES.map((size) => (
               <div key={size} className="flex flex-col items-center">
@@ -285,9 +277,7 @@ export function CreateProduct() {
                   <input
                     type="number"
                     placeholder="Qty"
-                    value={
-                      formData.sizes.find((s) => s.size === size)?.quantity || 0
-                    }
+                    value={formData.sizes.find((s) => s.size === size)?.quantity || 0}
                     onChange={(e) => handleQuantityChange(size, e.target.value)}
                     className="mt-1 w-12 border border-gray-300 p-1 text-center no-spinner"
                   />
@@ -310,13 +300,9 @@ export function CreateProduct() {
             !formData.subCategory
           }
         >
-          {createProductLoading
-            ? "Creating..."
-            : `${productId ? "Update" : "Create"} Product`}
+          {createProductLoading ? "Creating..." : `${productId ? "Update" : "Create"} Product`}
         </button>
       </form>
     </div>
   );
-};
-
-
+}

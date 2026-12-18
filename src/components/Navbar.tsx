@@ -22,9 +22,7 @@ const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
   }`;
 
 const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `text-lg font-medium ${
-    isActive ? "text-blue-600" : "hover:text-blue-600"
-  } transition duration-300`;
+  `text-lg font-medium ${isActive ? "text-blue-600" : "hover:text-blue-600"} transition duration-300`;
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -43,10 +41,7 @@ export function Navbar() {
   return (
     <div className="flex items-center justify-between py-5 font-medium">
       <Link to="/" className="flex items-center">
-        <Logo
-          markClassName="h-9 w-9 md:h-10 md:w-10"
-          textClassName="text-2xl md:text-3xl font-bold"
-        />
+        <Logo markClassName="h-9 w-9 md:h-10 md:w-10" textClassName="text-2xl md:text-3xl font-bold" />
       </Link>
 
       <ul className="hidden sm:flex gap-6 md:gap-8 text-gray-600">
@@ -142,12 +137,7 @@ export function Navbar() {
 
         <div className="flex flex-col gap-8 items-center justify-center h-full text-gray-600">
           {navLinks.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              className={mobileLinkClass}
-              onClick={() => setMenuOpen(false)}
-            >
+            <NavLink key={link.to} to={link.to} className={mobileLinkClass} onClick={() => setMenuOpen(false)}>
               {link.label}
             </NavLink>
           ))}
@@ -155,6 +145,4 @@ export function Navbar() {
       </div>
     </div>
   );
-};
-
-
+}

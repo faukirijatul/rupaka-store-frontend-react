@@ -8,9 +8,7 @@
 import { DEFAULT_SITE_URL } from "./seoContent";
 export { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME } from "./seoContent";
 
-export const SITE_URL = (
-  import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL
-).replace(/\/$/, "");
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, "");
 
 export const DEFAULT_IMAGE = `${SITE_URL}/brand/og-image.jpg`;
 
@@ -48,9 +46,7 @@ const upsertMeta = (id: string, attributes: Record<string, string>) => {
   // with two conflicting robots/description/OG tags.
   let element =
     document.head.querySelector<HTMLMetaElement>(`#${id}`) ??
-    document.head.querySelector<HTMLMetaElement>(
-      `meta[${attributeKey}="${attributeValue}"]`
-    );
+    document.head.querySelector<HTMLMetaElement>(`meta[${attributeKey}="${attributeValue}"]`);
 
   if (!element) {
     element = document.createElement("meta");
@@ -86,8 +82,7 @@ const setJsonLd = (data?: Record<string, unknown> | null) => {
     return;
   }
 
-  const script =
-    (existing as HTMLScriptElement | null) ?? document.createElement("script");
+  const script = (existing as HTMLScriptElement | null) ?? document.createElement("script");
 
   script.id = META_IDS.jsonLd;
   script.setAttribute("type", "application/ld+json");
@@ -96,8 +91,7 @@ const setJsonLd = (data?: Record<string, unknown> | null) => {
   if (!existing) document.head.appendChild(script);
 };
 
-export const canonicalUrl = (path = "/") =>
-  `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+export const canonicalUrl = (path = "/") => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
 /**
  * Applies a page's metadata to the document head: title, description, robots,
@@ -117,9 +111,7 @@ export const applySeo = (seo: PageSeo) => {
   });
   upsertMeta(META_IDS.robots, {
     name: "robots",
-    content: seo.noIndex
-      ? "noindex, nofollow"
-      : "index, follow, max-image-preview:large",
+    content: seo.noIndex ? "noindex, nofollow" : "index, follow, max-image-preview:large",
   });
   upsertMeta(META_IDS.ogTitle, { property: "og:title", content: seo.title });
   upsertMeta(META_IDS.ogDescription, {

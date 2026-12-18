@@ -22,7 +22,9 @@ const PlaceOrder = lazy(() => import("./pages/user/PlaceOrder").then((mod) => ({
 const Orders = lazy(() => import("./pages/user/Orders").then((mod) => ({ default: mod.Orders })));
 const Success = lazy(() => import("./pages/user/Success").then((mod) => ({ default: mod.Success })));
 const Profile = lazy(() => import("./pages/user/Profile").then((mod) => ({ default: mod.Profile })));
-const AdminLayout = lazy(() => import("./pages/admin/layout/AdminLayout").then((mod) => ({ default: mod.AdminLayout })));
+const AdminLayout = lazy(() =>
+  import("./pages/admin/layout/AdminLayout").then((mod) => ({ default: mod.AdminLayout }))
+);
 const CreateProduct = lazy(() => import("./pages/admin/CreateProduct").then((mod) => ({ default: mod.CreateProduct })));
 const AllProducts = lazy(() => import("./pages/admin/AllProducts").then((mod) => ({ default: mod.AllProducts })));
 const AllOrders = lazy(() => import("./pages/admin/AllOrders").then((mod) => ({ default: mod.AllOrders })));

@@ -1,12 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { useLocation } from "react-router-dom";
 
-import {
-  SITE_NAME,
-  applySeo,
-  truncate,
-  type PageSeo,
-} from "../lib/seo";
+import { SITE_NAME, applySeo, truncate, type PageSeo } from "../lib/seo";
 import { STATIC_ROUTES } from "../lib/seoContent";
 import { buildProductSeo } from "../lib/productSeo";
 import { useAppSelector } from "../redux/hooks";
@@ -114,7 +109,4 @@ export function SeoManager() {
   }, [seo]);
 
   return null;
-};
-
-
-
+}

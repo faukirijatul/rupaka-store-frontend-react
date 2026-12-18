@@ -34,10 +34,7 @@ describe("Logo", () => {
         <Logo />
       </>
     );
-    const ids = Array.from(
-      container.querySelectorAll("linearGradient"),
-      (gradient) => gradient.id
-    );
+    const ids = Array.from(container.querySelectorAll("linearGradient"), (gradient) => gradient.id);
 
     expect(ids).toHaveLength(2);
     expect(new Set(ids).size).toBe(2);

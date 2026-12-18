@@ -32,9 +32,7 @@ export const buildProductSeo = (product: Product, pathname: string): PageSeo => 
             url,
             priceCurrency: "IDR",
             price: product.price,
-            availability: inStock
-              ? "https://schema.org/InStock"
-              : "https://schema.org/OutOfStock",
+            availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
             itemCondition: "https://schema.org/NewCondition",
             seller: { "@id": `${SITE_URL}/#organization` },
           },

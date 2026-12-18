@@ -1,13 +1,6 @@
 export type Role = "user" | "admin";
 
-export type OrderStatus =
-  | "Unpaid"
-  | "Placed"
-  | "Processing"
-  | "Shipped"
-  | "Delivered"
-  | "Cancelled"
-  | "Returned";
+export type OrderStatus = "Unpaid" | "Placed" | "Processing" | "Shipped" | "Delivered" | "Cancelled" | "Returned";
 
 export type PaymentMethod = "cod" | "online";
 
