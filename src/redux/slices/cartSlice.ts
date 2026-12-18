@@ -64,7 +64,7 @@ export const addToCart = createAsyncThunk<
   { rejectValue: string }
 >("cart/addToCart", async (data, { rejectWithValue }) => {
   try {
-    const response = await api.post<CartResponse>("/add", data);
+    const response = await api.post<CartResponse>("/", { action: "add", ...data });
     return response.data;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error, "Add to cart failed"));
@@ -77,7 +77,7 @@ export const bulkAddToCart = createAsyncThunk<
   { rejectValue: string }
 >("cart/bulkAddToCart", async (products, { rejectWithValue }) => {
   try {
-    const response = await api.post<CartResponse>("/bulk-add", { products });
+    const response = await api.post<CartResponse>("/", { action: "bulk-add", products });
     return response.data;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error, "Bulk add to cart failed"));
@@ -103,7 +103,7 @@ export const updateCartItem = createAsyncThunk<
   { rejectValue: string }
 >("cart/updateCartItem", async (item, { rejectWithValue }) => {
   try {
-    const response = await api.put<CartResponse>("/update", item);
+    const response = await api.put<CartResponse>("/", { action: "update", ...item });
     return response.data;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error, "Update cart item failed"));
@@ -117,7 +117,7 @@ export const removeFromCart = createAsyncThunk<
 >("cart/removeFromCart", async ({ productId, size }, { rejectWithValue }) => {
   try {
     const response = await api.delete<CartResponse>(
-      `/remove/${productId}/${size}`
+      `/products/${productId}/${size}`
     );
     return response.data;
   } catch (error) {

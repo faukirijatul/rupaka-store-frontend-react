@@ -56,7 +56,7 @@ export const createOrder = createAsyncThunk<
   { rejectValue: string }
 >("order/createOrder", async (data, { rejectWithValue }) => {
   try {
-    const response = await api.post<OrderResponse>("/cod", data);
+    const response = await api.post<OrderResponse>("/orders", data);
     return response.data;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error, "Create order failed"));
@@ -69,7 +69,7 @@ export const createOrderStripe = createAsyncThunk<
   { rejectValue: string }
 >("order/createOrderStripe", async (data, { rejectWithValue }) => {
   try {
-    const response = await api.post<StripeOrderResponse>("/stripe", data);
+    const response = await api.post<StripeOrderResponse>("/orders", data);
     return response.data;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error, "Create order failed"));
@@ -83,7 +83,7 @@ export const getUserOrders = createAsyncThunk<
   { rejectValue: string }
 >("order/getUserOrders", async (_, { rejectWithValue }) => {
   try {
-    const response = await api.get<OrdersResponse>("/user-orders");
+    const response = await api.get<OrdersResponse>("/orders");
     return response.data;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error, "Get user orders failed"));

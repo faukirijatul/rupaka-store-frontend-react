@@ -12,7 +12,7 @@ import type {
 } from "../../types";
 
 const api = axios.create({
-  baseURL: `${import.meta.env.VITE_API_URL}/api/v1/users`,
+  baseURL: `${import.meta.env.VITE_API_URL}/api/v1`,
   withCredentials: true,
 });
 
@@ -52,7 +52,7 @@ export const registerUser = createAsyncThunk<
   { rejectValue: string }
 >("users/registerUser", async (userData, { rejectWithValue }) => {
   try {
-    const response = await api.post<AuthResponse>("/register", userData);
+    const response = await api.post<AuthResponse>("/auth/register", userData);
     return response.data;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error, "Register failed"));
@@ -65,7 +65,7 @@ export const loginUser = createAsyncThunk<
   { rejectValue: string }
 >("users/loginUser", async (userData, { rejectWithValue }) => {
   try {
-    const response = await api.post<AuthResponse>("/login", userData);
+    const response = await api.post<AuthResponse>("/auth/login", userData);
     return response.data;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error, "Login failed"));
@@ -78,7 +78,7 @@ export const getUser = createAsyncThunk<
   { rejectValue: string }
 >("users/getUser", async (_, { rejectWithValue }) => {
   try {
-    const response = await api.get<AuthResponse>("/me");
+    const response = await api.get<AuthResponse>("/users/me");
     return response.data;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error, "Get user failed"));
@@ -91,8 +91,8 @@ export const logoutUser = createAsyncThunk<
   { rejectValue: string }
 >("users/logoutUser", async (_, { rejectWithValue }) => {
   try {
-    const response = await api.delete<{ success: boolean; message: string }>(
-      "/logout"
+    const response = await api.post<{ success: boolean; message: string }>(
+      "/auth/logout"
     );
     return response.data;
   } catch (error) {
@@ -106,7 +106,7 @@ export const updateUser = createAsyncThunk<
   { rejectValue: string }
 >("users/updateUser", async (userData, { rejectWithValue }) => {
   try {
-    const response = await api.put<AuthResponse>("/profile", userData);
+    const response = await api.put<AuthResponse>("/users/profile", userData);
     return response.data;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error, "Update user failed"));
