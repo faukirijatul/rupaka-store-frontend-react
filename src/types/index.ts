@@ -1,8 +1,8 @@
-export type Role = "user" | "admin";
+export type Role = 'user' | 'admin';
 
-export type OrderStatus = "Unpaid" | "Placed" | "Processing" | "Shipped" | "Delivered" | "Cancelled" | "Returned";
+export type OrderStatus = 'Unpaid' | 'Placed' | 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled' | 'Returned';
 
-export type PaymentMethod = "cod" | "online";
+export type PaymentMethod = 'cod' | 'online';
 
 export interface User {
   _id: string;

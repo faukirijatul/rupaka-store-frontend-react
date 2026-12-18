@@ -1,7 +1,7 @@
-import { createContext, useContext } from "react";
-import type { Dispatch, SetStateAction } from "react";
+import { createContext, useContext } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 
-import type { CartItem } from "../types";
+import type { CartItem } from '../types';
 
 export interface ShopContextValue {
   currency: string;
@@ -20,7 +20,7 @@ export const useShopContext = (): ShopContextValue => {
   const context = useContext(ShopContext);
 
   if (!context) {
-    throw new Error("useShopContext must be used within a ShopeContextProvider");
+    throw new Error('useShopContext must be used within a ShopeContextProvider');
   }
 
   return context;

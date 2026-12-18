@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { toast } from "react-toastify";
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { toast } from 'react-toastify';
 
-import { ShopContext, type ShopContextValue } from "./ShopContext";
-import { useAppDispatch, useAppSelector } from "../redux/hooks";
-import { bulkAddToCart, getCart } from "../redux/slices/cartSlice";
-import type { BulkCartItemInput, CartItem } from "../types";
+import { ShopContext, type ShopContextValue } from './ShopContext';
+import { useAppDispatch, useAppSelector } from '../redux/hooks';
+import { bulkAddToCart, getCart } from '../redux/slices/cartSlice';
+import type { BulkCartItemInput, CartItem } from '../types';
 
 const loadLocalCart = (): CartItem[] => {
   try {
-    const stored = localStorage.getItem("cartItems");
+    const stored = localStorage.getItem('cartItems');
     if (!stored) return [];
     const parsed: unknown = JSON.parse(stored);
     return Array.isArray(parsed) ? (parsed as CartItem[]) : [];
@@ -22,9 +22,9 @@ interface ShopeContextProviderProps {
 }
 
 export function ShopeContextProvider({ children }: { children: ReactNode }) {
-  const currency = "Rp.";
+  const currency = 'Rp.';
   const deliveryFee = 10000;
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
   const [showSearch, setShowSearch] = useState(false);
   const { user } = useAppSelector((state) => state.user);
   const { items: cartData } = useAppSelector((state) => state.cart);
@@ -48,12 +48,12 @@ export function ShopeContextProvider({ children }: { children: ReactNode }) {
         try {
           const result = await dispatch(bulkAddToCart(productsToSync));
           if (bulkAddToCart.fulfilled.match(result)) {
-            toast.success("Local cart synced with server");
+            toast.success('Local cart synced with server');
           } else {
-            toast.error("Failed to sync cart");
+            toast.error('Failed to sync cart');
           }
         } catch {
-          toast.error("Failed to sync cart");
+          toast.error('Failed to sync cart');
         }
       }
 

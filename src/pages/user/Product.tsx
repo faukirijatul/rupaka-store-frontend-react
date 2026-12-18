@@ -1,25 +1,25 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { toast } from "react-toastify";
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
-import { RelatedProducts } from "../../components/RelatedProducts";
-import { ProductSkeleton } from "../../components/ProductSkeleton";
-import { useShopContext } from "../../context/ShopContext";
-import { optimizeImage } from "../../lib/cloudinary";
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { getProduct } from "../../redux/slices/productSlice";
-import { addToCart, addToLocalCart } from "../../redux/slices/cartSlice";
-import type { ProductSize } from "../../types";
+import { RelatedProducts } from '../../components/RelatedProducts';
+import { ProductSkeleton } from '../../components/ProductSkeleton';
+import { useShopContext } from '../../context/ShopContext';
+import { optimizeImage } from '../../lib/cloudinary';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { getProduct } from '../../redux/slices/productSlice';
+import { addToCart, addToLocalCart } from '../../redux/slices/cartSlice';
+import type { ProductSize } from '../../types';
 
 export function Product() {
-  const { productId = "" } = useParams();
+  const { productId = '' } = useParams();
   const dispatch = useAppDispatch();
   const { product, getProductLoading } = useAppSelector((state) => state.product);
   const { user } = useAppSelector((state) => state.user);
   const { currency } = useShopContext();
-  const [image, setImage] = useState(() => (product?._id === productId ? (product.image?.[0]?.url ?? "") : ""));
+  const [image, setImage] = useState(() => (product?._id === productId ? (product.image?.[0]?.url ?? '') : ''));
   const [size, setSize] = useState<ProductSize>({
-    size: "",
+    size: '',
     quantity: 0,
   });
   const [quantity, setQuantity] = useState(1);
@@ -29,7 +29,7 @@ export function Product() {
 
     dispatch(getProduct(productId)).then((result) => {
       if (getProduct.fulfilled.match(result)) {
-        setImage(result.payload.product.image?.[0]?.url ?? "");
+        setImage(result.payload.product.image?.[0]?.url ?? '');
       }
     });
   }, [productId, dispatch]);
@@ -37,22 +37,22 @@ export function Product() {
   const handleAddToCart = async () => {
     // Validate size selection
     if (!size.size) {
-      toast.error("Please select a size");
+      toast.error('Please select a size');
       return;
     }
 
     // Validate quantity
     if (quantity > size.quantity) {
-      toast.error("Out of Stock");
+      toast.error('Out of Stock');
       return;
     }
 
     if (user) {
       const result = await dispatch(addToCart({ productId, size: size.size, quantity: Number(quantity) }));
       if (addToCart.rejected.match(result)) {
-        toast.error(result.payload || "Failed to add to cart");
+        toast.error(result.payload || 'Failed to add to cart');
       } else {
-        toast.success("Product added to cart");
+        toast.success('Product added to cart');
       }
     } else {
       if (!product) return;
@@ -64,7 +64,7 @@ export function Product() {
           quantity: Number(quantity),
         })
       );
-      toast.success("Product added to cart");
+      toast.success('Product added to cart');
     }
   };
 
@@ -96,7 +96,7 @@ export function Product() {
                       loading="lazy"
                       decoding="async"
                       className={`object-cover border border-gray-300 cursor-pointer ${
-                        img.url === image ? "border-2 border-gray-700" : ""
+                        img.url === image ? 'border-2 border-gray-700' : ''
                       }`}
                       onClick={() => setImage(img.url)}
                     />
@@ -108,7 +108,7 @@ export function Product() {
               <div className="w-full sm:w-1/2">
                 <h1 className="text-xl font-semibold">{product.name}</h1>
                 <p className="text-2xl font-bold mt-2 p-2 py-2 bg-gray-50">
-                  {currency} {product.price.toLocaleString("id-ID")}
+                  {currency} {product.price.toLocaleString('id-ID')}
                 </p>
                 <div className="flex flex-col gap-2 my-8">
                   <p>Select Size:</p>
@@ -117,7 +117,7 @@ export function Product() {
                       <div key={item.size} className="flex flex-col items-center gap-1">
                         <button
                           className={`border border-gray-700 py-1 px-3 ${
-                            item.size === size.size ? "bg-gray-700 text-white" : ""
+                            item.size === size.size ? 'bg-gray-700 text-white' : ''
                           }`}
                           onClick={() => setSize(item)}
                         >
@@ -137,7 +137,7 @@ export function Product() {
                       className="border border-gray-700 py-1 px-3 active:bg-gray-200"
                       onClick={() => {
                         if (!size.size) {
-                          toast.error("Please select a size");
+                          toast.error('Please select a size');
                           return;
                         }
                         if (quantity > 1) {
@@ -154,11 +154,11 @@ export function Product() {
                       max={size?.quantity}
                       onChange={(e) => {
                         if (!size.size) {
-                          toast.error("Please select a size");
+                          toast.error('Please select a size');
                           return;
                         }
                         if (Number(e.target.value) > size.quantity) {
-                          toast.error("Not enough stock");
+                          toast.error('Not enough stock');
                         } else {
                           setQuantity(Number(e.target.value));
                         }
@@ -168,7 +168,7 @@ export function Product() {
                       className="border border-gray-700 py-1 px-3 active:bg-gray-200"
                       onClick={() => {
                         if (!size.size) {
-                          toast.error("Please select a size");
+                          toast.error('Please select a size');
                           return;
                         }
                         if (quantity < size.quantity) {
@@ -185,7 +185,7 @@ export function Product() {
                 <div className="flex gap-3">
                   <button
                     className={`bg-gray-700 active:bg-gray-900 text-white py-2 px-4 ${
-                      !size.size || !quantity ? "opacity-50 cursor-not-allowed" : ""
+                      !size.size || !quantity ? 'opacity-50 cursor-not-allowed' : ''
                     }`}
                     onClick={handleAddToCart}
                     disabled={!size.size || !quantity}

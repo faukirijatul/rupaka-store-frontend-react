@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
-import type { ChangeEvent, FormEvent } from "react";
-import { toast } from "react-toastify";
+import { useEffect, useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
+import { toast } from 'react-toastify';
 
-import { Title } from "../../components/Title";
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { getUser, updateUser } from "../../redux/slices/userSlice";
-import type { UpdateUserPayload } from "../../types";
+import { Title } from '../../components/Title';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { getUser, updateUser } from '../../redux/slices/userSlice';
+import type { UpdateUserPayload } from '../../types';
 
 export function Profile() {
   const dispatch = useAppDispatch();
@@ -15,9 +15,9 @@ export function Profile() {
 
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: "",
+    name: '',
+    email: '',
+    password: '',
   });
 
   useEffect(() => {
@@ -29,9 +29,9 @@ export function Profile() {
   useEffect(() => {
     if (user) {
       setFormData({
-        name: user.name || "",
-        email: user.email || "",
-        password: "",
+        name: user.name || '',
+        email: user.email || '',
+        password: '',
       });
     }
   }, [user]);
@@ -56,7 +56,7 @@ export function Profile() {
     if (formData.password) updateData.password = formData.password;
 
     if (Object.keys(updateData).length === 0) {
-      toast.info("No changes to update");
+      toast.info('No changes to update');
       return;
     }
 
@@ -64,10 +64,10 @@ export function Profile() {
       .unwrap()
       .then(() => {
         setIsEditing(false);
-        setFormData((prev) => ({ ...prev, password: "" }));
+        setFormData((prev) => ({ ...prev, password: '' }));
       })
       .catch((error) => {
-        console.log("Update error:", error);
+        console.log('Update error:', error);
       });
   };
 
@@ -180,7 +180,7 @@ export function Profile() {
                         setFormData({
                           name: user.name,
                           email: user.email,
-                          password: "",
+                          password: '',
                         });
                       }}
                       className="bg-gray-300 text-gray-700 py-2 px-4 rounded hover:bg-gray-400 transition"
@@ -192,7 +192,7 @@ export function Profile() {
                       disabled={updateUserLoading}
                       className="bg-gray-700 text-white py-2 px-4 rounded hover:bg-gray-900 transition disabled:opacity-50"
                     >
-                      {updateUserLoading ? "Updating..." : "Save Changes"}
+                      {updateUserLoading ? 'Updating...' : 'Save Changes'}
                     </button>
                   </>
                 ) : (

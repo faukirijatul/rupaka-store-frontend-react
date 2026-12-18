@@ -1,9 +1,9 @@
-import axios from "axios";
-import { useEffect, useState } from "react";
+import axios from 'axios';
+import { useEffect, useState } from 'react';
 
-import { Title } from "./Title";
-import { ProductItem } from "./ProductItem";
-import type { Product, ProductsResponse } from "../types";
+import { Title } from './Title';
+import { ProductItem } from './ProductItem';
+import type { Product, ProductsResponse } from '../types';
 
 export interface RelatedProductsProps {
   category: string;
@@ -29,7 +29,7 @@ export function RelatedProducts({ category, subCategory, productId }: RelatedPro
 
         setRelated(products.filter((p) => p._id !== productId));
       } catch (error) {
-        console.error("Error fetching related products:", error);
+        console.error('Error fetching related products:', error);
         setRelated([]);
       }
     };
@@ -50,7 +50,7 @@ export function RelatedProducts({ category, subCategory, productId }: RelatedPro
           <ProductItem
             key={product._id}
             productId={product._id}
-            image={product.image?.[0]?.url ?? ""}
+            image={product.image?.[0]?.url ?? ''}
             name={product.name}
             price={product.price}
             sold={product.sold}

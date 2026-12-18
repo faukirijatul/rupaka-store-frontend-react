@@ -1,7 +1,7 @@
-import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import axios from "axios";
+import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import axios from 'axios';
 
-import { getErrorMessage } from "../../lib/apiError";
+import { getErrorMessage } from '../../lib/apiError';
 import type {
   BulkCartItemInput,
   CartItem,
@@ -9,9 +9,9 @@ import type {
   CartItemInput,
   RemoveFromCartPayload,
   UpdateCartItemPayload,
-} from "../../types";
-import { logoutUser } from "./userSlice";
-import { createOrder, verifyPayment } from "./orderSlice";
+} from '../../types';
+import { logoutUser } from './userSlice';
+import { createOrder, verifyPayment } from './orderSlice';
 
 const api = axios.create({
   baseURL: `${import.meta.env.VITE_API_URL}/api/v1/cart`,
@@ -19,9 +19,9 @@ const api = axios.create({
 });
 
 const loadCartFromStorage = (): CartItem[] => {
-  if (typeof window === "undefined") return [];
+  if (typeof window === 'undefined') return [];
   try {
-    const stored = localStorage.getItem("cartItems");
+    const stored = localStorage.getItem('cartItems');
     if (!stored) return [];
     const parsed: unknown = JSON.parse(stored);
     return Array.isArray(parsed) ? (parsed as CartItem[]) : [];
@@ -59,67 +59,67 @@ const initialState: CartState = {
 };
 
 export const addToCart = createAsyncThunk<CartResponse, CartItemInput, { rejectValue: string }>(
-  "cart/addToCart",
+  'cart/addToCart',
   async (data, { rejectWithValue }) => {
     try {
-      const response = await api.post<CartResponse>("/", { action: "add", ...data });
+      const response = await api.post<CartResponse>('/', { action: 'add', ...data });
       return response.data;
     } catch (error) {
-      return rejectWithValue(getErrorMessage(error, "Add to cart failed"));
+      return rejectWithValue(getErrorMessage(error, 'Add to cart failed'));
     }
   }
 );
 
 export const bulkAddToCart = createAsyncThunk<CartResponse, BulkCartItemInput[], { rejectValue: string }>(
-  "cart/bulkAddToCart",
+  'cart/bulkAddToCart',
   async (products, { rejectWithValue }) => {
     try {
-      const response = await api.post<CartResponse>("/", { action: "bulk-add", products });
+      const response = await api.post<CartResponse>('/', { action: 'bulk-add', products });
       return response.data;
     } catch (error) {
-      return rejectWithValue(getErrorMessage(error, "Bulk add to cart failed"));
+      return rejectWithValue(getErrorMessage(error, 'Bulk add to cart failed'));
     }
   }
 );
 
 export const getCart = createAsyncThunk<CartResponse, void, { rejectValue: string }>(
-  "cart/getCart",
+  'cart/getCart',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await api.get<CartResponse>("/");
+      const response = await api.get<CartResponse>('/');
       return response.data;
     } catch (error) {
-      return rejectWithValue(getErrorMessage(error, "Get cart failed"));
+      return rejectWithValue(getErrorMessage(error, 'Get cart failed'));
     }
   }
 );
 
 export const updateCartItem = createAsyncThunk<CartResponse, UpdateCartItemPayload, { rejectValue: string }>(
-  "cart/updateCartItem",
+  'cart/updateCartItem',
   async (item, { rejectWithValue }) => {
     try {
-      const response = await api.put<CartResponse>("/", { action: "update", ...item });
+      const response = await api.put<CartResponse>('/', { action: 'update', ...item });
       return response.data;
     } catch (error) {
-      return rejectWithValue(getErrorMessage(error, "Update cart item failed"));
+      return rejectWithValue(getErrorMessage(error, 'Update cart item failed'));
     }
   }
 );
 
 export const removeFromCart = createAsyncThunk<CartResponse, RemoveFromCartPayload, { rejectValue: string }>(
-  "cart/removeFromCart",
+  'cart/removeFromCart',
   async ({ productId, size }, { rejectWithValue }) => {
     try {
       const response = await api.delete<CartResponse>(`/products/${productId}/${size}`);
       return response.data;
     } catch (error) {
-      return rejectWithValue(getErrorMessage(error, "Remove from cart failed"));
+      return rejectWithValue(getErrorMessage(error, 'Remove from cart failed'));
     }
   }
 );
 
 const cartSlice = createSlice({
-  name: "cart",
+  name: 'cart',
   initialState,
   reducers: {
     restoreLocalCart: (state) => {
@@ -133,24 +133,24 @@ const cartSlice = createSlice({
       } else {
         state.items.push(action.payload);
       }
-      localStorage.setItem("cartItems", JSON.stringify(state.items));
+      localStorage.setItem('cartItems', JSON.stringify(state.items));
     },
     updateLocalCart: (state, action: PayloadAction<UpdateCartItemPayload>) => {
       const { productId, size, quantity } = action.payload;
       const itemIndex = state.items.findIndex((item) => item.product._id === productId && item.size === size);
       if (itemIndex !== -1) {
         state.items[itemIndex].quantity = quantity;
-        localStorage.setItem("cartItems", JSON.stringify(state.items));
+        localStorage.setItem('cartItems', JSON.stringify(state.items));
       }
     },
     removeFromLocalCart: (state, action: PayloadAction<RemoveFromCartPayload>) => {
       const { productId, size } = action.payload;
       state.items = state.items.filter((item) => !(item.product._id === productId && item.size === size));
-      localStorage.setItem("cartItems", JSON.stringify(state.items));
+      localStorage.setItem('cartItems', JSON.stringify(state.items));
     },
     clearLocalCart: (state) => {
       state.items = [];
-      localStorage.setItem("cartItems", JSON.stringify(state.items));
+      localStorage.setItem('cartItems', JSON.stringify(state.items));
     },
   },
   extraReducers: (builder) => {
@@ -164,7 +164,7 @@ const cartSlice = createSlice({
       })
       .addCase(addToCart.rejected, (state, action) => {
         state.addToCartLoading = false;
-        state.addToCartError = action.payload ?? "Failed to add to cart";
+        state.addToCartError = action.payload ?? 'Failed to add to cart';
       })
       .addCase(bulkAddToCart.pending, (state) => {
         state.bulkAddToCartLoading = true;
@@ -172,11 +172,11 @@ const cartSlice = createSlice({
       .addCase(bulkAddToCart.fulfilled, (state, action) => {
         state.bulkAddToCartLoading = false;
         state.items = action.payload.cart.products || [];
-        localStorage.removeItem("cartItems");
+        localStorage.removeItem('cartItems');
       })
       .addCase(bulkAddToCart.rejected, (state, action) => {
         state.bulkAddToCartLoading = false;
-        state.bulkAddToCartError = action.payload ?? "Failed to sync cart";
+        state.bulkAddToCartError = action.payload ?? 'Failed to sync cart';
       })
       .addCase(getCart.pending, (state) => {
         state.getCartLoading = true;
@@ -187,7 +187,7 @@ const cartSlice = createSlice({
       })
       .addCase(getCart.rejected, (state, action) => {
         state.getCartLoading = false;
-        state.getCartError = action.payload ?? "Failed to get cart";
+        state.getCartError = action.payload ?? 'Failed to get cart';
       })
       .addCase(updateCartItem.pending, (state) => {
         state.updateCartItemLoading = true;
@@ -198,7 +198,7 @@ const cartSlice = createSlice({
       })
       .addCase(updateCartItem.rejected, (state, action) => {
         state.updateCartItemLoading = false;
-        state.updateCartItemError = action.payload ?? "Failed to update cart";
+        state.updateCartItemError = action.payload ?? 'Failed to update cart';
       })
       .addCase(removeFromCart.pending, (state) => {
         state.removeFromCartLoading = true;
@@ -209,7 +209,7 @@ const cartSlice = createSlice({
       })
       .addCase(removeFromCart.rejected, (state, action) => {
         state.removeFromCartLoading = false;
-        state.removeFromCartError = action.payload ?? "Failed to remove from cart";
+        state.removeFromCartError = action.payload ?? 'Failed to remove from cart';
       })
       .addCase(logoutUser.fulfilled, (state) => {
         state.items = [];

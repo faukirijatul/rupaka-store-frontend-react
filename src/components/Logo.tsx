@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId } from 'react';
 
 export interface LogoProps {
   /** Extra classes for the outer flex wrapper. */
@@ -14,10 +14,10 @@ export interface LogoProps {
  * `public/favicon.svg`) followed by the wordmark. The mark is decorative —
  * the visible wordmark provides the accessible name.
  */
-export function Logo({ className = "", markClassName = "h-9 w-9", textClassName = "text-2xl font-bold" }: LogoProps) {
+export function Logo({ className = '', markClassName = 'h-9 w-9', textClassName = 'text-2xl font-bold' }: LogoProps) {
   // Gradients are referenced by id, so keep them unique when the logo is
   // rendered more than once on a page (header + footer).
-  const gradientId = `rupaka-logo-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const gradientId = `rupaka-logo-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
   return (
     <span className={`flex items-center gap-2 ${className}`}>

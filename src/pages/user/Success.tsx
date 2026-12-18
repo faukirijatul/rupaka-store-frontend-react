@@ -1,15 +1,15 @@
-import { useEffect } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useEffect } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { verifyPayment } from "../../redux/slices/orderSlice";
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { verifyPayment } from '../../redux/slices/orderSlice';
 
 export function Success() {
   const dispatch = useAppDispatch();
   const { verifyPaymentSuccess, verifyPaymentError, verifyPaymentLoading } = useAppSelector((state) => state.order);
   const [searchParams] = useSearchParams();
-  const orderId = searchParams.get("orderId");
-  const session_id = searchParams.get("session_id");
+  const orderId = searchParams.get('orderId');
+  const session_id = searchParams.get('session_id');
 
   useEffect(() => {
     dispatch(verifyPayment({ orderId, session_id }));
@@ -81,7 +81,7 @@ export function Success() {
             <h1 className="text-2xl font-semibold text-red-600">Payment Verification Failed</h1>
             <p className="text-gray-600 max-w-md">
               There was an issue verifying your payment
-              {orderId ? ` (Order ID: ${orderId})` : ""}. Please contact support if this persists.
+              {orderId ? ` (Order ID: ${orderId})` : ''}. Please contact support if this persists.
             </p>
             <Link
               to="/cart"

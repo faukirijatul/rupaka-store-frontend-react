@@ -1,9 +1,9 @@
-import { Link } from "react-router-dom";
-import { CiUser } from "react-icons/ci";
+import { Link } from 'react-router-dom';
+import { CiUser } from 'react-icons/ci';
 
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { logoutUser } from "../../redux/slices/userSlice";
-import { Logo } from "../Logo";
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { logoutUser } from '../../redux/slices/userSlice';
+import { Logo } from '../Logo';
 
 export function AdminNavbar() {
   const dispatch = useAppDispatch();
@@ -22,7 +22,7 @@ export function AdminNavbar() {
       <div className="group relative cursor-pointer">
         <div className="flex items-center gap-2">
           <CiUser className="text-2xl" />
-          <span className="hidden sm:block">Hi, {user?.name.split(" ")[0]}</span>
+          <span className="hidden sm:block">Hi, {user?.name.split(' ')[0]}</span>
         </div>
         {/* menu dropdown on hover */}
         <div className="absolute hidden group-hover:block right-0 pt-3">
@@ -31,7 +31,7 @@ export function AdminNavbar() {
               Profile
             </Link>
             <p className="py-1 cursor-pointer hover:text-black" onClick={handleLogout}>
-              {logoutLoading ? "Loading..." : "Logout"}
+              {logoutLoading ? 'Loading...' : 'Logout'}
             </p>
           </div>
         </div>

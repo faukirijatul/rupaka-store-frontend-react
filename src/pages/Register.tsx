@@ -1,11 +1,11 @@
-import { useState } from "react";
-import type { ChangeEvent, FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
+import { useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
-import { useAppDispatch, useAppSelector } from "../redux/hooks";
-import { registerUser } from "../redux/slices/userSlice";
-import type { RegisterPayload } from "../types";
+import { useAppDispatch, useAppSelector } from '../redux/hooks';
+import { registerUser } from '../redux/slices/userSlice';
+import type { RegisterPayload } from '../types';
 
 export function Register() {
   const dispatch = useAppDispatch();
@@ -13,10 +13,10 @@ export function Register() {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState<RegisterPayload>({
-    name: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
+    name: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
   });
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -27,21 +27,21 @@ export function Register() {
     e.preventDefault();
 
     if (formData.password !== formData.confirmPassword) {
-      toast.error("Password and Confirm Password not match");
+      toast.error('Password and Confirm Password not match');
       return;
     }
 
     const result = await dispatch(registerUser(formData)).unwrap();
 
     if (result.success) {
-      navigate("/login", { replace: true });
+      navigate('/login', { replace: true });
     }
     // Reset form data after successful registration
     setFormData({
-      name: "",
-      email: "",
-      password: "",
-      confirmPassword: "",
+      name: '',
+      email: '',
+      password: '',
+      confirmPassword: '',
     });
   };
 
@@ -89,7 +89,7 @@ export function Register() {
       />
 
       <button className="bg-gray-700 active:bg-gray-900 text-white py-2 px-4 w-full">
-        {registerLoading ? "Loading..." : "Register"}
+        {registerLoading ? 'Loading...' : 'Register'}
       </button>
 
       <div className="w-full flex justify-center text-sm mt-1">

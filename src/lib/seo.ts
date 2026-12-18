@@ -5,10 +5,10 @@
  * pages also render their metadata on the server before React takes over.
  */
 
-import { DEFAULT_SITE_URL } from "./seoContent";
-export { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME } from "./seoContent";
+import { DEFAULT_SITE_URL } from './seoContent';
+export { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME } from './seoContent';
 
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, "");
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, '');
 
 export const DEFAULT_IMAGE = `${SITE_URL}/brand/og-image.jpg`;
 
@@ -18,25 +18,25 @@ export interface PageSeo {
   /** Path (with query string) used for the canonical URL and og:url. */
   path?: string;
   image?: string;
-  type?: "website" | "product" | "article";
+  type?: 'website' | 'product' | 'article';
   /** Keep transactional and admin pages out of search results. */
   noIndex?: boolean;
   jsonLd?: Record<string, unknown> | null;
 }
 
 const META_IDS = {
-  description: "meta-description",
-  robots: "meta-robots",
-  canonical: "link-canonical",
-  ogTitle: "meta-og-title",
-  ogDescription: "meta-og-description",
-  ogUrl: "meta-og-url",
-  ogType: "meta-og-type",
-  ogImage: "meta-og-image",
-  twitterTitle: "meta-twitter-title",
-  twitterDescription: "meta-twitter-description",
-  twitterImage: "meta-twitter-image",
-  jsonLd: "page-structured-data",
+  description: 'meta-description',
+  robots: 'meta-robots',
+  canonical: 'link-canonical',
+  ogTitle: 'meta-og-title',
+  ogDescription: 'meta-og-description',
+  ogUrl: 'meta-og-url',
+  ogType: 'meta-og-type',
+  ogImage: 'meta-og-image',
+  twitterTitle: 'meta-twitter-title',
+  twitterDescription: 'meta-twitter-description',
+  twitterImage: 'meta-twitter-image',
+  jsonLd: 'page-structured-data',
 } as const;
 
 const upsertMeta = (id: string, attributes: Record<string, string>) => {
@@ -49,7 +49,7 @@ const upsertMeta = (id: string, attributes: Record<string, string>) => {
     document.head.querySelector<HTMLMetaElement>(`meta[${attributeKey}="${attributeValue}"]`);
 
   if (!element) {
-    element = document.createElement("meta");
+    element = document.createElement('meta');
     document.head.appendChild(element);
   }
 
@@ -65,8 +65,8 @@ const upsertCanonical = (href: string) => {
     document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
 
   if (!link) {
-    link = document.createElement("link");
-    link.rel = "canonical";
+    link = document.createElement('link');
+    link.rel = 'canonical';
     document.head.appendChild(link);
   }
 
@@ -82,58 +82,58 @@ const setJsonLd = (data?: Record<string, unknown> | null) => {
     return;
   }
 
-  const script = (existing as HTMLScriptElement | null) ?? document.createElement("script");
+  const script = (existing as HTMLScriptElement | null) ?? document.createElement('script');
 
   script.id = META_IDS.jsonLd;
-  script.setAttribute("type", "application/ld+json");
+  script.setAttribute('type', 'application/ld+json');
   script.textContent = JSON.stringify(data);
 
   if (!existing) document.head.appendChild(script);
 };
 
-export const canonicalUrl = (path = "/") => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+export const canonicalUrl = (path = '/') => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 
 /**
  * Applies a page's metadata to the document head: title, description, robots,
  * canonical link, Open Graph, Twitter card and optional JSON-LD.
  */
 export const applySeo = (seo: PageSeo) => {
-  if (typeof document === "undefined") return;
+  if (typeof document === 'undefined') return;
 
-  const url = canonicalUrl(seo.path ?? "/");
+  const url = canonicalUrl(seo.path ?? '/');
   const image = seo.image ?? DEFAULT_IMAGE;
 
   document.title = seo.title;
 
   upsertMeta(META_IDS.description, {
-    name: "description",
+    name: 'description',
     content: seo.description,
   });
   upsertMeta(META_IDS.robots, {
-    name: "robots",
-    content: seo.noIndex ? "noindex, nofollow" : "index, follow, max-image-preview:large",
+    name: 'robots',
+    content: seo.noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large',
   });
-  upsertMeta(META_IDS.ogTitle, { property: "og:title", content: seo.title });
+  upsertMeta(META_IDS.ogTitle, { property: 'og:title', content: seo.title });
   upsertMeta(META_IDS.ogDescription, {
-    property: "og:description",
+    property: 'og:description',
     content: seo.description,
   });
-  upsertMeta(META_IDS.ogUrl, { property: "og:url", content: url });
+  upsertMeta(META_IDS.ogUrl, { property: 'og:url', content: url });
   upsertMeta(META_IDS.ogType, {
-    property: "og:type",
-    content: seo.type ?? "website",
+    property: 'og:type',
+    content: seo.type ?? 'website',
   });
-  upsertMeta(META_IDS.ogImage, { property: "og:image", content: image });
+  upsertMeta(META_IDS.ogImage, { property: 'og:image', content: image });
   upsertMeta(META_IDS.twitterTitle, {
-    name: "twitter:title",
+    name: 'twitter:title',
     content: seo.title,
   });
   upsertMeta(META_IDS.twitterDescription, {
-    name: "twitter:description",
+    name: 'twitter:description',
     content: seo.description,
   });
   upsertMeta(META_IDS.twitterImage, {
-    name: "twitter:image",
+    name: 'twitter:image',
     content: image,
   });
 
@@ -143,7 +143,7 @@ export const applySeo = (seo: PageSeo) => {
 
 /** Truncates long product copy so descriptions stay within SERP limits. */
 export const truncate = (value: string, maxLength = 155) => {
-  const clean = value.replace(/\s+/g, " ").trim();
+  const clean = value.replace(/\s+/g, ' ').trim();
   if (clean.length <= maxLength) return clean;
   return `${clean.slice(0, maxLength - 1).trimEnd()}…`;
 };

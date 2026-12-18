@@ -1,28 +1,28 @@
-import { useState } from "react";
-import { IoIosMenu, IoMdClose } from "react-icons/io";
-import { IoCartOutline, IoSearchOutline } from "react-icons/io5";
-import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { CiUser } from "react-icons/ci";
+import { useState } from 'react';
+import { IoIosMenu, IoMdClose } from 'react-icons/io';
+import { IoCartOutline, IoSearchOutline } from 'react-icons/io5';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { CiUser } from 'react-icons/ci';
 
-import { useShopContext } from "../context/ShopContext";
-import { useAppDispatch, useAppSelector } from "../redux/hooks";
-import { logoutUser } from "../redux/slices/userSlice";
-import { Logo } from "./Logo";
+import { useShopContext } from '../context/ShopContext';
+import { useAppDispatch, useAppSelector } from '../redux/hooks';
+import { logoutUser } from '../redux/slices/userSlice';
+import { Logo } from './Logo';
 
 const navLinks = [
-  { to: "/", label: "Home" },
-  { to: "/collection", label: "Collection" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
+  { to: '/', label: 'Home' },
+  { to: '/collection', label: 'Collection' },
+  { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' },
 ] as const;
 
 const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
   `relative text-sm md:text-base font-medium hover:text-blue-600 transition duration-300 ${
-    isActive ? "text-blue-600" : ""
+    isActive ? 'text-blue-600' : ''
   }`;
 
 const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `text-lg font-medium ${isActive ? "text-blue-600" : "hover:text-blue-600"} transition duration-300`;
+  `text-lg font-medium ${isActive ? 'text-blue-600' : 'hover:text-blue-600'} transition duration-300`;
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -58,7 +58,7 @@ export function Navbar() {
           className="text-xl md:text-2xl cursor-pointer text-gray-600 hover:text-gray-900 transition duration-300"
           onClick={() => {
             setShowSearch(!showSearch);
-            setSearch("");
+            setSearch('');
           }}
         />
 
@@ -80,28 +80,28 @@ export function Navbar() {
             <div className="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition duration-300">
               <CiUser className="text-xl md:text-2xl" />
               <span className="hidden sm:block text-sm md:text-base font-medium">
-                Hi, {user.name?.split(" ")[0] ?? "User"}
+                Hi, {user.name?.split(' ')[0] ?? 'User'}
               </span>
             </div>
             <div className="absolute hidden group-hover:block right-0 pt-3 z-20">
               <div className="flex flex-col gap-2 w-36 px-5 bg-white shadow-lg text-gray-600 rounded-lg py-3 border border-gray-200">
                 <p
                   className="py-1 text-sm hover:text-blue-600 transition duration-300 cursor-pointer"
-                  onClick={() => navigate("/profile")}
+                  onClick={() => navigate('/profile')}
                 >
                   Profile
                 </p>
-                {user.role === "admin" ? (
+                {user.role === 'admin' ? (
                   <p
                     className="py-1 text-sm hover:text-blue-600 transition duration-300 cursor-pointer"
-                    onClick={() => navigate("/admin/orders")}
+                    onClick={() => navigate('/admin/orders')}
                   >
                     Admin Panel
                   </p>
                 ) : (
                   <p
                     className="py-1 text-sm hover:text-blue-600 transition duration-300 cursor-pointer"
-                    onClick={() => navigate("/orders")}
+                    onClick={() => navigate('/orders')}
                   >
                     Orders
                   </p>
@@ -110,7 +110,7 @@ export function Navbar() {
                   className="py-1 text-sm hover:text-blue-600 transition duration-300 cursor-pointer"
                   onClick={handleLogout}
                 >
-                  {logoutLoading ? "Loading..." : "Logout"}
+                  {logoutLoading ? 'Loading...' : 'Logout'}
                 </p>
               </div>
             </div>
@@ -125,7 +125,7 @@ export function Navbar() {
 
       <div
         className={`absolute top-0 left-0 bottom-0 overflow-hidden bg-white transition-all duration-300 z-50 shadow-lg ${
-          menuOpen ? "w-full" : "w-0"
+          menuOpen ? 'w-full' : 'w-0'
         }`}
       >
         <div

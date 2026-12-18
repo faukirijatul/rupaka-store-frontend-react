@@ -1,13 +1,13 @@
-import { useState } from "react";
-import type { ChangeEvent, FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-import { Title } from "../../components/Title";
-import { CartTotal } from "../../components/CartTotal";
-import { useShopContext } from "../../context/ShopContext";
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { createOrder, createOrderStripe } from "../../redux/slices/orderSlice";
-import type { CreateOrderPayload, DeliveryData, PaymentMethod } from "../../types";
+import { Title } from '../../components/Title';
+import { CartTotal } from '../../components/CartTotal';
+import { useShopContext } from '../../context/ShopContext';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { createOrder, createOrderStripe } from '../../redux/slices/orderSlice';
+import type { CreateOrderPayload, DeliveryData, PaymentMethod } from '../../types';
 
 export function PlaceOrder() {
   const navigate = useNavigate();
@@ -15,16 +15,16 @@ export function PlaceOrder() {
 
   const { createOrderLoading } = useAppSelector((state) => state.order);
   const { cartData, deliveryFee, getAmount } = useShopContext();
-  const [method, setMethod] = useState<PaymentMethod>("online");
+  const [method, setMethod] = useState<PaymentMethod>('online');
   const [deliveryData, setDeliveryData] = useState<DeliveryData>({
-    fullName: "",
-    email: "",
-    street: "",
-    city: "",
-    state: "",
-    zipCode: "",
-    country: "",
-    phone: "",
+    fullName: '',
+    email: '',
+    street: '',
+    city: '',
+    state: '',
+    zipCode: '',
+    country: '',
+    phone: '',
   });
 
   const amount = getAmount() || 0;
@@ -46,12 +46,12 @@ export function PlaceOrder() {
   const handlePlaceOrder = async (e: FormEvent) => {
     e.preventDefault();
 
-    if (method === "cod") {
+    if (method === 'cod') {
       const result = await dispatch(createOrder(data));
       if (createOrder.fulfilled.match(result)) {
-        navigate("/orders");
+        navigate('/orders');
       }
-    } else if (method === "online") {
+    } else if (method === 'online') {
       dispatch(createOrderStripe(data));
     }
   };
@@ -148,15 +148,15 @@ export function PlaceOrder() {
         </div>
 
         <div className="mt-12">
-          <Title text1={"PAYMENT"} text2={"METHOD"} />
+          <Title text1={'PAYMENT'} text2={'METHOD'} />
           {/* Payment Selection */}
           <div className="flex gap-3 flex-col lg:flex-row">
-            <div className="flex items-center gap-3 border p-2 px-3 cursor-pointer" onClick={() => setMethod("online")}>
-              <p className={`min-w-3.5 h-3.5 border rounded-full ${method === "online" ? "bg-green-400" : ""}`}></p>
+            <div className="flex items-center gap-3 border p-2 px-3 cursor-pointer" onClick={() => setMethod('online')}>
+              <p className={`min-w-3.5 h-3.5 border rounded-full ${method === 'online' ? 'bg-green-400' : ''}`}></p>
               <p className="text-sm text-gray-500 font-medium mx-4">Online Payment</p>
             </div>
-            <div className="flex items-center gap-3 border p-2 px-3 cursor-pointer" onClick={() => setMethod("cod")}>
-              <p className={`min-w-3.5 h-3.5 border rounded-full ${method === "cod" ? "bg-green-400" : ""}`}></p>
+            <div className="flex items-center gap-3 border p-2 px-3 cursor-pointer" onClick={() => setMethod('cod')}>
+              <p className={`min-w-3.5 h-3.5 border rounded-full ${method === 'cod' ? 'bg-green-400' : ''}`}></p>
               <p className="text-sm text-gray-500 font-medium mx-4">Cash on Delivery</p>
             </div>
           </div>
@@ -167,7 +167,7 @@ export function PlaceOrder() {
               onClick={handlePlaceOrder}
               disabled={createOrderLoading}
             >
-              {createOrderLoading ? "Placing Order..." : "Place Order"}
+              {createOrderLoading ? 'Placing Order...' : 'Place Order'}
             </button>
           </div>
         </div>

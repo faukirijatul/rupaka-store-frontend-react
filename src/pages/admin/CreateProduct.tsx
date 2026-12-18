@@ -1,12 +1,12 @@
-import { useRef, useState } from "react";
-import type { ChangeEvent, DragEvent, FormEvent } from "react";
-import { FaTrash, FaImage } from "react-icons/fa";
-import { useParams } from "react-router-dom";
+import { useRef, useState } from 'react';
+import type { ChangeEvent, DragEvent, FormEvent } from 'react';
+import { FaTrash, FaImage } from 'react-icons/fa';
+import { useParams } from 'react-router-dom';
 
-import { Title } from "../../components/Title";
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { createProduct } from "../../redux/slices/productSlice";
-import type { ProductSize } from "../../types";
+import { Title } from '../../components/Title';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { createProduct } from '../../redux/slices/productSlice';
+import type { ProductSize } from '../../types';
 
 interface ProductFormData {
   name: string;
@@ -18,20 +18,20 @@ interface ProductFormData {
 }
 
 // Predefined options
-const CATEGORIES = ["Men", "Women", "Kids"];
+const CATEGORIES = ['Men', 'Women', 'Kids'];
 const SUB_CATEGORIES: Record<string, string[]> = {
-  Men: ["Topwear", "Bottomwear", "Accessories"],
-  Women: ["Topwear", "Bottomwear", "Dresses", "Accessories"],
-  Kids: ["Topwear", "Bottomwear", "Accessories"],
+  Men: ['Topwear', 'Bottomwear', 'Accessories'],
+  Women: ['Topwear', 'Bottomwear', 'Dresses', 'Accessories'],
+  Kids: ['Topwear', 'Bottomwear', 'Accessories'],
 };
-const SIZES = ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"];
+const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
 
 const EMPTY_FORM: ProductFormData = {
-  name: "",
-  description: "",
-  price: "",
-  category: "",
-  subCategory: "",
+  name: '',
+  description: '',
+  price: '',
+  category: '',
+  subCategory: '',
   sizes: [],
 };
 
@@ -66,12 +66,12 @@ export function CreateProduct() {
   // Drag and drop handlers
   const handleDragStart = (e: DragEvent<HTMLDivElement>, index: number) => {
     setDraggedImage(index);
-    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.effectAllowed = 'move';
   };
 
   const handleDragOver = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
-    e.dataTransfer.dropEffect = "move";
+    e.dataTransfer.dropEffect = 'move';
   };
 
   const handleDrop = (e: DragEvent<HTMLDivElement>, targetIndex: number) => {
@@ -137,7 +137,7 @@ export function CreateProduct() {
   return (
     <div className="">
       <h2 className="text-xl font-bold mb-6 text-gray-700">
-        <Title text1={productId ? "UPDATE" : "CREATE"} text2={"PRODUCT"} />
+        <Title text1={productId ? 'UPDATE' : 'CREATE'} text2={'PRODUCT'} />
       </h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Image Upload Section */}
@@ -266,8 +266,8 @@ export function CreateProduct() {
                     px-3 py-1 border 
                     ${
                       formData.sizes.some((s) => s.size === size)
-                        ? "bg-gray-700 text-white"
-                        : "bg-white text-gray-700 border-gray-300"
+                        ? 'bg-gray-700 text-white'
+                        : 'bg-white text-gray-700 border-gray-300'
                     }
                   `}
                 >
@@ -300,7 +300,7 @@ export function CreateProduct() {
             !formData.subCategory
           }
         >
-          {createProductLoading ? "Creating..." : `${productId ? "Update" : "Create"} Product`}
+          {createProductLoading ? 'Creating...' : `${productId ? 'Update' : 'Create'} Product`}
         </button>
       </form>
     </div>

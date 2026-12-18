@@ -1,15 +1,15 @@
-import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { FaChevronDown } from "react-icons/fa";
-import { MdNavigateBefore, MdNavigateNext } from "react-icons/md";
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { FaChevronDown } from 'react-icons/fa';
+import { MdNavigateBefore, MdNavigateNext } from 'react-icons/md';
 
-import { Title } from "../../components/Title";
-import { ProductItem } from "../../components/ProductItem";
-import { ProductItemSkeleton } from "../../components/ProductItemSkeleton";
-import { useShopContext } from "../../context/ShopContext";
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { getAllProducts } from "../../redux/slices/productSlice";
-import type { Product } from "../../types";
+import { Title } from '../../components/Title';
+import { ProductItem } from '../../components/ProductItem';
+import { ProductItemSkeleton } from '../../components/ProductItemSkeleton';
+import { useShopContext } from '../../context/ShopContext';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { getAllProducts } from '../../redux/slices/productSlice';
+import type { Product } from '../../types';
 
 interface CollectionFilters {
   search: string;
@@ -31,20 +31,20 @@ export function Collection() {
 
   // Extract query parameters or use defaults
   const [filters, setFilters] = useState<CollectionFilters>({
-    search: searchParams.get("search") || "",
-    category: searchParams.getAll("category") || [],
-    subCategory: searchParams.getAll("subCategory") || [],
-    sortBy: searchParams.get("sortBy") || "createdAt",
-    sortOrder: searchParams.get("sortOrder") || "desc",
-    page: parseInt(searchParams.get("page") || "1", 10),
-    limit: parseInt(searchParams.get("limit") || "40", 10),
+    search: searchParams.get('search') || '',
+    category: searchParams.getAll('category') || [],
+    subCategory: searchParams.getAll('subCategory') || [],
+    sortBy: searchParams.get('sortBy') || 'createdAt',
+    sortOrder: searchParams.get('sortOrder') || 'desc',
+    page: parseInt(searchParams.get('page') || '1', 10),
+    limit: parseInt(searchParams.get('limit') || '40', 10),
   });
 
   const [showFilter, setShowFilter] = useState(false);
   const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
 
   useEffect(() => {
-    const searchFromUrl = searchParams.get("search") || "";
+    const searchFromUrl = searchParams.get('search') || '';
     if (searchFromUrl !== filters.search) {
       setFilters((prev) => ({ ...prev, search: searchFromUrl, page: 1 }));
     }
@@ -68,14 +68,14 @@ export function Collection() {
     const queryParams = new URLSearchParams();
 
     if (newFilters.search) {
-      queryParams.set("search", newFilters.search);
+      queryParams.set('search', newFilters.search);
     }
-    newFilters.category.forEach((cat) => queryParams.append("category", cat));
-    newFilters.subCategory.forEach((subCat) => queryParams.append("subCategory", subCat));
-    if (newFilters.sortBy !== "createdAt") queryParams.set("sortBy", newFilters.sortBy);
-    if (newFilters.sortOrder !== "desc") queryParams.set("sortOrder", newFilters.sortOrder);
-    if (newFilters.page !== 1) queryParams.set("page", String(newFilters.page));
-    if (newFilters.limit !== 40) queryParams.set("limit", String(newFilters.limit));
+    newFilters.category.forEach((cat) => queryParams.append('category', cat));
+    newFilters.subCategory.forEach((subCat) => queryParams.append('subCategory', subCat));
+    if (newFilters.sortBy !== 'createdAt') queryParams.set('sortBy', newFilters.sortBy);
+    if (newFilters.sortOrder !== 'desc') queryParams.set('sortOrder', newFilters.sortOrder);
+    if (newFilters.page !== 1) queryParams.set('page', String(newFilters.page));
+    if (newFilters.limit !== 40) queryParams.set('limit', String(newFilters.limit));
 
     navigate(`${location.pathname}?${queryParams.toString()}`, {
       replace: true,
@@ -103,41 +103,41 @@ export function Collection() {
   };
 
   const handleSort = (sortType: string) => {
-    let sortBy = "createdAt";
-    let sortOrder = "desc";
+    let sortBy = 'createdAt';
+    let sortOrder = 'desc';
 
     switch (sortType) {
-      case "name-asc":
-        sortBy = "name";
-        sortOrder = "asc";
+      case 'name-asc':
+        sortBy = 'name';
+        sortOrder = 'asc';
         break;
-      case "name-desc":
-        sortBy = "name";
-        sortOrder = "desc";
+      case 'name-desc':
+        sortBy = 'name';
+        sortOrder = 'desc';
         break;
-      case "price-asc":
-        sortBy = "price";
-        sortOrder = "asc";
+      case 'price-asc':
+        sortBy = 'price';
+        sortOrder = 'asc';
         break;
-      case "price-desc":
-        sortBy = "price";
-        sortOrder = "desc";
+      case 'price-desc':
+        sortBy = 'price';
+        sortOrder = 'desc';
         break;
-      case "sold-asc":
-        sortBy = "sold";
-        sortOrder = "asc";
+      case 'sold-asc':
+        sortBy = 'sold';
+        sortOrder = 'asc';
         break;
-      case "sold-desc":
-        sortBy = "sold";
-        sortOrder = "desc";
+      case 'sold-desc':
+        sortBy = 'sold';
+        sortOrder = 'desc';
         break;
-      case "createdAt-desc":
-        sortBy = "createdAt";
-        sortOrder = "desc";
+      case 'createdAt-desc':
+        sortBy = 'createdAt';
+        sortOrder = 'desc';
         break;
-      case "createdAt-asc":
-        sortBy = "createdAt";
-        sortOrder = "asc";
+      case 'createdAt-asc':
+        sortBy = 'createdAt';
+        sortOrder = 'asc';
         break;
     }
 
@@ -161,15 +161,15 @@ export function Collection() {
           <span>Filters</span>
           <FaChevronDown
             className={`${
-              showFilter ? "rotate-180" : ""
+              showFilter ? 'rotate-180' : ''
             } text-[0.9rem] transition-all duration-300 ease-in-out inline-block sm:hidden`}
           />
         </p>
         {/* Category Filter */}
-        <div className={`border border-gray-300 pl-5 py-3 my-5 ${showFilter ? "" : "hidden"} sm:block`}>
+        <div className={`border border-gray-300 pl-5 py-3 my-5 ${showFilter ? '' : 'hidden'} sm:block`}>
           <p className="mb-3 text-sm font-medium">Categories</p>
           <div className="flex flex-col gap-2 text-sm font-light text-gray-700">
-            {["Men", "Women", "Kids"].map((category) => (
+            {['Men', 'Women', 'Kids'].map((category) => (
               <p key={category} className="flex gap-2">
                 <input
                   type="checkbox"
@@ -187,10 +187,10 @@ export function Collection() {
         </div>
 
         {/* Sub Category Filter */}
-        <div className={`border border-gray-300 pl-5 py-3 my-5 ${showFilter ? "" : "hidden"} sm:block`}>
+        <div className={`border border-gray-300 pl-5 py-3 my-5 ${showFilter ? '' : 'hidden'} sm:block`}>
           <p className="mb-3 text-sm font-medium">Type</p>
           <div className="flex flex-col gap-2 text-sm font-light text-gray-700">
-            {["Topwear", "Bottomwear", "Dresses", "Accessories"].map((subCategory) => (
+            {['Topwear', 'Bottomwear', 'Dresses', 'Accessories'].map((subCategory) => (
               <p key={subCategory} className="flex gap-2">
                 <input
                   type="checkbox"
@@ -231,7 +231,7 @@ export function Collection() {
             <option value="createdAt-asc">Oldest</option>
           </select>
         </div>
-        {/* Products */}{" "}
+        {/* Products */}{' '}
         {getAllProductsLoading ? (
           <ProductItemSkeleton />
         ) : (
@@ -241,7 +241,7 @@ export function Collection() {
                 <ProductItem
                   key={product._id}
                   productId={product._id}
-                  image={product.image?.[0]?.url ?? ""}
+                  image={product.image?.[0]?.url ?? ''}
                   name={product.name}
                   price={product.price}
                   sold={product.sold}
@@ -275,7 +275,7 @@ export function Collection() {
             <button
               key={index}
               onClick={() => handlePageChange(index + 1)}
-              className={`mx-2 px-4 py-2 border rounded ${filters.page === index + 1 ? "bg-black text-white" : ""}`}
+              className={`mx-2 px-4 py-2 border rounded ${filters.page === index + 1 ? 'bg-black text-white' : ''}`}
             >
               {index + 1}
             </button>

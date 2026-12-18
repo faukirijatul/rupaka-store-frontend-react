@@ -1,5 +1,5 @@
-import { useShopContext } from "../context/ShopContext";
-import { Title } from "./Title";
+import { useShopContext } from '../context/ShopContext';
+import { Title } from './Title';
 
 export function CartTotal() {
   const { currency, deliveryFee, getAmount } = useShopContext();
@@ -14,20 +14,20 @@ export function CartTotal() {
         <div className="flex justify-between">
           <p>Subtotal:</p>
           <p>
-            {currency} {getAmount().toLocaleString("id") || 0}
+            {currency} {getAmount().toLocaleString('id') || 0}
           </p>
         </div>
         <div className="flex justify-between">
           <p>Shipping Fee:</p>
           <p>
-            {currency} {deliveryFee.toLocaleString("id") || 0}
+            {currency} {deliveryFee.toLocaleString('id') || 0}
           </p>
         </div>
         <hr />
         <div className="flex justify-between font-semibold text-lg">
           <p>Total:</p>
           <p>
-            {currency} {((getAmount() || 0) + deliveryFee).toLocaleString("id")}
+            {currency} {((getAmount() || 0) + deliveryFee).toLocaleString('id')}
           </p>
         </div>
       </div>

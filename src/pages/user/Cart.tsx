@@ -1,13 +1,13 @@
-import { useNavigate } from "react-router-dom";
-import { AiOutlineDelete } from "react-icons/ai";
-import { toast } from "react-toastify";
+import { useNavigate } from 'react-router-dom';
+import { AiOutlineDelete } from 'react-icons/ai';
+import { toast } from 'react-toastify';
 
-import { Title } from "../../components/Title";
-import { CartTotal } from "../../components/CartTotal";
-import { CartSkeleton } from "../../components/CartSkeleton";
-import { useShopContext } from "../../context/ShopContext";
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { removeFromCart, removeFromLocalCart, updateCartItem, updateLocalCart } from "../../redux/slices/cartSlice";
+import { Title } from '../../components/Title';
+import { CartTotal } from '../../components/CartTotal';
+import { CartSkeleton } from '../../components/CartSkeleton';
+import { useShopContext } from '../../context/ShopContext';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { removeFromCart, removeFromLocalCart, updateCartItem, updateLocalCart } from '../../redux/slices/cartSlice';
 
 export function Cart() {
   const { cartData, currency } = useShopContext();
@@ -26,7 +26,7 @@ export function Cart() {
         })
       );
       if (updateCartItem.rejected.match(result)) {
-        toast.error(result.payload || "Failed to update quantity");
+        toast.error(result.payload || 'Failed to update quantity');
       }
     } else {
       dispatch(updateLocalCart({ productId, size, quantity: currentQuantity + 1 }));
@@ -44,7 +44,7 @@ export function Cart() {
           })
         );
         if (updateCartItem.rejected.match(result)) {
-          toast.error(result.payload || "Failed to update quantity");
+          toast.error(result.payload || 'Failed to update quantity');
         }
       } else {
         dispatch(updateLocalCart({ productId, size, quantity: currentQuantity - 1 }));
@@ -56,13 +56,13 @@ export function Cart() {
     if (user) {
       const result = await dispatch(removeFromCart({ productId, size }));
       if (removeFromCart.rejected.match(result)) {
-        toast.error(result.payload || "Failed to remove item");
+        toast.error(result.payload || 'Failed to remove item');
       } else {
-        toast.success("Product removed from cart");
+        toast.success('Product removed from cart');
       }
     } else {
       dispatch(removeFromLocalCart({ productId, size }));
-      toast.success("Product removed from cart");
+      toast.success('Product removed from cart');
     }
   };
 
@@ -80,7 +80,7 @@ export function Cart() {
           <p className="text-gray-500 mb-6">Looks like you haven't added any items yet.</p>
           <button
             className="bg-gray-700 text-white py-2 px-4 hover:bg-gray-900 transition-colors rounded"
-            onClick={() => navigate("/collection")}
+            onClick={() => navigate('/collection')}
           >
             Continue Shopping
           </button>
@@ -104,7 +104,7 @@ export function Cart() {
                     </p>
                     <div className="flex items-center gap-5 mt-2">
                       <p>
-                        {currency} {product.product.price.toLocaleString("id-ID")}
+                        {currency} {product.product.price.toLocaleString('id-ID')}
                       </p>
                       <p className="px-2 sm:px-3 sm:py-1 border bg-slate-50">{product.size}</p>
                     </div>
@@ -137,7 +137,7 @@ export function Cart() {
                       </button>
                     </div>
                     <p className="font-semibold">
-                      {currency} {(product.product.price * product.quantity).toLocaleString("id")}
+                      {currency} {(product.product.price * product.quantity).toLocaleString('id')}
                     </p>
                   </div>
                   <AiOutlineDelete
@@ -156,7 +156,7 @@ export function Cart() {
               <div className="mt-10 flex justify-end">
                 <button
                   className={`bg-gray-700 active:bg-gray-900 text-white py-2 px-4`}
-                  onClick={() => navigate("/place-order")}
+                  onClick={() => navigate('/place-order')}
                 >
                   Checkout
                 </button>

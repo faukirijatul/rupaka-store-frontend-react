@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
-import { IoSearchOutline } from "react-icons/io5";
-import { IoMdClose } from "react-icons/io";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useMemo, useState } from 'react';
+import { IoSearchOutline } from 'react-icons/io5';
+import { IoMdClose } from 'react-icons/io';
+import { useLocation, useNavigate } from 'react-router-dom';
 
-import { useShopContext } from "../context/ShopContext";
+import { useShopContext } from '../context/ShopContext';
 
 export function SearchBar() {
   const { showSearch, setShowSearch, search: contextSearch, setSearch: setContextSearch } = useShopContext();
@@ -12,10 +12,10 @@ export function SearchBar() {
   const searchParams = useMemo(() => new URLSearchParams(location.search), [location.search]);
 
   // Local state for input to allow typing
-  const [localSearch, setLocalSearch] = useState(contextSearch || "");
+  const [localSearch, setLocalSearch] = useState(contextSearch || '');
 
   useEffect(() => {
-    const searchFromUrl = searchParams.get("search") || "";
+    const searchFromUrl = searchParams.get('search') || '';
     if (searchFromUrl !== contextSearch) {
       setContextSearch(searchFromUrl);
       setLocalSearch(searchFromUrl);
@@ -33,28 +33,28 @@ export function SearchBar() {
       setContextSearch(trimmedSearch);
 
       // If we're not on the collection page, navigate there
-      if (!location.pathname.includes("/collection")) {
+      if (!location.pathname.includes('/collection')) {
         navigate(`/collection?search=${encodeURIComponent(trimmedSearch)}`);
         return;
       }
 
       // If already on collection page, just update the search params
       const params = new URLSearchParams(location.search);
-      params.set("search", trimmedSearch);
+      params.set('search', trimmedSearch);
       navigate(`${location.pathname}?${params.toString()}`, { replace: true });
     }
   };
 
   const handleClear = () => {
     setShowSearch(false);
-    setLocalSearch("");
-    setContextSearch("");
+    setLocalSearch('');
+    setContextSearch('');
 
     // Create a new URLSearchParams object
     const params = new URLSearchParams(location.search);
-    params.delete("search");
+    params.delete('search');
     // If we're on the collection page, update URL
-    if (location.pathname.includes("/collection")) {
+    if (location.pathname.includes('/collection')) {
       navigate(`${location.pathname}?${params.toString()}`, { replace: true });
     }
   };
@@ -71,7 +71,7 @@ export function SearchBar() {
           value={localSearch}
           onChange={(e) => handleSearchChange(e.target.value)}
           onKeyUp={(e) => {
-            if (e.key === "Enter") {
+            if (e.key === 'Enter') {
               handleSearch();
             }
           }}

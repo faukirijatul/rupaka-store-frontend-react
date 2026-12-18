@@ -1,6 +1,6 @@
-import { IoTodayOutline } from "react-icons/io5";
-import { MdSupportAgent } from "react-icons/md";
-import { RiExchangeFundsLine } from "react-icons/ri";
+import { IoTodayOutline } from 'react-icons/io5';
+import { MdSupportAgent } from 'react-icons/md';
+import { RiExchangeFundsLine } from 'react-icons/ri';
 
 export function OurPolicy() {
   return (

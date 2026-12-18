@@ -1,4 +1,4 @@
-import { ImSpinner } from "react-icons/im";
+import { ImSpinner } from 'react-icons/im';
 
 export function Loading() {
   return (

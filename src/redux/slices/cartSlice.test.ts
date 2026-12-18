@@ -1,5 +1,5 @@
-import type { CartItem, Product } from "../../types";
-import { describe, expect, it } from "vitest";
+import type { CartItem, Product } from '../../types';
+import { describe, expect, it } from 'vitest';
 import cartReducer, {
   addToCart,
   addToLocalCart,
@@ -12,28 +12,28 @@ import cartReducer, {
   updateCartItem,
   updateLocalCart,
   type CartState,
-} from "./cartSlice";
-import { logoutUser } from "./userSlice";
-import { createStore } from "../store";
+} from './cartSlice';
+import { logoutUser } from './userSlice';
+import { createStore } from '../store';
 
 const buildProduct = (overrides: Partial<Product> = {}): Product => ({
-  _id: "p1",
-  name: "Kaos Polos",
-  description: "Kaos katun",
+  _id: 'p1',
+  name: 'Kaos Polos',
+  description: 'Kaos katun',
   price: 100000,
   image: [],
-  category: "Men",
-  subCategory: "Topwear",
-  sizes: [{ size: "M", quantity: 10 }],
+  category: 'Men',
+  subCategory: 'Topwear',
+  sizes: [{ size: 'M', quantity: 10 }],
   sold: 0,
-  createdAt: "2026-01-01T00:00:00.000Z",
-  updatedAt: "2026-01-01T00:00:00.000Z",
+  createdAt: '2026-01-01T00:00:00.000Z',
+  updatedAt: '2026-01-01T00:00:00.000Z',
   ...overrides,
 });
 
 const buildItem = (overrides: Partial<CartItem> = {}): CartItem => ({
   product: buildProduct(),
-  size: "M",
+  size: 'M',
   quantity: 1,
   ...overrides,
 });
@@ -56,18 +56,18 @@ const buildState = (overrides: Partial<CartState> = {}): CartState => ({
 const cartResponse = (products: CartItem[]) => ({
   success: true,
   cart: {
-    _id: "c1",
-    user: "u1",
+    _id: 'c1',
+    user: 'u1',
     products,
-    createdAt: "2026-01-01T00:00:00.000Z",
-    updatedAt: "2026-01-01T00:00:00.000Z",
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z',
   },
 });
 
-describe("cartSlice", () => {
-  it("restores a guest cart after hydrating an anonymous product page", () => {
+describe('cartSlice', () => {
+  it('restores a guest cart after hydrating an anonymous product page', () => {
     const item = buildItem();
-    localStorage.setItem("cartItems", JSON.stringify([item]));
+    localStorage.setItem('cartItems', JSON.stringify([item]));
     const store = createStore(item.product);
 
     expect(store.getState().cart.items).toEqual([]);
@@ -77,16 +77,16 @@ describe("cartSlice", () => {
     expect(createStore(item.product).getState().cart.items).toEqual([]);
   });
 
-  it("adds a new item to the local cart and persists it", () => {
+  it('adds a new item to the local cart and persists it', () => {
     const item = buildItem();
 
     const state = cartReducer(buildState(), addToLocalCart(item));
 
     expect(state.items).toEqual([item]);
-    expect(JSON.parse(localStorage.getItem("cartItems") ?? "[]")).toEqual([item]);
+    expect(JSON.parse(localStorage.getItem('cartItems') ?? '[]')).toEqual([item]);
   });
 
-  it("increments the quantity of a matching item instead of duplicating", () => {
+  it('increments the quantity of a matching item instead of duplicating', () => {
     const state = cartReducer(
       buildState({ items: [buildItem({ quantity: 2 })] }),
       addToLocalCart(buildItem({ quantity: 3 }))
@@ -96,57 +96,57 @@ describe("cartSlice", () => {
     expect(state.items[0].quantity).toBe(5);
   });
 
-  it("stores items with the same product but a different size separately", () => {
+  it('stores items with the same product but a different size separately', () => {
     const state = cartReducer(
-      buildState({ items: [buildItem({ size: "M" })] }),
-      addToLocalCart(buildItem({ size: "L" }))
+      buildState({ items: [buildItem({ size: 'M' })] }),
+      addToLocalCart(buildItem({ size: 'L' }))
     );
 
     expect(state.items).toHaveLength(2);
   });
 
-  it("updates the quantity of an existing item and persists it", () => {
+  it('updates the quantity of an existing item and persists it', () => {
     const state = cartReducer(
       buildState({ items: [buildItem({ quantity: 1 })] }),
-      updateLocalCart({ productId: "p1", size: "M", quantity: 4 })
+      updateLocalCart({ productId: 'p1', size: 'M', quantity: 4 })
     );
 
     expect(state.items[0].quantity).toBe(4);
 
-    const stored = JSON.parse(localStorage.getItem("cartItems") ?? "[]");
+    const stored = JSON.parse(localStorage.getItem('cartItems') ?? '[]');
     expect(stored[0].quantity).toBe(4);
   });
 
-  it("ignores an update for an item that is not in the cart", () => {
+  it('ignores an update for an item that is not in the cart', () => {
     const state = cartReducer(
       buildState({ items: [buildItem()] }),
-      updateLocalCart({ productId: "unknown", size: "M", quantity: 4 })
+      updateLocalCart({ productId: 'unknown', size: 'M', quantity: 4 })
     );
 
     expect(state.items[0].quantity).toBe(1);
-    expect(localStorage.getItem("cartItems")).toBeNull();
+    expect(localStorage.getItem('cartItems')).toBeNull();
   });
 
-  it("removes only the matching item", () => {
+  it('removes only the matching item', () => {
     const state = cartReducer(
       buildState({
-        items: [buildItem({ size: "M" }), buildItem({ size: "L" })],
+        items: [buildItem({ size: 'M' }), buildItem({ size: 'L' })],
       }),
-      removeFromLocalCart({ productId: "p1", size: "M" })
+      removeFromLocalCart({ productId: 'p1', size: 'M' })
     );
 
     expect(state.items).toHaveLength(1);
-    expect(state.items[0].size).toBe("L");
+    expect(state.items[0].size).toBe('L');
   });
 
-  it("clears the local cart", () => {
+  it('clears the local cart', () => {
     const state = cartReducer(buildState({ items: [buildItem()] }), clearLocalCart());
 
     expect(state.items).toEqual([]);
-    expect(JSON.parse(localStorage.getItem("cartItems") ?? "null")).toEqual([]);
+    expect(JSON.parse(localStorage.getItem('cartItems') ?? 'null')).toEqual([]);
   });
 
-  it("replaces the items with the API cart on getCart success", () => {
+  it('replaces the items with the API cart on getCart success', () => {
     const items = [buildItem({ quantity: 2 })];
 
     const state = cartReducer(buildState({ getCartLoading: true }), {
@@ -158,17 +158,17 @@ describe("cartSlice", () => {
     expect(state.items).toEqual(items);
   });
 
-  it("surfaces the rejected payload of getCart", () => {
+  it('surfaces the rejected payload of getCart', () => {
     const state = cartReducer(buildState({ getCartLoading: true }), {
       type: getCart.rejected.type,
-      payload: "Get cart failed",
+      payload: 'Get cart failed',
     });
 
     expect(state.getCartLoading).toBe(false);
-    expect(state.getCartError).toBe("Get cart failed");
+    expect(state.getCartError).toBe('Get cart failed');
   });
 
-  it("tracks the addToCart lifecycle", () => {
+  it('tracks the addToCart lifecycle', () => {
     const pending = cartReducer(buildState(), { type: addToCart.pending.type });
     expect(pending.addToCartLoading).toBe(true);
 
@@ -181,21 +181,21 @@ describe("cartSlice", () => {
 
     const rejected = cartReducer(fulfilled, {
       type: addToCart.rejected.type,
-      payload: "Not enough quantity available",
+      payload: 'Not enough quantity available',
     });
-    expect(rejected.addToCartError).toBe("Not enough quantity available");
+    expect(rejected.addToCartError).toBe('Not enough quantity available');
   });
 
-  it("uses a default error message when no payload is provided", () => {
+  it('uses a default error message when no payload is provided', () => {
     const state = cartReducer(buildState(), {
       type: bulkAddToCart.rejected.type,
     });
 
-    expect(state.bulkAddToCartError).toBe("Failed to sync cart");
+    expect(state.bulkAddToCartError).toBe('Failed to sync cart');
   });
 
-  it("clears the storage after a successful bulk sync", () => {
-    localStorage.setItem("cartItems", JSON.stringify([buildItem()]));
+  it('clears the storage after a successful bulk sync', () => {
+    localStorage.setItem('cartItems', JSON.stringify([buildItem()]));
 
     const state = cartReducer(buildState({ bulkAddToCartLoading: true }), {
       type: bulkAddToCart.fulfilled.type,
@@ -204,10 +204,10 @@ describe("cartSlice", () => {
 
     expect(state.bulkAddToCartLoading).toBe(false);
     expect(state.items[0].quantity).toBe(2);
-    expect(localStorage.getItem("cartItems")).toBeNull();
+    expect(localStorage.getItem('cartItems')).toBeNull();
   });
 
-  it("replaces items on updateCartItem and removeFromCart success", () => {
+  it('replaces items on updateCartItem and removeFromCart success', () => {
     const updated = cartReducer(buildState(), {
       type: updateCartItem.fulfilled.type,
       payload: cartResponse([buildItem({ quantity: 6 })]),
@@ -223,7 +223,7 @@ describe("cartSlice", () => {
     expect(removed.removeFromCartLoading).toBe(false);
   });
 
-  it("empties the cart when the user logs out", () => {
+  it('empties the cart when the user logs out', () => {
     const state = cartReducer(buildState({ items: [buildItem()] }), {
       type: logoutUser.fulfilled.type,
     });

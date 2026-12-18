@@ -1,9 +1,9 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
-import { toast } from "react-toastify";
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import axios from 'axios';
+import { toast } from 'react-toastify';
 
-import { getErrorMessage } from "../../lib/apiError";
-import type { Product, ProductPayload, ProductQuery, ProductResponse, ProductsResponse } from "../../types";
+import { getErrorMessage } from '../../lib/apiError';
+import type { Product, ProductPayload, ProductQuery, ProductResponse, ProductsResponse } from '../../types';
 
 const api = axios.create({
   baseURL: `${import.meta.env.VITE_API_URL}/api/v1/products`,
@@ -43,51 +43,51 @@ const initialState: ProductState = {
 };
 
 export const createProduct = createAsyncThunk<ProductResponse, ProductPayload, { rejectValue: string }>(
-  "products/createProduct",
+  'products/createProduct',
   async (productData, { rejectWithValue }) => {
     try {
       const formData = new FormData();
 
-      formData.append("name", productData.name);
-      formData.append("description", productData.description);
-      formData.append("price", String(productData.price));
-      formData.append("category", productData.category);
-      formData.append("subCategory", productData.subCategory);
+      formData.append('name', productData.name);
+      formData.append('description', productData.description);
+      formData.append('price', String(productData.price));
+      formData.append('category', productData.category);
+      formData.append('subCategory', productData.subCategory);
 
-      formData.append("sizes", JSON.stringify(productData.sizes));
+      formData.append('sizes', JSON.stringify(productData.sizes));
 
       productData.images.forEach((image) => {
-        formData.append("images", image);
+        formData.append('images', image);
       });
 
-      const response = await api.post<ProductResponse>("/", formData, {
+      const response = await api.post<ProductResponse>('/', formData, {
         headers: {
-          "Content-Type": "multipart/form-data",
+          'Content-Type': 'multipart/form-data',
         },
       });
 
       return response.data;
     } catch (error) {
-      return rejectWithValue(getErrorMessage(error, "Product creation failed"));
+      return rejectWithValue(getErrorMessage(error, 'Product creation failed'));
     }
   }
 );
 
 export const getAllProducts = createAsyncThunk<ProductsResponse, ProductQuery | void, { rejectValue: string }>(
-  "products/getAllProducts",
+  'products/getAllProducts',
   async (params, { rejectWithValue }) => {
     const {
-      search = "",
-      category = "",
-      subCategory = "",
-      sortBy = "createdAt",
-      sortOrder = "desc",
+      search = '',
+      category = '',
+      subCategory = '',
+      sortBy = 'createdAt',
+      sortOrder = 'desc',
       page = 1,
       limit = 40,
     } = params ?? {};
 
     try {
-      const response = await api.get<ProductsResponse>("/", {
+      const response = await api.get<ProductsResponse>('/', {
         params: {
           search,
           category,
@@ -100,38 +100,38 @@ export const getAllProducts = createAsyncThunk<ProductsResponse, ProductQuery | 
       });
       return response.data;
     } catch (error) {
-      return rejectWithValue(getErrorMessage(error, "Product retrieval failed"));
+      return rejectWithValue(getErrorMessage(error, 'Product retrieval failed'));
     }
   }
 );
 
 export const getProduct = createAsyncThunk<ProductResponse, string, { rejectValue: string }>(
-  "products/getProduct",
+  'products/getProduct',
   async (productId, { rejectWithValue }) => {
     try {
       const response = await api.get<ProductResponse>(`/${productId}`);
       return response.data;
     } catch (error) {
-      return rejectWithValue(getErrorMessage(error, "Product retrieval failed"));
+      return rejectWithValue(getErrorMessage(error, 'Product retrieval failed'));
     }
   }
 );
 
 // delete
 export const deleteProduct = createAsyncThunk<ProductResponse, string, { rejectValue: string }>(
-  "products/deleteProduct",
+  'products/deleteProduct',
   async (productId, { rejectWithValue }) => {
     try {
       const response = await api.delete<ProductResponse>(`/${productId}`);
       return response.data;
     } catch (error) {
-      return rejectWithValue(getErrorMessage(error, "Product deletion failed"));
+      return rejectWithValue(getErrorMessage(error, 'Product deletion failed'));
     }
   }
 );
 
 export const productSlice = createSlice({
-  name: "product",
+  name: 'product',
   initialState,
   reducers: {},
   extraReducers: (builder) => {
@@ -144,11 +144,11 @@ export const productSlice = createSlice({
         state.createProductLoading = false;
         state.createProductError = null;
         state.products.push(action.payload.product);
-        toast.success("Product created successfully");
+        toast.success('Product created successfully');
       })
       .addCase(createProduct.rejected, (state, action) => {
         state.createProductLoading = false;
-        state.createProductError = action.payload ?? "Product creation failed";
+        state.createProductError = action.payload ?? 'Product creation failed';
         toast.error(state.createProductError);
       })
       .addCase(getAllProducts.pending, (state) => {
@@ -163,7 +163,7 @@ export const productSlice = createSlice({
       })
       .addCase(getAllProducts.rejected, (state, action) => {
         state.getAllProductsLoading = false;
-        state.getAllProductsError = action.payload ?? "Product retrieval failed";
+        state.getAllProductsError = action.payload ?? 'Product retrieval failed';
         toast.error(state.getAllProductsError);
       })
       .addCase(getProduct.pending, (state) => {
@@ -177,7 +177,7 @@ export const productSlice = createSlice({
       })
       .addCase(getProduct.rejected, (state, action) => {
         state.getProductLoading = false;
-        state.getProductError = action.payload ?? "Product retrieval failed";
+        state.getProductError = action.payload ?? 'Product retrieval failed';
         toast.error(state.getProductError);
       })
       .addCase(deleteProduct.pending, (state) => {
@@ -188,11 +188,11 @@ export const productSlice = createSlice({
         state.deleteProductLoading = false;
         state.deleteProductError = null;
         state.products = state.products.filter((product) => product._id !== action.payload.product._id);
-        toast.success("Product deleted successfully");
+        toast.success('Product deleted successfully');
       })
       .addCase(deleteProduct.rejected, (state, action) => {
         state.deleteProductLoading = false;
-        state.deleteProductError = action.payload ?? "Product deletion failed";
+        state.deleteProductError = action.payload ?? 'Product deletion failed';
         toast.error(state.deleteProductError);
       });
   },

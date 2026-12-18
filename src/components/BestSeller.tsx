@@ -1,12 +1,12 @@
-import axios from "axios";
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import axios from 'axios';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-import { Title } from "./Title";
-import { ProductItem } from "./ProductItem";
-import { ProductItemSkeleton } from "./ProductItemSkeleton";
-import { moveToTop } from "../lib/moveToTop";
-import type { Product, ProductsResponse } from "../types";
+import { Title } from './Title';
+import { ProductItem } from './ProductItem';
+import { ProductItemSkeleton } from './ProductItemSkeleton';
+import { moveToTop } from '../lib/moveToTop';
+import type { Product, ProductsResponse } from '../types';
 
 export function BestSeller() {
   const [bestSeller, setBestSeller] = useState<Product[]>([]);
@@ -19,14 +19,14 @@ export function BestSeller() {
       try {
         const response = await axios.get<ProductsResponse>(`${import.meta.env.VITE_API_URL}/api/v1/products`, {
           params: {
-            sortBy: "sold",
-            sortOrder: "desc",
+            sortBy: 'sold',
+            sortOrder: 'desc',
             limit: 10,
           },
         });
         setBestSeller(Array.isArray(response.data?.products) ? response.data.products : []);
       } catch (error) {
-        console.error("Error fetching best sellers:", error);
+        console.error('Error fetching best sellers:', error);
         setBestSeller([]);
       } finally {
         setLoading(false);
@@ -58,7 +58,7 @@ export function BestSeller() {
               <ProductItem
                 key={product._id}
                 productId={product._id}
-                image={product.image?.[0]?.url ?? ""}
+                image={product.image?.[0]?.url ?? ''}
                 name={product.name}
                 price={product.price}
                 sold={product.sold}
@@ -80,7 +80,7 @@ export function BestSeller() {
         <button
           className="flex items-center justify-center gap-2 border border-gray-400 p-2 h-fit text-sm rounded hover:bg-gray-50 transition"
           onClick={() => {
-            navigate("/collection?sortBy=sold");
+            navigate('/collection?sortBy=sold');
             moveToTop();
           }}
         >

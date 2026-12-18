@@ -1,10 +1,10 @@
-import { useState } from "react";
-import type { ChangeEvent, FormEvent } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
-import { useAppDispatch, useAppSelector } from "../redux/hooks";
-import { loginUser } from "../redux/slices/userSlice";
-import type { LoginPayload } from "../types";
+import { useAppDispatch, useAppSelector } from '../redux/hooks';
+import { loginUser } from '../redux/slices/userSlice';
+import type { LoginPayload } from '../types';
 
 export function Login() {
   const dispatch = useAppDispatch();
@@ -12,11 +12,11 @@ export function Login() {
   const navigate = useNavigate();
 
   const [searchParams] = useSearchParams();
-  const redirect = searchParams.get("redirect");
+  const redirect = searchParams.get('redirect');
 
   const [formData, setFormData] = useState<LoginPayload>({
-    email: "",
-    password: "",
+    email: '',
+    password: '',
   });
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -29,15 +29,15 @@ export function Login() {
     const result = await dispatch(loginUser(formData)).unwrap();
 
     if (result) {
-      if (result.user.role === "admin") {
-        navigate(redirect || "/admin/orders", { replace: true });
+      if (result.user.role === 'admin') {
+        navigate(redirect || '/admin/orders', { replace: true });
       } else {
-        navigate(redirect || "/", { replace: true });
+        navigate(redirect || '/', { replace: true });
       }
     }
 
     // Clear form after successful login
-    setFormData({ email: "", password: "" });
+    setFormData({ email: '', password: '' });
   };
 
   return (
@@ -74,7 +74,7 @@ export function Login() {
       </div>
 
       <button className="bg-gray-700 active:bg-gray-900 text-white py-2 px-4 w-full">
-        {loginLoading ? "Loading..." : "Login"}
+        {loginLoading ? 'Loading...' : 'Login'}
       </button>
 
       <div className="w-full flex justify-center text-sm mt-1">

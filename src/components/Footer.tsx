@@ -1,7 +1,7 @@
-import { Link } from "react-router-dom";
+import { Link } from 'react-router-dom';
 
-import { moveToTop } from "../lib/moveToTop";
-import { Logo } from "./Logo";
+import { moveToTop } from '../lib/moveToTop';
+import { Logo } from './Logo';
 
 export function Footer() {
   return (
@@ -61,10 +61,10 @@ export function Footer() {
       <div>
         <hr />
         <p className="text-center text-gray-500 my-5">
-          © {new Date().getFullYear()}.{" "}
+          © {new Date().getFullYear()}.{' '}
           <Link to="/" className="font-medium" onClick={() => moveToTop()}>
             Rupaka
-          </Link>{" "}
+          </Link>{' '}
           - All rights reserved
         </p>
       </div>

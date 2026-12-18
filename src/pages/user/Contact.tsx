@@ -1,4 +1,4 @@
-import { Title } from "../../components/Title";
+import { Title } from '../../components/Title';
 
 export function Contact() {
   return (
@@ -26,13 +26,13 @@ export function Contact() {
               <span className="font-semibold">Address:</span> Bogor, West Java, Indonesia
             </p>
             <p>
-              <span className="font-semibold">Phone:</span>{" "}
+              <span className="font-semibold">Phone:</span>{' '}
               <a href="https://wa.me/6287845352397" target="_blank" rel="noopener noreferrer">
                 +6287845352397
               </a>
             </p>
             <p>
-              <span className="font-semibold">Email:</span>{" "}
+              <span className="font-semibold">Email:</span>{' '}
               <a href="mailto:faukiofficial@gmail.com">faukiofficial@gmail.com</a>
             </p>
             <p>

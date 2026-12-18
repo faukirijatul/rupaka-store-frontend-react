@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from 'react-router-dom';
 
 export function Hero() {
   const navigate = useNavigate();
@@ -24,13 +24,13 @@ export function Hero() {
           <div className="flex items-center gap-4 justify-center sm:justify-start">
             <button
               className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full font-medium hover:shadow-lg transition duration-300 text-sm md:text-base"
-              onClick={() => navigate("/collection")}
+              onClick={() => navigate('/collection')}
             >
               Shop Collection
             </button>
             <div
               className="flex items-center gap-2 text-gray-700 hover:text-blue-600 transition cursor-pointer group"
-              onClick={() => navigate("/collection?sortBy=sold")}
+              onClick={() => navigate('/collection?sortBy=sold')}
             >
               <p className="font-medium text-sm md:text-base">Trending Now</p>
               <svg

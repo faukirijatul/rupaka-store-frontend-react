@@ -1,5 +1,5 @@
-import { SITE_NAME, SITE_URL, truncate, type PageSeo } from "./seo";
-import type { Product } from "../types";
+import { SITE_NAME, SITE_URL, truncate, type PageSeo } from './seo';
+import type { Product } from '../types';
 
 export const buildProductSeo = (product: Product, pathname: string): PageSeo => {
   const inStock = product.sizes?.some((size) => size.quantity > 0) ?? false;
@@ -13,37 +13,37 @@ export const buildProductSeo = (product: Product, pathname: string): PageSeo => 
         `Buy the ${product.name} at ${SITE_NAME}. ${product.category} / ${product.subCategory} with secure checkout and fast delivery.`
     ),
     path: pathname,
-    type: "product",
+    type: 'product',
     image,
     jsonLd: {
-      "@context": "https://schema.org",
-      "@graph": [
+      '@context': 'https://schema.org',
+      '@graph': [
         {
-          "@type": "Product",
-          "@id": `${url}#product`,
+          '@type': 'Product',
+          '@id': `${url}#product`,
           name: product.name,
           description: truncate(product.description, 300),
           sku: product._id,
           category: `${product.category} > ${product.subCategory}`,
           image: product.image?.map((img) => img.url) ?? [],
-          brand: { "@type": "Brand", name: SITE_NAME },
+          brand: { '@type': 'Brand', name: SITE_NAME },
           offers: {
-            "@type": "Offer",
+            '@type': 'Offer',
             url,
-            priceCurrency: "IDR",
+            priceCurrency: 'IDR',
             price: product.price,
-            availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-            itemCondition: "https://schema.org/NewCondition",
-            seller: { "@id": `${SITE_URL}/#organization` },
+            availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            itemCondition: 'https://schema.org/NewCondition',
+            seller: { '@id': `${SITE_URL}/#organization` },
           },
         },
         {
-          "@type": "BreadcrumbList",
-          "@id": `${url}#breadcrumb`,
+          '@type': 'BreadcrumbList',
+          '@id': `${url}#breadcrumb`,
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-            { "@type": "ListItem", position: 2, name: "Collection", item: `${SITE_URL}/collection` },
-            { "@type": "ListItem", position: 3, name: product.name, item: url },
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Collection', item: `${SITE_URL}/collection` },
+            { '@type': 'ListItem', position: 3, name: product.name, item: url },
           ],
         },
       ],

@@ -1,12 +1,12 @@
-import axios from "axios";
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import axios from 'axios';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-import { Title } from "./Title";
-import { ProductItem } from "./ProductItem";
-import { ProductItemSkeleton } from "./ProductItemSkeleton";
-import { moveToTop } from "../lib/moveToTop";
-import type { Product, ProductsResponse } from "../types";
+import { Title } from './Title';
+import { ProductItem } from './ProductItem';
+import { ProductItemSkeleton } from './ProductItemSkeleton';
+import { moveToTop } from '../lib/moveToTop';
+import type { Product, ProductsResponse } from '../types';
 
 export function LatestCollection() {
   const [latestProduct, setLatestProduct] = useState<Product[]>([]);
@@ -26,7 +26,7 @@ export function LatestCollection() {
         // response must never crash the render.
         setLatestProduct(Array.isArray(response.data?.products) ? response.data.products : []);
       } catch (error) {
-        console.error("Error fetching latest products:", error);
+        console.error('Error fetching latest products:', error);
         setLatestProduct([]);
       } finally {
         setLoading(false);
@@ -58,7 +58,7 @@ export function LatestCollection() {
               <ProductItem
                 key={product._id}
                 productId={product._id}
-                image={product.image?.[0]?.url ?? ""}
+                image={product.image?.[0]?.url ?? ''}
                 name={product.name}
                 price={product.price}
                 sold={product.sold}
@@ -80,7 +80,7 @@ export function LatestCollection() {
         <button
           className="flex items-center justify-center gap-2 border border-gray-400 p-2 h-fit text-sm rounded hover:bg-gray-50 transition"
           onClick={() => {
-            navigate("/collection");
+            navigate('/collection');
             moveToTop();
           }}
         >

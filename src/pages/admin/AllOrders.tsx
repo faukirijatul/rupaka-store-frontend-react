@@ -1,14 +1,14 @@
-import { useEffect, useState } from "react";
-import { format } from "date-fns";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useEffect, useState } from 'react';
+import { format } from 'date-fns';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
-import { Title } from "../../components/Title";
-import { OrdersSkeleton } from "../../components/OrdersSkeleton";
-import { useShopContext } from "../../context/ShopContext";
-import { moveToTop } from "../../lib/moveToTop";
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { getAllOrders, updateOrderStatus } from "../../redux/slices/orderSlice";
-import type { OrderStatus } from "../../types";
+import { Title } from '../../components/Title';
+import { OrdersSkeleton } from '../../components/OrdersSkeleton';
+import { useShopContext } from '../../context/ShopContext';
+import { moveToTop } from '../../lib/moveToTop';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { getAllOrders, updateOrderStatus } from '../../redux/slices/orderSlice';
+import type { OrderStatus } from '../../types';
 
 interface OrderFilterParams {
   page: number;
@@ -19,13 +19,13 @@ interface OrderFilterParams {
 }
 
 const validStatuses: OrderStatus[] = [
-  "Unpaid",
-  "Placed",
-  "Processing",
-  "Shipped",
-  "Delivered",
-  "Cancelled",
-  "Returned",
+  'Unpaid',
+  'Placed',
+  'Processing',
+  'Shipped',
+  'Delivered',
+  'Cancelled',
+  'Returned',
 ];
 
 export function AllOrders() {
@@ -36,10 +36,10 @@ export function AllOrders() {
   const { currency } = useShopContext();
 
   // State untuk filter, sort, dan pagination
-  const [filterStatus, setFilterStatus] = useState("");
-  const [filterPaymentMethod, setFilterPaymentMethod] = useState("");
-  const [sortBy, setSortBy] = useState("createdAt");
-  const [sortOrder, setSortOrder] = useState("desc");
+  const [filterStatus, setFilterStatus] = useState('');
+  const [filterPaymentMethod, setFilterPaymentMethod] = useState('');
+  const [sortBy, setSortBy] = useState('createdAt');
+  const [sortOrder, setSortOrder] = useState('desc');
   const [page, setPage] = useState(1);
   const limit = 10;
 
@@ -59,11 +59,11 @@ export function AllOrders() {
   // Ambil parameter dari URL saat pertama kali load
   useEffect(() => {
     const params: OrderFilterParams = {
-      page: Number(searchParams.get("page")) || 1,
-      status: searchParams.get("status") || "",
-      paymentMethod: searchParams.get("paymentMethod") || "",
-      sortBy: searchParams.get("sortBy") || "createdAt",
-      sortOrder: searchParams.get("sortOrder") || "desc",
+      page: Number(searchParams.get('page')) || 1,
+      status: searchParams.get('status') || '',
+      paymentMethod: searchParams.get('paymentMethod') || '',
+      sortBy: searchParams.get('sortBy') || 'createdAt',
+      sortOrder: searchParams.get('sortOrder') || 'desc',
     };
     setPage(params.page);
     setFilterStatus(params.status);
@@ -77,7 +77,7 @@ export function AllOrders() {
   const handleFilterSort = () => {
     setPage(1);
     setSearchParams({
-      page: "1",
+      page: '1',
       status: filterStatus,
       paymentMethod: filterPaymentMethod,
       sortBy,
@@ -102,7 +102,7 @@ export function AllOrders() {
 
   const formatDate = (dateString: string) => {
     try {
-      return format(new Date(dateString), "dd MMM yyyy, HH:mm");
+      return format(new Date(dateString), 'dd MMM yyyy, HH:mm');
     } catch (error) {
       console.log(error);
       return dateString;
@@ -199,13 +199,13 @@ export function AllOrders() {
                   <div className="flex items-center gap-2">
                     <div
                       className={`w-2 h-2 rounded-full ${
-                        order.status === "Delivered"
-                          ? "bg-green-500"
-                          : order.status === "Shipped"
-                            ? "bg-blue-500"
-                            : order.status === "Cancelled"
-                              ? "bg-red-500"
-                              : "bg-yellow-500"
+                        order.status === 'Delivered'
+                          ? 'bg-green-500'
+                          : order.status === 'Shipped'
+                            ? 'bg-blue-500'
+                            : order.status === 'Cancelled'
+                              ? 'bg-red-500'
+                              : 'bg-yellow-500'
                       }`}
                     ></div>
                     <select
@@ -221,8 +221,8 @@ export function AllOrders() {
                     </select>
                   </div>
                   <p className="text-sm">
-                    {order.paymentMethod === "cod" ? "Cash on Delivery" : "Online Payment"}
-                    {order.payment ? " (Paid)" : " (Pending)"}
+                    {order.paymentMethod === 'cod' ? 'Cash on Delivery' : 'Online Payment'}
+                    {order.payment ? ' (Paid)' : ' (Pending)'}
                   </p>
                 </div>
               </div>
@@ -237,9 +237,9 @@ export function AllOrders() {
                       </p>
                       <p className="text-sm">{order.deliveryData.email}</p>
                       <p className="text-sm">
-                        {order.deliveryData.street && order.deliveryData.street + ", "}
+                        {order.deliveryData.street && order.deliveryData.street + ', '}
                         {order.deliveryData.state}, {order.deliveryData.city}
-                        {order.deliveryData.zipCode && ", " + order.deliveryData.zipCode}
+                        {order.deliveryData.zipCode && ', ' + order.deliveryData.zipCode}
                       </p>
                     </div>
                     <button className="border border-gray-400 p-2 h-fit text-sm rounded hover:bg-gray-50 transition">
@@ -249,13 +249,13 @@ export function AllOrders() {
                   <div>
                     <p className="text-sm font-medium mb-1">Order Summary:</p>
                     <p className="text-sm">
-                      Subtotal: {currency} {order.amount.toLocaleString("id")}
+                      Subtotal: {currency} {order.amount.toLocaleString('id')}
                     </p>
                     <p className="text-sm">
-                      Shipping: {currency} {order.deliveryFee.toLocaleString("id")}
+                      Shipping: {currency} {order.deliveryFee.toLocaleString('id')}
                     </p>
                     <p className="text-sm font-medium">
-                      Total: {currency} {order.totalAmount.toLocaleString("id")}
+                      Total: {currency} {order.totalAmount.toLocaleString('id')}
                     </p>
                   </div>
                 </div>
@@ -276,7 +276,7 @@ export function AllOrders() {
                           <p className="font-medium text-base line-clamp-2">{item.product.name}</p>
                           <div className="flex flex-wrap items-center gap-3 mt-2 text-base text-gray-700">
                             <p className="text-lg">
-                              {currency} {item.product.price.toLocaleString("id")}
+                              {currency} {item.product.price.toLocaleString('id')}
                             </p>
                             <p>Quantity: {item.quantity}</p>
                             <p>Size: {item.size}</p>

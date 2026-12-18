@@ -1,13 +1,13 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { FaEdit, FaTrash } from "react-icons/fa";
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { FaEdit, FaTrash } from 'react-icons/fa';
 
-import { useShopContext } from "../context/ShopContext";
-import { optimizeImage } from "../lib/cloudinary";
-import { moveToTop } from "../lib/moveToTop";
-import { useAppDispatch, useAppSelector } from "../redux/hooks";
-import { deleteProduct } from "../redux/slices/productSlice";
-import { DeleteConfirmation } from "./admin/DeleteConfirmation";
+import { useShopContext } from '../context/ShopContext';
+import { optimizeImage } from '../lib/cloudinary';
+import { moveToTop } from '../lib/moveToTop';
+import { useAppDispatch, useAppSelector } from '../redux/hooks';
+import { deleteProduct } from '../redux/slices/productSlice';
+import { DeleteConfirmation } from './admin/DeleteConfirmation';
 
 export interface ProductItemProps {
   productId: string;
@@ -54,13 +54,13 @@ export function ProductItem({ productId, image, name, price, sold }: ProductItem
             <p className="line-clamp-2 text-base leading-5 font-medium">{name}</p>
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium">
-                {currency} {price.toLocaleString("id")}
+                {currency} {price.toLocaleString('id')}
               </p>
               <p className="text-gray-500 text-xs">Sold: {sold}x</p>
             </div>
           </div>
         </Link>
-        {user && user.role === "admin" && (
+        {user && user.role === 'admin' && (
           <div className="flex">
             <div
               className="flex items-center justify-center gap-1 w-full border-t border-r py-1 cursor-pointer"
