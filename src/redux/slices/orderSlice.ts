@@ -15,7 +15,7 @@ import type {
 } from "../../types";
 
 const api = axios.create({
-  baseURL: `${import.meta.env.VITE_API_URL}/api/v1/order`,
+  baseURL: `${import.meta.env.VITE_API_URL}/api/v1`,
   withCredentials: true,
 });
 
@@ -96,7 +96,7 @@ export const verifyPayment = createAsyncThunk<
   { rejectValue: string }
 >("order/verifyPayment", async ({ orderId, session_id }, { rejectWithValue }) => {
   try {
-    const response = await api.post<OrderResponse>("/verify-stripe", {
+    const response = await api.post<OrderResponse>("/orders/verify-stripe", {
       orderId,
       session_id,
     });
@@ -112,7 +112,7 @@ export const getAllOrders = createAsyncThunk<
   { rejectValue: string }
 >("order/getAllOrders", async (params, { rejectWithValue }) => {
   try {
-    const response = await api.get<OrdersResponse>("/", { params: params ?? {} });
+    const response = await api.get<OrdersResponse>("/orders/all", { params: params ?? {} });
     return response.data;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error, "Get orders failed"));
@@ -125,7 +125,7 @@ export const getOrderById = createAsyncThunk<
   { rejectValue: string }
 >("order/getOrderById", async (orderId, { rejectWithValue }) => {
   try {
-    const response = await api.get<OrderResponse>(`/${orderId}`);
+    const response = await api.get<OrderResponse>(`/orders/${orderId}`);
     return response.data;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error, "Get order failed"));
@@ -138,7 +138,7 @@ export const updateOrderStatus = createAsyncThunk<
   { rejectValue: string }
 >("order/updateOrderStatus", async ({ orderId, status }, { rejectWithValue }) => {
   try {
-    const response = await api.put<OrderResponse>(`/${orderId}`, { status });
+    const response = await api.put<OrderResponse>(`/orders/${orderId}`, { status });
     return response.data;
   } catch (error) {
     return rejectWithValue(
