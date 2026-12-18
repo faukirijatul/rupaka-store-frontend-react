@@ -1,6 +1,6 @@
-import Title from "../../components/Title";
+import { Title } from "../../components/Title";
 
-const About = () => {
+export function About() {
   return (
     <div>
       <h1 className="sr-only">About Rupaka — everyday apparel for men, women and kids</h1>
@@ -72,4 +72,4 @@ const About = () => {
   );
 };
 
-export default About;
+

@@ -3,8 +3,8 @@ import { Provider } from "react-redux";
 import { Bounce, ToastContainer } from "react-toastify";
 import type { ReactNode } from "react";
 
-import App from "../App";
-import { ShopeContextProvider } from "../context/ShopeContextProvider";
+import { App } from "../App";
+import { ShopeContextProvider } from "../context/ShopContextProvider";
 import { restoreLocalCart } from "../redux/slices/cartSlice";
 import type { AppStore } from "../redux/store";
 
@@ -15,7 +15,7 @@ const RestoreCart = ({ store }: { store: AppStore }) => {
   return null;
 };
 
-const Storefront = ({
+export function Storefront({
   store,
   restoreCart,
   children,
@@ -23,12 +23,14 @@ const Storefront = ({
   store: AppStore;
   restoreCart: boolean;
   children: ReactNode;
-}) => (
-  <Provider store={store}>
-    {restoreCart && <RestoreCart store={store} />}
-    {children}
-  </Provider>
-);
+}) {
+  return (
+    <Provider store={store}>
+      {restoreCart && <RestoreCart store={store} />}
+      {children}
+    </Provider>
+  );
+}
 
 export const StorefrontContent = () => (
   <ShopeContextProvider>
@@ -43,4 +45,4 @@ export const StorefrontContent = () => (
   </ShopeContextProvider>
 );
 
-export default Storefront;
+

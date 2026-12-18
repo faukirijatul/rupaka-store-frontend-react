@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
-import RelatedProducts from "../../components/RelatedProducts";
-import ProductSkeleton from "../../components/ProductSkeleton";
+import { RelatedProducts } from "../../components/RelatedProducts";
+import { ProductSkeleton } from "../../components/ProductSkeleton";
 import { useShopContext } from "../../context/ShopContext";
 import { optimizeImage } from "../../lib/cloudinary";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
@@ -11,7 +11,7 @@ import { getProduct } from "../../redux/slices/productSlice";
 import { addToCart, addToLocalCart } from "../../redux/slices/cartSlice";
 import type { ProductSize } from "../../types";
 
-const Product = () => {
+export function Product() {
   const { productId = "" } = useParams();
   const dispatch = useAppDispatch();
   const { product, getProductLoading } = useAppSelector(
@@ -228,4 +228,4 @@ const Product = () => {
   );
 };
 
-export default Product;
+

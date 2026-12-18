@@ -2,14 +2,14 @@ import { useEffect } from "react";
 import { format } from "date-fns";
 import { useNavigate } from "react-router-dom";
 
-import Title from "../../components/Title";
-import OrdersSkeleton from "../../components/OrdersSkeleton";
+import { Title } from "../../components/Title";
+import { OrdersSkeleton } from "../../components/OrdersSkeleton";
 import { useShopContext } from "../../context/ShopContext";
 import { moveToTop } from "../../lib/moveToTop";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import { getUserOrders } from "../../redux/slices/orderSlice";
 
-const Orders = () => {
+export function Orders() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { getUserOrdersLoading, userOrders } = useAppSelector(
@@ -187,4 +187,4 @@ const Orders = () => {
   );
 };
 
-export default Orders;
+

@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { format } from "date-fns";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
-import Title from "../../components/Title";
-import OrdersSkeleton from "../../components/OrdersSkeleton";
+import { Title } from "../../components/Title";
+import { OrdersSkeleton } from "../../components/OrdersSkeleton";
 import { useShopContext } from "../../context/ShopContext";
 import { moveToTop } from "../../lib/moveToTop";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
@@ -28,7 +28,7 @@ const validStatuses: OrderStatus[] = [
   "Returned",
 ];
 
-const AllOrders = () => {
+export function AllOrders() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -367,4 +367,4 @@ const AllOrders = () => {
   );
 };
 
-export default AllOrders;
+

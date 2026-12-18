@@ -1,4 +1,4 @@
-const CartSkeleton = () => {
+export function CartSkeleton() {
   return (
     <div className="animate-pulse">
       {[1, 2, 3].map((_, index) => (
@@ -39,4 +39,3 @@ const CartSkeleton = () => {
   );
 };
 
-export default CartSkeleton;

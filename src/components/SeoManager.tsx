@@ -62,7 +62,7 @@ const buildCollectionSeo = (search: string): PageSeo => {
  * Mounted once per layout, so every page — public, account or admin — ships a
  * correct title, description, canonical URL and robots directive.
  */
-const SeoManager = () => {
+export function SeoManager() {
   const { pathname, search } = useLocation();
   const product = useAppSelector((state) => state.product.product);
 
@@ -116,5 +116,5 @@ const SeoManager = () => {
   return null;
 };
 
-export default SeoManager;
+
 

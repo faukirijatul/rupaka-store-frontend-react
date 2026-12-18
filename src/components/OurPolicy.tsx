@@ -2,7 +2,7 @@ import { IoTodayOutline } from "react-icons/io5";
 import { MdSupportAgent } from "react-icons/md";
 import { RiExchangeFundsLine } from "react-icons/ri";
 
-const OurPolicy = () => {
+export function OurPolicy() {
   return (
     <div className="flex flex-col sm:flex-row justify-around gap-12 sm:gap-2 text-center py-20 text-xs sm:text-sm md:text-base text-gray-700">
       <div>
@@ -32,4 +32,4 @@ const OurPolicy = () => {
   );
 };
 
-export default OurPolicy;
+

@@ -8,7 +8,7 @@ const sidebarLinkClass = ({ isActive }: { isActive: boolean }) =>
     isActive ? "bg-gray-200 text-gray-900" : ""
   }`;
 
-const AdminSidebar = () => {
+export function AdminSidebar() {
   return (
     <div className="w-[15%] min-h-[calc(100vh-55px)] border-r-2">
       <div className="flex flex-col gap-4 pt-6 pl-[10%] text-[15px]">
@@ -29,4 +29,4 @@ const AdminSidebar = () => {
   );
 };
 
-export default AdminSidebar;
+

@@ -1,6 +1,6 @@
-import Collection from "../user/Collection";
+import { Collection } from "../user/Collection";
 
-const AllProducts = () => {
+export function AllProducts() {
   return (
     <div>
       <Collection />
@@ -8,4 +8,4 @@ const AllProducts = () => {
   );
 };
 
-export default AllProducts;
+

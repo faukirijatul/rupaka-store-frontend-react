@@ -1,9 +1,9 @@
-import Hero from "../../components/Hero";
-import LatestCollection from "../../components/LatestCollection";
-import BestSeller from "../../components/BestSeller";
-import OurPolicy from "../../components/OurPolicy";
+import { Hero } from "../../components/Hero";
+import { LatestCollection } from "../../components/LatestCollection";
+import { BestSeller } from "../../components/BestSeller";
+import { OurPolicy } from "../../components/OurPolicy";
 
-const Home = () => {
+export function Home() {
   return (
     <div>
       <Hero />
@@ -14,4 +14,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+

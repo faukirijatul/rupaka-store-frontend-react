@@ -1,4 +1,4 @@
-const ProductSkeleton = () => {
+export function ProductSkeleton() {
   return (
     <div className="border-t pt-10 animate-pulse">
       <div className="flex gap-5 md:gap-12 flex-col sm:flex-row">
@@ -80,4 +80,3 @@ const ProductSkeleton = () => {
   );
 };
 
-export default ProductSkeleton;

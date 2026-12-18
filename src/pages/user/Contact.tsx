@@ -1,6 +1,6 @@
-import Title from "../../components/Title";
+import { Title } from "../../components/Title";
 
-const Contact = () => {
+export function Contact() {
   return (
     <div>
       <h1 className="sr-only">Contact Rupaka — customer support, orders and careers</h1>
@@ -64,4 +64,4 @@ const Contact = () => {
   );
 };
 
-export default Contact;
+

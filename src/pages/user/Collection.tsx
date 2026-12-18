@@ -3,9 +3,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { FaChevronDown } from "react-icons/fa";
 import { MdNavigateBefore, MdNavigateNext } from "react-icons/md";
 
-import Title from "../../components/Title";
-import ProductItem from "../../components/ProductItem";
-import ProductItemSkeleton from "../../components/ProductItemSkeleton";
+import { Title } from "../../components/Title";
+import { ProductItem } from "../../components/ProductItem";
+import { ProductItemSkeleton } from "../../components/ProductItemSkeleton";
 import { useShopContext } from "../../context/ShopContext";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import { getAllProducts } from "../../redux/slices/productSlice";
@@ -21,7 +21,7 @@ interface CollectionFilters {
   limit: number;
 }
 
-const Collection = () => {
+export function Collection() {
   const dispatch = useAppDispatch();
   const { products, totalPages, getAllProductsLoading } = useAppSelector(
     (state) => state.product
@@ -328,4 +328,4 @@ const Collection = () => {
   );
 };
 
-export default Collection;
+

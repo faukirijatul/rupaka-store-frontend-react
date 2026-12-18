@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-const Hero = () => {
+export function Hero() {
   const navigate = useNavigate();
 
   return (
@@ -75,4 +75,4 @@ const Hero = () => {
   );
 };
 
-export default Hero;
+

@@ -4,7 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import { Provider } from "react-redux";
 import { describe, expect, it, vi } from "vitest";
 
-import LatestCollection from "./LatestCollection";
+import { LatestCollection } from "./LatestCollection";
 import { ShopContext, type ShopContextValue } from "../context/ShopContext";
 import store from "../redux/store";
 

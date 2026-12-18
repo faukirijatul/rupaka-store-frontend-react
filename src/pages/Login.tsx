@@ -6,7 +6,7 @@ import { useAppDispatch, useAppSelector } from "../redux/hooks";
 import { loginUser } from "../redux/slices/userSlice";
 import type { LoginPayload } from "../types";
 
-const Login = () => {
+export function Login() {
   const dispatch = useAppDispatch();
   const { loginLoading } = useAppSelector((state) => state.user);
   const navigate = useNavigate();
@@ -90,4 +90,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+

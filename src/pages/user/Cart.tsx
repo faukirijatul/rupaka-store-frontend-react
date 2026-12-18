@@ -2,9 +2,9 @@ import { useNavigate } from "react-router-dom";
 import { AiOutlineDelete } from "react-icons/ai";
 import { toast } from "react-toastify";
 
-import Title from "../../components/Title";
-import CartTotal from "../../components/CartTotal";
-import CartSkeleton from "../../components/CartSkeleton";
+import { Title } from "../../components/Title";
+import { CartTotal } from "../../components/CartTotal";
+import { CartSkeleton } from "../../components/CartSkeleton";
 import { useShopContext } from "../../context/ShopContext";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import {
@@ -14,7 +14,7 @@ import {
   updateLocalCart,
 } from "../../redux/slices/cartSlice";
 
-const Cart = () => {
+export function Cart() {
   const { cartData, currency } = useShopContext();
   const navigate = useNavigate();
   const { user } = useAppSelector((state) => state.user);
@@ -212,4 +212,4 @@ const Cart = () => {
   );
 };
 
-export default Cart;
+

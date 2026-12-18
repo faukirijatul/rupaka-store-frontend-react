@@ -7,7 +7,7 @@ import { useAppDispatch, useAppSelector } from "../redux/hooks";
 import { registerUser } from "../redux/slices/userSlice";
 import type { RegisterPayload } from "../types";
 
-const Register = () => {
+export function Register() {
   const dispatch = useAppDispatch();
   const { registerLoading } = useAppSelector((state) => state.user);
   const navigate = useNavigate();
@@ -105,4 +105,4 @@ const Register = () => {
   );
 };
 
-export default Register;
+

@@ -3,7 +3,7 @@ import type { ChangeEvent, DragEvent, FormEvent } from "react";
 import { FaTrash, FaImage } from "react-icons/fa";
 import { useParams } from "react-router-dom";
 
-import Title from "../../components/Title";
+import { Title } from "../../components/Title";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import { createProduct } from "../../redux/slices/productSlice";
 import type { ProductSize } from "../../types";
@@ -35,7 +35,7 @@ const EMPTY_FORM: ProductFormData = {
   sizes: [],
 };
 
-const CreateProduct = () => {
+export function CreateProduct() {
   const dispatch = useAppDispatch();
   const { createProductLoading } = useAppSelector((state) => state.product);
   const { productId } = useParams();
@@ -319,4 +319,4 @@ const CreateProduct = () => {
   );
 };
 
-export default CreateProduct;
+

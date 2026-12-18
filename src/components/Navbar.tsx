@@ -7,7 +7,7 @@ import { CiUser } from "react-icons/ci";
 import { useShopContext } from "../context/ShopContext";
 import { useAppDispatch, useAppSelector } from "../redux/hooks";
 import { logoutUser } from "../redux/slices/userSlice";
-import Logo from "./Logo";
+import { Logo } from "./Logo";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -26,7 +26,7 @@ const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
     isActive ? "text-blue-600" : "hover:text-blue-600"
   } transition duration-300`;
 
-const Navbar = () => {
+export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { setSearch, showSearch, setShowSearch, cartData } = useShopContext();
   const dispatch = useAppDispatch();
@@ -157,4 +157,4 @@ const Navbar = () => {
   );
 };
 
-export default Navbar;
+

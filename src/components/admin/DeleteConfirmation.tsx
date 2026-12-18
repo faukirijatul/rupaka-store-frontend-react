@@ -6,13 +6,13 @@ export interface DeleteConfirmationProps {
   isLoading: boolean;
 }
 
-const DeleteConfirmation = ({
+export function DeleteConfirmation({
   productId,
   productName,
   onConfirm,
   onCancel,
   isLoading,
-}: DeleteConfirmationProps) => {
+}: DeleteConfirmationProps) {
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
       <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md">
@@ -42,4 +42,4 @@ const DeleteConfirmation = ({
   );
 };
 
-export default DeleteConfirmation;
+

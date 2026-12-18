@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { ShopContext, type ShopContextValue } from "../context/ShopContext";
-import CartTotal from "./CartTotal";
+import { CartTotal } from "./CartTotal";
 
 const buildContextValue = (
   overrides: Partial<ShopContextValue> = {}

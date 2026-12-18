@@ -3,7 +3,7 @@ export interface TitleProps {
   text2: string;
 }
 
-const Title = ({ text1, text2 }: TitleProps) => {
+export function Title({ text1, text2 }: TitleProps) {
   return (
     <h2 className="inline-flex gap-2 items-center mb-3">
       <span className="text-gray-500">
@@ -14,4 +14,4 @@ const Title = ({ text1, text2 }: TitleProps) => {
   );
 };
 
-export default Title;
+

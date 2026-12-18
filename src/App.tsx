@@ -1,33 +1,33 @@
 import { Suspense, lazy, useEffect } from "react";
 import { Route, Routes } from "react-router-dom";
 
-import Home from "./pages/user/Home";
-import Layout from "./pages/user/layout/Layout";
-import Loading from "./components/Loading";
+import { Home } from "./pages/user/Home";
+import { Layout } from "./pages/user/layout/Layout";
+import { Loading } from "./components/Loading";
+import { Product } from "./pages/user/Product";
 import { AdminRoute, AuthRoute } from "./lib/routeProtector";
 import { useAppDispatch } from "./redux/hooks";
 import { getUser } from "./redux/slices/userSlice";
-import Product from "./pages/user/Product";
 
 // Route-level code splitting keeps the initial bundle focused on the landing
 // page; every other screen loads its own chunk on demand.
-const NotFound = lazy(() => import("./pages/user/NotFound"));
-const Collection = lazy(() => import("./pages/user/Collection"));
-const Contact = lazy(() => import("./pages/user/Contact"));
-const About = lazy(() => import("./pages/user/About"));
-const Cart = lazy(() => import("./pages/user/Cart"));
-const Login = lazy(() => import("./pages/Login"));
-const Register = lazy(() => import("./pages/Register"));
-const PlaceOrder = lazy(() => import("./pages/user/PlaceOrder"));
-const Orders = lazy(() => import("./pages/user/Orders"));
-const Success = lazy(() => import("./pages/user/Success"));
-const Profile = lazy(() => import("./pages/user/Profile"));
-const AdminLayout = lazy(() => import("./pages/admin/layout/AdminLayout"));
-const CreateProduct = lazy(() => import("./pages/admin/CreateProduct"));
-const AllProducts = lazy(() => import("./pages/admin/AllProducts"));
-const AllOrders = lazy(() => import("./pages/admin/AllOrders"));
+const NotFound = lazy(() => import("./pages/user/NotFound").then((mod) => ({ default: mod.NotFound })));
+const Collection = lazy(() => import("./pages/user/Collection").then((mod) => ({ default: mod.Collection })));
+const Contact = lazy(() => import("./pages/user/Contact").then((mod) => ({ default: mod.Contact })));
+const About = lazy(() => import("./pages/user/About").then((mod) => ({ default: mod.About })));
+const Cart = lazy(() => import("./pages/user/Cart").then((mod) => ({ default: mod.Cart })));
+const Login = lazy(() => import("./pages/Login").then((mod) => ({ default: mod.Login })));
+const Register = lazy(() => import("./pages/Register").then((mod) => ({ default: mod.Register })));
+const PlaceOrder = lazy(() => import("./pages/user/PlaceOrder").then((mod) => ({ default: mod.PlaceOrder })));
+const Orders = lazy(() => import("./pages/user/Orders").then((mod) => ({ default: mod.Orders })));
+const Success = lazy(() => import("./pages/user/Success").then((mod) => ({ default: mod.Success })));
+const Profile = lazy(() => import("./pages/user/Profile").then((mod) => ({ default: mod.Profile })));
+const AdminLayout = lazy(() => import("./pages/admin/layout/AdminLayout").then((mod) => ({ default: mod.AdminLayout })));
+const CreateProduct = lazy(() => import("./pages/admin/CreateProduct").then((mod) => ({ default: mod.CreateProduct })));
+const AllProducts = lazy(() => import("./pages/admin/AllProducts").then((mod) => ({ default: mod.AllProducts })));
+const AllOrders = lazy(() => import("./pages/admin/AllOrders").then((mod) => ({ default: mod.AllOrders })));
 
-const App = () => {
+export function App() {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
@@ -85,6 +85,4 @@ const App = () => {
       </Routes>
     </Suspense>
   );
-};
-
-export default App;
+}

@@ -5,7 +5,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import { useShopContext } from "../context/ShopContext";
 
-const SearchBar = () => {
+export function SearchBar() {
   const {
     showSearch,
     setShowSearch,
@@ -94,4 +94,4 @@ const SearchBar = () => {
   );
 };
 
-export default SearchBar;
+

@@ -3,9 +3,9 @@ import { CiUser } from "react-icons/ci";
 
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import { logoutUser } from "../../redux/slices/userSlice";
-import Logo from "../Logo";
+import { Logo } from "../Logo";
 
-const AdminNavbar = () => {
+export function AdminNavbar() {
   const dispatch = useAppDispatch();
   const { user, logoutLoading } = useAppSelector((state) => state.user);
 
@@ -51,4 +51,4 @@ const AdminNavbar = () => {
   );
 };
 
-export default AdminNavbar;
+

@@ -1,14 +1,14 @@
 import { Navigate } from "react-router-dom";
 import type { ReactNode } from "react";
 
-import Loading from "../components/Loading";
+import { Loading } from "../components/Loading";
 import { useAppSelector } from "../redux/hooks";
 
 interface RouteProps {
   children: ReactNode;
 }
 
-export const AdminRoute = ({ children }: RouteProps) => {
+export function AdminRoute({ children }: RouteProps) {
   const { user, getUserLoading, isAuthenticated } = useAppSelector(
     (state) => state.user
   );
@@ -23,7 +23,7 @@ export const AdminRoute = ({ children }: RouteProps) => {
   return <>{children}</>;
 };
 
-export const AuthRoute = ({ children }: RouteProps) => {
+export function AuthRoute({ children }: RouteProps) {
   const { user, getUserLoading, isAuthenticated } = useAppSelector(
     (state) => state.user
   );

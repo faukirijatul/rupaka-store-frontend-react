@@ -7,7 +7,7 @@ import { optimizeImage } from "../lib/cloudinary";
 import { moveToTop } from "../lib/moveToTop";
 import { useAppDispatch, useAppSelector } from "../redux/hooks";
 import { deleteProduct } from "../redux/slices/productSlice";
-import DeleteConfirmation from "./admin/DeleteConfirmation";
+import { DeleteConfirmation } from "./admin/DeleteConfirmation";
 
 export interface ProductItemProps {
   productId: string;
@@ -17,7 +17,7 @@ export interface ProductItemProps {
   sold: number;
 }
 
-const ProductItem = ({ productId, image, name, price, sold }: ProductItemProps) => {
+export function ProductItem({ productId, image, name, price, sold }: ProductItemProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const { user } = useAppSelector((state) => state.user);
   const { currency } = useShopContext();
@@ -97,4 +97,4 @@ const ProductItem = ({ productId, image, name, price, sold }: ProductItemProps) 
   );
 };
 
-export default ProductItem;
+

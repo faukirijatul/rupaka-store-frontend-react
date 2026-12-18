@@ -2,13 +2,13 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import Title from "./Title";
-import ProductItem from "./ProductItem";
-import ProductItemSkeleton from "./ProductItemSkeleton";
+import { Title } from "./Title";
+import { ProductItem } from "./ProductItem";
+import { ProductItemSkeleton } from "./ProductItemSkeleton";
 import { moveToTop } from "../lib/moveToTop";
 import type { Product, ProductsResponse } from "../types";
 
-const BestSeller = () => {
+export function BestSeller() {
   const [bestSeller, setBestSeller] = useState<Product[]>([]);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -113,4 +113,4 @@ const BestSeller = () => {
   );
 };
 
-export default BestSeller;
+

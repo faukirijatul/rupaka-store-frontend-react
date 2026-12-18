@@ -2,8 +2,8 @@ import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
-import Title from "../../components/Title";
-import CartTotal from "../../components/CartTotal";
+import { Title } from "../../components/Title";
+import { CartTotal } from "../../components/CartTotal";
 import { useShopContext } from "../../context/ShopContext";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import { createOrder, createOrderStripe } from "../../redux/slices/orderSlice";
@@ -13,7 +13,7 @@ import type {
   PaymentMethod,
 } from "../../types";
 
-const PlaceOrder = () => {
+export function PlaceOrder() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
@@ -198,4 +198,4 @@ const PlaceOrder = () => {
   );
 };
 
-export default PlaceOrder;
+

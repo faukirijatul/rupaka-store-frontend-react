@@ -1,8 +1,8 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 
-import Title from "./Title";
-import ProductItem from "./ProductItem";
+import { Title } from "./Title";
+import { ProductItem } from "./ProductItem";
 import type { Product, ProductsResponse } from "../types";
 
 export interface RelatedProductsProps {
@@ -11,11 +11,7 @@ export interface RelatedProductsProps {
   productId: string;
 }
 
-const RelatedProducts = ({
-  category,
-  subCategory,
-  productId,
-}: RelatedProductsProps) => {
+export function RelatedProducts({ category, subCategory, productId }: RelatedProductsProps) {
   const [related, setRelated] = useState<Product[]>([]);
 
   useEffect(() => {
@@ -70,4 +66,4 @@ const RelatedProducts = ({
   );
 };
 
-export default RelatedProducts;
+

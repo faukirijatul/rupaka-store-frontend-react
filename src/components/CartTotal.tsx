@@ -1,7 +1,7 @@
 import { useShopContext } from "../context/ShopContext";
-import Title from "./Title";
+import { Title } from "./Title";
 
-const CartTotal = () => {
+export function CartTotal() {
   const { currency, deliveryFee, getAmount } = useShopContext();
 
   return (
@@ -35,4 +35,4 @@ const CartTotal = () => {
   );
 };
 
-export default CartTotal;
+

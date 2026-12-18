@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import { verifyPayment } from "../../redux/slices/orderSlice";
 
-const Success = () => {
+export function Success() {
   const dispatch = useAppDispatch();
   const { verifyPaymentSuccess, verifyPaymentError, verifyPaymentLoading } =
     useAppSelector((state) => state.order);
@@ -115,4 +115,4 @@ const Success = () => {
   );
 };
 
-export default Success;
+

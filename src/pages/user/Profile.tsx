@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { toast } from "react-toastify";
 
-import Title from "../../components/Title";
+import { Title } from "../../components/Title";
 import { useAppDispatch, useAppSelector } from "../../redux/hooks";
 import { getUser, updateUser } from "../../redux/slices/userSlice";
 import type { UpdateUserPayload } from "../../types";
 
-const Profile = () => {
+export function Profile() {
   const dispatch = useAppDispatch();
   const {
     user,
@@ -242,4 +242,4 @@ const Profile = () => {
   );
 };
 
-export default Profile;
+

@@ -1,4 +1,4 @@
-const OrdersSkeleton = () => {
+export function OrdersSkeleton() {
   return (
     <div className="animate-pulse space-y-8">
       {[1, 2].map((_, index) => (
@@ -72,4 +72,3 @@ const OrdersSkeleton = () => {
   );
 };
 
-export default OrdersSkeleton;

@@ -1,4 +1,4 @@
-const LazyLoadingHome = () => {
+export function LazyLoadingHome() {
   return (
     <div className="flex justify-center items-center py-16">
       <div className="relative">
@@ -13,4 +13,4 @@ const LazyLoadingHome = () => {
   );
 };
 
-export default LazyLoadingHome;
+

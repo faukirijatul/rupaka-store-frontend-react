@@ -14,11 +14,7 @@ export interface LogoProps {
  * `public/favicon.svg`) followed by the wordmark. The mark is decorative —
  * the visible wordmark provides the accessible name.
  */
-const Logo = ({
-  className = "",
-  markClassName = "h-9 w-9",
-  textClassName = "text-2xl font-bold",
-}: LogoProps) => {
+export function Logo({ className = "", markClassName = "h-9 w-9", textClassName = "text-2xl font-bold" }: LogoProps) {
   // Gradients are referenced by id, so keep them unique when the logo is
   // rendered more than once on a page (header + footer).
   const gradientId = `rupaka-logo-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -48,4 +44,4 @@ const Logo = ({
   );
 };
 
-export default Logo;
+
