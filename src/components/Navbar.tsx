@@ -85,7 +85,7 @@ export function Navbar() {
             <div className="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition duration-300">
               <CiUser className="text-xl md:text-2xl" />
               <span className="hidden sm:block text-sm md:text-base font-medium">
-                Hi, {user.name.split(" ")[0]}
+                Hi, {user.name?.split(" ")[0] ?? "User"}
               </span>
             </div>
             <div className="absolute hidden group-hover:block right-0 pt-3 z-20">
