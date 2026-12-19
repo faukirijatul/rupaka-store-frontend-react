@@ -45,7 +45,7 @@ export interface CartState {
 }
 
 const initialState: CartState = {
-  items: loadCartFromStorage(),
+  items: [],
   addToCartLoading: false,
   addToCartError: null,
   bulkAddToCartLoading: false,

@@ -4,13 +4,18 @@ import { Bounce, ToastContainer } from 'react-toastify';
 import type { ReactNode } from 'react';
 
 import { App } from '../App';
-import { ShopeContextProvider } from '../context/ShopContextProvider';
+import { ShopContextProvider } from '../context/ShopContextProvider';
 import { restoreLocalCart } from '../redux/slices/cartSlice';
 import type { AppStore } from '../redux/store';
 
 const RestoreCart = ({ store }: { store: AppStore }) => {
   useEffect(() => {
-    store.dispatch(restoreLocalCart());
+    const state = store.getState();
+    const isAuthenticated = state.user?.isAuthenticated ?? false;
+    // Only restore localStorage cart for guests (not authenticated users)
+    if (!isAuthenticated) {
+      store.dispatch(restoreLocalCart());
+    }
   }, [store]);
   return null;
 };
@@ -33,7 +38,7 @@ export function Storefront({
 }
 
 export const StorefrontContent = () => (
-  <ShopeContextProvider>
+  <ShopContextProvider>
     <App />
     <ToastContainer
       position="bottom-right"
@@ -42,5 +47,5 @@ export const StorefrontContent = () => (
       theme="light"
       transition={Bounce}
     />
-  </ShopeContextProvider>
+  </ShopContextProvider>
 );
