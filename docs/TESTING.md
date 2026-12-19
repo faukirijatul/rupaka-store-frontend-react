@@ -38,22 +38,22 @@ npx vitest run -t "adds a new item"                 # filter by name
 export default defineConfig({
   plugins: [react()],
   test: {
-    environment: "jsdom",
-    setupFiles: ["./src/setupTests.ts"],
+    environment: 'jsdom',
+    setupFiles: ['./src/setupTests.ts'],
     css: false,
     clearMocks: true,
-    include: ["src/**/*.{test,spec}.{ts,tsx}"],
+    include: ['src/**/*.{test,spec}.{ts,tsx}'],
   },
 });
 ```
 
-| Setting | Reason |
-|---|---|
-| `environment: "jsdom"` | Components need `document`, `localStorage` and DOM events |
-| `setupFiles` | Registers jest-dom matchers and global cleanup before each file |
-| `css: false` | Tailwind classes are irrelevant to assertions; skipping CSS speeds up runs |
-| `clearMocks` | Call history is reset between tests automatically |
-| `include` | Co-located Vitest tests; `tests/ssr.test.js` runs separately with Node after the build |
+| Setting                | Reason                                                                                 |
+| ---------------------- | -------------------------------------------------------------------------------------- |
+| `environment: "jsdom"` | Components need `document`, `localStorage` and DOM events                              |
+| `setupFiles`           | Registers jest-dom matchers and global cleanup before each file                        |
+| `css: false`           | Tailwind classes are irrelevant to assertions; skipping CSS speeds up runs             |
+| `clearMocks`           | Call history is reset between tests automatically                                      |
+| `include`              | Co-located Vitest tests; `tests/ssr.test.js` runs separately with Node after the build |
 
 > **Config resolution:** `vite.config.ts` is the single config for both Vite and Vitest, so dev,
 > build and test runs always share the same plugins, aliases and build target.
@@ -61,14 +61,14 @@ export default defineConfig({
 `src/setupTests.ts`:
 
 ```ts
-import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import '@testing-library/jest-dom/vitest';
+import { cleanup } from '@testing-library/react';
+import { afterEach } from 'vitest';
 
 // Node 22+ ships an experimental `localStorage` global that stays undefined
 // without --localstorage-file; fall back to the jsdom implementation.
-if (typeof globalThis.localStorage === "undefined" && typeof window !== "undefined" && window.localStorage) {
-  Object.defineProperty(globalThis, "localStorage", {
+if (typeof globalThis.localStorage === 'undefined' && typeof window !== 'undefined' && window.localStorage) {
+  Object.defineProperty(globalThis, 'localStorage', {
     value: window.localStorage,
     configurable: true,
     writable: true,
@@ -77,7 +77,7 @@ if (typeof globalThis.localStorage === "undefined" && typeof window !== "undefin
 
 afterEach(() => {
   cleanup();
-  if (typeof globalThis.localStorage !== "undefined") {
+  if (typeof globalThis.localStorage !== 'undefined') {
     globalThis.localStorage.clear(); // cart slice persists to localStorage
   }
 });
@@ -113,16 +113,16 @@ subject and `it` titles written as behaviour statements ("renders both text part
 
 ## Existing suites
 
-| Suite | Type | What it proves |
-|---|---|---|
-| `apiError.test.ts` | Unit | The API `message` wins over Axios text; falls back to `Error.message`; returns the provided fallback for unknown values |
-| `Title.test.tsx` | Render | Both text segments render and merge into one heading (`"LATEST COLLECTIONS"`) |
-| `CartTotal.test.tsx` | Render | Subtotal/shipping/total use `toLocaleString("id")`; empty cart renders `Rp 0`; totals add up |
-| `cartSlice.test.ts` | Reducer | Local add/update/remove/clear behaviour, `localStorage` writes, thunk `pending/fulfilled/rejected` transitions, default error messages, cart cleared on `logoutUser.fulfilled` |
-| `routeProtector.test.tsx` | Render | `AdminRoute`/`AuthRoute` show `Loading`, redirect, and render children per role/session state |
+| Suite                       | Type          | What it proves                                                                                                                                                                                           |
+| --------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apiError.test.ts`          | Unit          | The API `message` wins over Axios text; falls back to `Error.message`; returns the provided fallback for unknown values                                                                                  |
+| `Title.test.tsx`            | Render        | Both text segments render and merge into one heading (`"LATEST COLLECTIONS"`)                                                                                                                            |
+| `CartTotal.test.tsx`        | Render        | Subtotal/shipping/total use `toLocaleString("id")`; empty cart renders `Rp 0`; totals add up                                                                                                             |
+| `cartSlice.test.ts`         | Reducer       | Local add/update/remove/clear behaviour, `localStorage` writes, thunk `pending/fulfilled/rejected` transitions, default error messages, cart cleared on `logoutUser.fulfilled`                           |
+| `routeProtector.test.tsx`   | Render        | `AdminRoute`/`AuthRoute` show `Loading`, redirect, and render children per role/session state                                                                                                            |
 | `LatestCollection.test.tsx` | Render + mock | A missing `products` key and a rejected request both fall back to the empty state; a populated payload renders the card — the regression guard for `Cannot read properties of undefined (reading 'map')` |
-| `seo.test.ts` | Unit | Canonical URL joining, truncation with ellipsis, meta/OG/robots upserts, `noIndex` handling and JSON-LD insert/remove |
-| `cloudinary.test.ts` | Unit | `f_auto,q_auto,c_limit,w_*` is injected into Cloudinary URLs; other hosts and empty values pass through |
+| `seo.test.ts`               | Unit          | Canonical URL joining, truncation with ellipsis, meta/OG/robots upserts, `noIndex` handling and JSON-LD insert/remove                                                                                    |
+| `cloudinary.test.ts`        | Unit          | `f_auto,q_auto,c_limit,w_*` is injected into Cloudinary URLs; other hosts and empty values pass through                                                                                                  |
 
 Total: **8 files, 41 tests**.
 
@@ -132,25 +132,21 @@ Reducers are pure functions, so they can be exercised without React or a store. 
 typed fixtures and drives both synchronous actions and async lifecycle actions directly:
 
 ```ts
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from 'vitest';
 
-import cartReducer, {
-  addToLocalCart,
-  addToCart,
-  type CartState,
-} from "./cartSlice";
+import cartReducer, { addToLocalCart, addToCart, type CartState } from './cartSlice';
 
 const buildProduct = (overrides = {}) => ({
-  _id: "p1",
-  name: "Kaos Polos",
+  _id: 'p1',
+  name: 'Kaos Polos',
   price: 100000,
   image: [],
-  category: "Men",
-  subCategory: "Topwear",
-  sizes: [{ size: "M", quantity: 10 }],
+  category: 'Men',
+  subCategory: 'Topwear',
+  sizes: [{ size: 'M', quantity: 10 }],
   sold: 0,
-  createdAt: "2026-01-01T00:00:00.000Z",
-  updatedAt: "2026-01-01T00:00:00.000Z",
+  createdAt: '2026-01-01T00:00:00.000Z',
+  updatedAt: '2026-01-01T00:00:00.000Z',
   ...overrides,
 });
 
@@ -162,31 +158,26 @@ const buildState = (overrides: Partial<CartState> = {}): CartState => ({
   ...overrides,
 });
 
-describe("cartSlice", () => {
-  it("merges the quantity when the same product and size is added twice", () => {
-    const item = { product: buildProduct(), size: "M", quantity: 1 };
+describe('cartSlice', () => {
+  it('merges the quantity when the same product and size is added twice', () => {
+    const item = { product: buildProduct(), size: 'M', quantity: 1 };
 
     const first = cartReducer(buildState(), addToLocalCart(item));
     const second = cartReducer(first, addToLocalCart(item));
 
     expect(second.items).toHaveLength(1);
     expect(second.items[0].quantity).toBe(2);
-    expect(JSON.parse(localStorage.getItem("cartItems")!)).toHaveLength(1);
+    expect(JSON.parse(localStorage.getItem('cartItems')!)).toHaveLength(1);
   });
 
-  it("stores the error payload when addToCart is rejected", () => {
+  it('stores the error payload when addToCart is rejected', () => {
     const state = cartReducer(
       buildState({ addToCartLoading: true }),
-      addToCart.rejected(
-        null,
-        "req-1",
-        { productId: "p1", size: "M", quantity: 1 },
-        "Not enough quantity available"
-      )
+      addToCart.rejected(null, 'req-1', { productId: 'p1', size: 'M', quantity: 1 }, 'Not enough quantity available')
     );
 
     expect(state.addToCartLoading).toBe(false);
-    expect(state.addToCartError).toBe("Not enough quantity available");
+    expect(state.addToCartError).toBe('Not enough quantity available');
   });
 });
 ```
@@ -210,16 +201,16 @@ Wrap components in the providers they need. For context consumers, render the co
 of the full provider (which would dispatch network thunks):
 
 ```tsx
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 
-import { ShopContext, type ShopContextValue } from "../context/ShopContext";
-import CartTotal from "./CartTotal";
+import { ShopContext, type ShopContextValue } from '../context/ShopContext';
+import CartTotal from './CartTotal';
 
 const buildContextValue = (overrides: Partial<ShopContextValue> = {}): ShopContextValue => ({
-  currency: "Rp",
+  currency: 'Rp',
   deliveryFee: 20000,
-  search: "",
+  search: '',
   setSearch: vi.fn(),
   showSearch: false,
   setShowSearch: vi.fn(),
@@ -235,15 +226,15 @@ const renderCartTotal = (overrides: Partial<ShopContextValue> = {}) =>
     </ShopContext.Provider>
   );
 
-describe("CartTotal", () => {
-  it("shows subtotal, shipping fee and total with the given currency", () => {
+describe('CartTotal', () => {
+  it('shows subtotal, shipping fee and total with the given currency', () => {
     renderCartTotal({ getAmount: () => 200000, deliveryFee: 20000 });
 
     const [subtotal, shipping, total] = screen.getAllByText(/^Rp /);
 
-    expect(subtotal).toHaveTextContent(`Rp ${(200000).toLocaleString("id")}`);
-    expect(shipping).toHaveTextContent(`Rp ${(20000).toLocaleString("id")}`);
-    expect(total).toHaveTextContent(`Rp ${(220000).toLocaleString("id")}`);
+    expect(subtotal).toHaveTextContent(`Rp ${(200000).toLocaleString('id')}`);
+    expect(shipping).toHaveTextContent(`Rp ${(20000).toLocaleString('id')}`);
+    expect(total).toHaveTextContent(`Rp ${(220000).toLocaleString('id')}`);
   });
 });
 ```
@@ -262,18 +253,18 @@ Guards read from Redux and navigate with React Router, so tests need a store wit
 slice inside a `MemoryRouter`:
 
 ```tsx
-import { configureStore } from "@reduxjs/toolkit";
-import { render, screen } from "@testing-library/react";
-import { Provider } from "react-redux";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { configureStore } from '@reduxjs/toolkit';
+import { render, screen } from '@testing-library/react';
+import { Provider } from 'react-redux';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 
-import cartReducer from "../redux/slices/cartSlice";
-import orderReducer from "../redux/slices/orderSlice";
-import productReducer from "../redux/slices/productSlice";
-import userReducer, { type UserState } from "../redux/slices/userSlice";
+import cartReducer from '../redux/slices/cartSlice';
+import orderReducer from '../redux/slices/orderSlice';
+import productReducer from '../redux/slices/productSlice';
+import userReducer, { type UserState } from '../redux/slices/userSlice';
 
 const createTestStore = (userState: Partial<UserState> = {}) => {
-  const initialUser = userReducer(undefined, { type: "test/init" });
+  const initialUser = userReducer(undefined, { type: 'test/init' });
 
   return configureStore({
     reducer: {
@@ -289,7 +280,7 @@ const createTestStore = (userState: Partial<UserState> = {}) => {
 const renderRoute = (element: React.ReactElement, userState: Partial<UserState> = {}) =>
   render(
     <Provider store={createTestStore(userState)}>
-      <MemoryRouter initialEntries={["/protected"]}>
+      <MemoryRouter initialEntries={['/protected']}>
         <Routes>
           <Route path="/protected" element={element} />
           <Route path="/" element={<p>home page</p>} />
@@ -302,16 +293,16 @@ const renderRoute = (element: React.ReactElement, userState: Partial<UserState> 
 
 Cases covered (and worth extending):
 
-| Guard | Scenario | Expected |
-|---|---|---|
-| `AdminRoute` | `getUserLoading: true` | `Loading` spinner |
-| `AdminRoute` | `user.role === "user"` | redirected to `/` |
-| `AdminRoute` | `user === null` | redirected to `/` |
-| `AdminRoute` | `user.role === "admin"` | children rendered |
-| `AuthRoute` | `getUserLoading: true` | `Loading` spinner |
-| `AuthRoute` | admin signed in | redirected to `/admin/orders` |
-| `AuthRoute` | customer signed in | redirected to `/` |
-| `AuthRoute` | signed out | children rendered |
+| Guard        | Scenario                | Expected                      |
+| ------------ | ----------------------- | ----------------------------- |
+| `AdminRoute` | `getUserLoading: true`  | `Loading` spinner             |
+| `AdminRoute` | `user.role === "user"`  | redirected to `/`             |
+| `AdminRoute` | `user === null`         | redirected to `/`             |
+| `AdminRoute` | `user.role === "admin"` | children rendered             |
+| `AuthRoute`  | `getUserLoading: true`  | `Loading` spinner             |
+| `AuthRoute`  | admin signed in         | redirected to `/admin/orders` |
+| `AuthRoute`  | customer signed in      | redirected to `/`             |
+| `AuthRoute`  | signed out              | children rendered             |
 
 Because `userReducer(undefined, { type: "test/init" })` produces the real initial state, every test only
 overrides the fields relevant to the scenario — the rest stays production-accurate.
@@ -320,14 +311,14 @@ overrides the fields relevant to the scenario — the rest stays production-accu
 
 ## Mocking patterns
 
-| Goal | Pattern |
-|---|---|
-| Isolate Axios in a slice test | `vi.mock("axios")` and stub the created instance's `get`/`post`/`put`/`delete` |
-| Avoid toast side effects | `vi.mock("react-toastify", ...)` |
-| Provide context | Render `ShopContext.Provider` with a hand-built value |
-| Provide Redux | `configureStore` + `preloadedState` (never import the real store) |
-| Provide routing | `MemoryRouter` + `Routes` with every path a redirect could target |
-| Stub navigation side effects | `vi.spyOn(window.location, "replace")` for the Stripe redirect; restore afterwards |
+| Goal                          | Pattern                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------- |
+| Isolate Axios in a slice test | `vi.mock("axios")` and stub the created instance's `get`/`post`/`put`/`delete`     |
+| Avoid toast side effects      | `vi.mock("react-toastify", ...)`                                                   |
+| Provide context               | Render `ShopContext.Provider` with a hand-built value                              |
+| Provide Redux                 | `configureStore` + `preloadedState` (never import the real store)                  |
+| Provide routing               | `MemoryRouter` + `Routes` with every path a redirect could target                  |
+| Stub navigation side effects  | `vi.spyOn(window.location, "replace")` for the Stripe redirect; restore afterwards |
 
 ---
 
@@ -353,7 +344,7 @@ npm run test:coverage     # @vitest/coverage-v8
 
 The latest run reports **11.33% statements / 53.78% branches / 30% functions** across `src/`. That
 number is expected: the suite deliberately targets pure logic and guards, and every page component is
-currently untested, which dominates the denominator. The modules that *are* covered sit between ~75%
+currently untested, which dominates the denominator. The modules that _are_ covered sit between ~75%
 (`cartSlice.ts`) and ~100% (`apiError.ts`, `Title.tsx`, `CartTotal.tsx`).
 
 No coverage thresholds are configured, so the command reports numbers without failing the build. If
@@ -367,7 +358,7 @@ untested page components will fail every run.
 - No tests for `Product`, `Collection`, `Cart`, `PlaceOrder`, `Success`, `Orders`, `AllOrders` or
   `CreateProduct`.
 - No reducer tests for `userSlice`, `productSlice` or `orderSlice`.
-- No tests for `ShopeContextProvider` cart-merge logic or `SearchBar` URL synchronisation.
+- No tests for `ShopContextProvider` cart-merge logic or `SearchBar` URL synchronisation.
 - No integration test that renders `App` against a mocked API layer.
 - Coverage thresholds are not configured, so `npm run test:coverage` reports numbers without failing
   the build.

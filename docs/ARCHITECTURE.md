@@ -24,12 +24,12 @@ into the built HTML; Vercel routes `/product/:productId` to this function.
 
 Provider order matters:
 
-| Order | Provider | Why here |
-|---|---|---|
-| 1 | Redux `Provider` | The context provider below reads the store (`useAppSelector`), so it must be inside Redux. |
-| 2 | `BrowserRouter` | Pages and the context provider use router hooks (`useNavigate`, `useLocation`). |
-| 3 | `ShopeContextProvider` | Depends on both Redux (`user`, `cart`) and the router, and wraps every page subtree. |
-| 4 | `ToastContainer` | Sits as a sibling of `App` so toasts survive route changes. |
+| Order | Provider              | Why here                                                                                   |
+| ----- | --------------------- | ------------------------------------------------------------------------------------------ |
+| 1     | Redux `Provider`      | The context provider below reads the store (`useAppSelector`), so it must be inside Redux. |
+| 2     | `BrowserRouter`       | Pages and the context provider use router hooks (`useNavigate`, `useLocation`).            |
+| 3     | `ShopContextProvider` | Depends on both Redux (`user`, `cart`) and the router, and wraps every page subtree.       |
+| 4     | `ToastContainer`      | Sits as a sibling of `App` so toasts survive route changes.                                |
 
 Product HTML is always anonymous and safe for public CDN caching. After hydration, the local cart
 is restored and `App` probes `/users/me` to restore the session. A returning user may briefly see the
@@ -77,7 +77,7 @@ export const AdminRoute = ({ children }: RouteProps) => {
   const { user, getUserLoading, isAuthenticated } = useAppSelector((s) => s.user);
 
   if (getUserLoading) return <Loading />;
-  if (user && user.role !== "admin" && !getUserLoading) return <Navigate to="/" />;
+  if (user && user.role !== 'admin' && !getUserLoading) return <Navigate to="/" />;
   if (!user && !getUserLoading && !isAuthenticated) return <Navigate to="/" />;
   if (!user && !getUserLoading) return <Navigate to="/" />;
 
@@ -88,7 +88,7 @@ export const AuthRoute = ({ children }: RouteProps) => {
   const { user, getUserLoading, isAuthenticated } = useAppSelector((s) => s.user);
 
   if (getUserLoading) return <Loading />;
-  if (user && user.role === "admin" && !getUserLoading) return <Navigate to="/admin/orders" />;
+  if (user && user.role === 'admin' && !getUserLoading) return <Navigate to="/admin/orders" />;
   if (user && !getUserLoading && isAuthenticated) return <Navigate to="/" />;
 
   return <>{children}</>;
@@ -106,14 +106,14 @@ Notes:
 
 ### Division of responsibility
 
-| Concern | Owner | Rationale |
-|---|---|---|
-| Session, user profile | `user` slice | Server-derived, needed by guards and navbar |
-| Catalog, single product, admin CRUD | `product` slice | Shared request status + list cache |
-| Cart items | `cart` slice (+ `localStorage`) | Needs offline behaviour for guests |
-| Orders, checkout, admin order table | `order` slice | Multiple list variants (`orders`, `userOrders`) |
-| Currency, delivery fee, search UI state | `ShopContext` | Constants + ephemeral UI flags; avoids slice churn for toggles |
-| Derived cart total | `getAmount()` in the provider | Pure derivation from `cart.items` |
+| Concern                                 | Owner                           | Rationale                                                      |
+| --------------------------------------- | ------------------------------- | -------------------------------------------------------------- |
+| Session, user profile                   | `user` slice                    | Server-derived, needed by guards and navbar                    |
+| Catalog, single product, admin CRUD     | `product` slice                 | Shared request status + list cache                             |
+| Cart items                              | `cart` slice (+ `localStorage`) | Needs offline behaviour for guests                             |
+| Orders, checkout, admin order table     | `order` slice                   | Multiple list variants (`orders`, `userOrders`)                |
+| Currency, delivery fee, search UI state | `ShopContext`                   | Constants + ephemeral UI flags; avoids slice churn for toggles |
+| Derived cart total                      | `getAmount()` in the provider   | Pure derivation from `cart.items`                              |
 
 ### Async pattern
 
@@ -126,13 +126,13 @@ const api = axios.create({
 });
 
 export const doSomething = createAsyncThunk<Response, Payload, { rejectValue: string }>(
-  "group/doSomething",
+  'group/doSomething',
   async (payload, { rejectWithValue }) => {
     try {
-      const { data } = await api.post<Response>("/route", payload);
+      const { data } = await api.post<Response>('/route', payload);
       return data;
     } catch (error) {
-      return rejectWithValue(getErrorMessage(error, "Fallback message"));
+      return rejectWithValue(getErrorMessage(error, 'Fallback message'));
     }
   }
 );
@@ -149,12 +149,12 @@ Consequences:
 
 ### Slice → state map
 
-| Slice | State keys |
-|---|---|
-| `user` | `user`, `isAuthenticated`, `registerLoading/Error`, `loginLoading/Error`, `getUserLoading/Error`, `logoutLoading/Error`, `updateUserLoading/Error` |
-| `product` | `products`, `totalPages`, `product`, `createProductLoading/Error`, `getAllProductsLoading/Error`, `getProductLoading/Error`, `deleteProductLoading/Error` |
-| `cart` | `items`, `addToCartLoading/Error`, `bulkAddToCartLoading/Error`, `getCartLoading/Error`, `updateCartItemLoading/Error`, `removeFromCartLoading/Error` |
-| `order` | `orders`, `userOrders`, `order`, `totalPages`, `createOrderLoading`, `getUserOrdersLoading`, `verifyPaymentLoading/Success/Error`, `getOrdersLoading`, `getOrderLoading`, `updateOrderLoading` |
+| Slice     | State keys                                                                                                                                                                                     |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `user`    | `user`, `isAuthenticated`, `registerLoading/Error`, `loginLoading/Error`, `getUserLoading/Error`, `logoutLoading/Error`, `updateUserLoading/Error`                                             |
+| `product` | `products`, `totalPages`, `product`, `createProductLoading/Error`, `getAllProductsLoading/Error`, `getProductLoading/Error`, `deleteProductLoading/Error`                                      |
+| `cart`    | `items`, `addToCartLoading/Error`, `bulkAddToCartLoading/Error`, `getCartLoading/Error`, `updateCartItemLoading/Error`, `removeFromCartLoading/Error`                                          |
+| `order`   | `orders`, `userOrders`, `order`, `totalPages`, `createOrderLoading`, `getUserOrdersLoading`, `verifyPaymentLoading/Success/Error`, `getOrdersLoading`, `getOrderLoading`, `updateOrderLoading` |
 
 ### Cart slice internals
 
@@ -162,21 +162,21 @@ The cart is the only slice with synchronous reducers, because guests must be abl
 the network:
 
 ```ts
-addToLocalCart     // merge by (product._id, size), then persist to localStorage
-updateLocalCart     // set quantity for a matching line, then persist
-removeFromLocalCart // filter the line out, then persist
-clearLocalCart      // empty list, then persist
+addToLocalCart; // merge by (product._id, size), then persist to localStorage
+updateLocalCart; // set quantity for a matching line, then persist
+removeFromLocalCart; // filter the line out, then persist
+clearLocalCart; // empty list, then persist
 ```
 
 Cross-slice reactions:
 
-| Action | Effect on `cart.items` |
-|---|---|
-| `bulkAddToCart.fulfilled` | Replaces items with the server cart and removes `localStorage.cartItems` |
-| `getCart.fulfilled` / `addToCart.fulfilled` / `updateCartItem.fulfilled` / `removeFromCart.fulfilled` | Replaces items with the returned `cart.products` |
-| `logoutUser.fulfilled` | `[]` |
-| `createOrder.fulfilled` | `[]` |
-| `verifyPayment.fulfilled` | `[]` |
+| Action                                                                                                | Effect on `cart.items`                                                   |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `bulkAddToCart.fulfilled`                                                                             | Replaces items with the server cart and removes `localStorage.cartItems` |
+| `getCart.fulfilled` / `addToCart.fulfilled` / `updateCartItem.fulfilled` / `removeFromCart.fulfilled` | Replaces items with the returned `cart.products`                         |
+| `logoutUser.fulfilled`                                                                                | `[]`                                                                     |
+| `createOrder.fulfilled`                                                                               | `[]`                                                                     |
+| `verifyPayment.fulfilled`                                                                             | `[]`                                                                     |
 
 ---
 
@@ -209,7 +209,7 @@ Login page → dispatch(loginUser(formData)).unwrap()
   ├── admin → navigate(redirect ?? "/admin/orders")
   └── user  → navigate(redirect ?? "/")
 
-ShopeContextProvider re-runs because `user` changed:
+ShopContextProvider re-runs because `user` changed:
   ├── localStorage["cartItems"] non-empty → dispatch(bulkAddToCart(...))
   │     ├── fulfilled → toast.success("Local cart synced with server") + localStorage removed
   │     └── rejected  → toast.error("Failed to sync cart")
@@ -290,10 +290,10 @@ Collection
 
 ## Persistence
 
-| Key | Store | Written by | Cleared by |
-|---|---|---|---|
-| `cartItems` | `localStorage` | `addToLocalCart`, `updateLocalCart`, `removeFromLocalCart`, `clearLocalCart` | `bulkAddToCart.fulfilled` (after merge), test teardown |
-| Auth cookies | Browser cookie jar | API `login` / token refresh | API `logout` |
+| Key          | Store              | Written by                                                                   | Cleared by                                             |
+| ------------ | ------------------ | ---------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `cartItems`  | `localStorage`     | `addToLocalCart`, `updateLocalCart`, `removeFromLocalCart`, `clearLocalCart` | `bulkAddToCart.fulfilled` (after merge), test teardown |
+| Auth cookies | Browser cookie jar | API `login` / token refresh                                                  | API `logout`                                           |
 
 `loadCartFromStorage()` guards against malformed JSON:
 
@@ -302,20 +302,20 @@ const parsed: unknown = JSON.parse(stored);
 return Array.isArray(parsed) ? (parsed as CartItem[]) : [];
 ```
 
-Both the slice initial state and `ShopeContextProvider` use this helper, so a corrupt key results in
+Both the slice initial state and `ShopContextProvider` use this helper, so a corrupt key results in
 an empty cart instead of a crash.
 
 ---
 
 ## Error handling and feedback
 
-| Layer | Responsibility |
-|---|---|
-| Axios | Rejects on non-2xx; `withCredentials` attaches cookies |
-| `getErrorMessage` | Converts any thrown value into a readable string, preferring the API's `message` |
-| Thunk | `rejectWithValue(getErrorMessage(error, fallback))` |
-| Reducer | Stores the string and calls `toast.error(...)` |
-| Component | Renders inline errors (`Profile`), guards (`Product`, `Register`) or empty states |
+| Layer             | Responsibility                                                                    |
+| ----------------- | --------------------------------------------------------------------------------- |
+| Axios             | Rejects on non-2xx; `withCredentials` attaches cookies                            |
+| `getErrorMessage` | Converts any thrown value into a readable string, preferring the API's `message`  |
+| Thunk             | `rejectWithValue(getErrorMessage(error, fallback))`                               |
+| Reducer           | Stores the string and calls `toast.error(...)`                                    |
+| Component         | Renders inline errors (`Profile`), guards (`Product`, `Register`) or empty states |
 
 User-visible states used consistently:
 
@@ -362,15 +362,15 @@ page (see [`../README.md#seo-and-performance`](../README.md#seo-and-performance)
 
 ## Conventions
 
-| Area | Convention |
-|---|---|
-| Files | `PascalCase.tsx` for components/pages, `camelCase.ts` for slices, hooks and utilities |
-| Exports | Named exports for utilities and guards, `default` export for components and slices |
-| Types | Centralised in `src/types/index.ts`; no inline `any` |
-| Styling | Tailwind utilities, no inline styles |
-| Toasts | Only dispatched from reducers or explicit validation handlers |
-| Async state | `<verb><Entity>Loading` / `<verb><Entity>Error` naming |
-| IDs | Mongo `_id` strings everywhere; cart list keys combine `_id` and `size` |
+| Area        | Convention                                                                            |
+| ----------- | ------------------------------------------------------------------------------------- |
+| Files       | `PascalCase.tsx` for components/pages, `camelCase.ts` for slices, hooks and utilities |
+| Exports     | Named exports for utilities and guards, `default` export for components and slices    |
+| Types       | Centralised in `src/types/index.ts`; no inline `any`                                  |
+| Styling     | Tailwind utilities, no inline styles                                                  |
+| Toasts      | Only dispatched from reducers or explicit validation handlers                         |
+| Async state | `<verb><Entity>Loading` / `<verb><Entity>Error` naming                                |
+| IDs         | Mongo `_id` strings everywhere; cart list keys combine `_id` and `size`               |
 
 ---
 
@@ -385,5 +385,3 @@ Adding a new feature (for example product reviews):
 4. **Route** — add it under the correct layout in `App.tsx` (public vs `AdminRoute`).
 5. **Tests** — co-locate a `.test.tsx`; cover reducer branches and rendering.
 6. **Docs** — update the README route table and [`COMPONENTS.md`](COMPONENTS.md).
-
-

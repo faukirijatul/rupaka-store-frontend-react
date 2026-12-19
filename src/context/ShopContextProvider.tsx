@@ -17,11 +17,11 @@ const loadLocalCart = (): CartItem[] => {
   }
 };
 
-interface ShopeContextProviderProps {
+interface ShopContextProviderProps {
   children: ReactNode;
 }
 
-export function ShopeContextProvider({ children }: { children: ReactNode }) {
+export function ShopContextProvider({ children }: { children: ReactNode }) {
   const currency = 'Rp.';
   const deliveryFee = 10000;
   const [search, setSearch] = useState('');

@@ -20,7 +20,7 @@ export const useShopContext = (): ShopContextValue => {
   const context = useContext(ShopContext);
 
   if (!context) {
-    throw new Error('useShopContext must be used within a ShopeContextProvider');
+    throw new Error('useShopContext must be used within a ShopContextProvider');
   }
 
   return context;
