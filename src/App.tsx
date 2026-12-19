@@ -6,8 +6,9 @@ import { Layout } from './pages/user/layout/Layout';
 import { Loading } from './components/Loading';
 import { Product } from './pages/user/Product';
 import { AdminRoute, AuthRoute } from './lib/routeProtector';
-import { useAppDispatch } from './redux/hooks';
+import { useAppDispatch, useAppSelector } from './redux/hooks';
 import { getUser } from './redux/slices/userSlice';
+import { getCart } from './redux/slices/cartSlice';
 
 // Route-level code splitting keeps the initial bundle focused on the landing
 // page; every other screen loads its own chunk on demand.
@@ -31,10 +32,17 @@ const AllOrders = lazy(() => import('./pages/admin/AllOrders').then((mod) => ({ 
 
 export function App() {
   const dispatch = useAppDispatch();
+  const { user } = useAppSelector((state) => state.user);
 
   useEffect(() => {
     dispatch(getUser());
   }, [dispatch]);
+
+  useEffect(() => {
+    if (user) {
+      dispatch(getCart());
+    }
+  }, [user, dispatch]);
 
   return (
     <Suspense fallback={<Loading />}>
