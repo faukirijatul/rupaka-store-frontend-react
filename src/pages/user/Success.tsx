@@ -12,7 +12,9 @@ export function Success() {
   const session_id = searchParams.get('session_id');
 
   useEffect(() => {
-    dispatch(verifyPayment({ orderId, session_id }));
+    if (orderId && session_id) {
+      dispatch(verifyPayment({ orderId, session_id }));
+    }
   }, [orderId, session_id, dispatch]);
 
   return (
