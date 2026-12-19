@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Provider } from 'react-redux';
-import { Bounce, ToastContainer } from 'react-toastify';
+import { ToastContainer } from 'react-toastify';
 import type { ReactNode } from 'react';
 
 import { App } from '../App';
@@ -40,12 +40,6 @@ export function Storefront({
 export const StorefrontContent = () => (
   <ShopContextProvider>
     <App />
-    <ToastContainer
-      position="bottom-right"
-      autoClose={5000}
-      hideProgressBar={false}
-      theme="light"
-      transition={Bounce}
-    />
+    <ToastContainer position="bottom-right" autoClose={5000} hideProgressBar theme="light" />
   </ShopContextProvider>
 );

@@ -6,6 +6,80 @@ a.active hr {
   display: block;
 }
 
+/* Toast container */
+.Toastify__toast-container {
+  z-index: 9999 !important;
+}
+
+/* Individual toast */
+.Toastify__toast {
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  border: 1px solid #d1d5db !important;
+  padding: 10px 12px !important;
+  font-size: 13px !important;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif !important;
+  line-height: 1.5 !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+  min-height: auto !important;
+}
+
+/* Success / Info toast */
+.Toastify__toast--success,
+.Toastify__toast--info {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Error toast */
+.Toastify__toast--error {
+  background: #f3f4f6 !important;
+  color: #000000 !important;
+}
+
+/* Icons */
+.Toastify__toast-icon svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.Toastify__toast--success .Toastify__toast-icon svg,
+.Toastify__toast--info .Toastify__toast-icon svg {
+  color: #374151 !important;
+}
+
+/* Error toast icon: red X */
+.Toastify__toast--error .Toastify__toast-icon svg {
+  color: #ef4444 !important;
+}
+
+/* Close button */
+.Toastify__toast-close-button {
+  color: #374151 !important;
+  &:hover {
+    color: #1f2937 !important;
+  }
+}
+
+/* Progress bar */
+.Toastify__progress-bar {
+  background: #d1d5db !important;
+  height: 3px !important;
+}
+
+/* Success progress bar */
+.Toastify__progress-bar--success {
+  background: #d1d5db !important;
+}
+
+/* Error progress bar */
+.Toastify__progress-bar--error {
+  background: #d1d5db !important;
+}
 /* Hide spinner buttons for Chrome, Safari, Edge, Opera */
 .no-spinner::-webkit-outer-spin-button,
 .no-spinner::-webkit-inner-spin-button {
