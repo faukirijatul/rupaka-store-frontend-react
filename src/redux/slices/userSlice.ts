@@ -19,6 +19,7 @@ export interface UserState {
   loginError: string | null;
   getUserLoading: boolean;
   getUserError: string | null;
+  getUserInitialized: boolean;
   logoutLoading: boolean;
   logoutError: string | null;
   updateUserLoading: boolean;
@@ -27,13 +28,14 @@ export interface UserState {
 
 const initialState: UserState = {
   user: null,
-  isAuthenticated: true,
+  isAuthenticated: false,
   registerLoading: false,
   registerError: null,
   loginLoading: false,
   loginError: null,
   getUserLoading: false,
   getUserError: null,
+  getUserInitialized: false,
   logoutLoading: false,
   logoutError: null,
   updateUserLoading: false,
@@ -143,12 +145,14 @@ const authSlice = createSlice({
       .addCase(getUser.fulfilled, (state, action) => {
         state.getUserLoading = false;
         state.getUserError = null;
+        state.getUserInitialized = true;
         state.isAuthenticated = true;
         state.user = action.payload.user;
       })
       .addCase(getUser.rejected, (state, action) => {
         state.getUserLoading = false;
         state.getUserError = action.payload ?? 'Get user failed';
+        state.getUserInitialized = true;
       })
       .addCase(logoutUser.pending, (state) => {
         state.logoutLoading = true;

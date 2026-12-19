@@ -9,13 +9,13 @@ interface RouteProps {
 }
 
 export function AdminRoute({ children }: RouteProps) {
-  const { user, getUserLoading, isAuthenticated } = useAppSelector((state) => state.user);
+  const { user, getUserLoading, getUserInitialized } = useAppSelector((state) => state.user);
 
   if (getUserLoading) return <Loading />;
+  if (!user && !getUserInitialized) return <Loading />;
 
-  if (user && user.role !== 'admin' && !getUserLoading) return <Navigate to="/" />;
-  if (!user && !getUserLoading && !isAuthenticated) return <Navigate to="/" />;
-  if (!user && !getUserLoading) return <Navigate to="/" />;
+  if (user && user.role !== 'admin') return <Navigate to="/" />;
+  if (!user) return <Navigate to="/" />;
 
   return <>{children}</>;
 }

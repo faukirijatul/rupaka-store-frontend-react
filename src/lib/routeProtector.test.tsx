@@ -66,7 +66,7 @@ describe('AdminRoute', () => {
       <AdminRoute>
         <p>admin content</p>
       </AdminRoute>,
-      { user: null, isAuthenticated: false }
+      { user: null, isAuthenticated: false, getUserInitialized: true }
     );
 
     expect(screen.getByText('home page')).toBeInTheDocument();
