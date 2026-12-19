@@ -7,7 +7,8 @@ import { CartTotal } from '../../components/CartTotal';
 import { useShopContext } from '../../context/ShopContext';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
 import { createOrder, createOrderStripe } from '../../redux/slices/orderSlice';
-import type { CreateOrderPayload, DeliveryData, PaymentMethod } from '../../types';
+import { getCart } from '../../redux/slices/cartSlice';
+import type { CreateOrderPayload, DeliveryData, PaymentMethod, CartItem } from '../../types';
 
 export function PlaceOrder() {
   const navigate = useNavigate();
@@ -27,6 +28,8 @@ export function PlaceOrder() {
     phone: '',
   });
 
+  const [isGettingCart, setIsGettingCart] = useState(false);
+
   const amount = getAmount() || 0;
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -34,25 +37,43 @@ export function PlaceOrder() {
     setDeliveryData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const data: CreateOrderPayload = {
-    products: cartData,
-    amount,
-    deliveryFee,
-    totalAmount: amount + deliveryFee,
-    deliveryData,
-    paymentMethod: method,
-  };
-
   const handlePlaceOrder = async (e: FormEvent) => {
     e.preventDefault();
 
+    // Fetch the latest cart from the server before creating the order so
+    // that the total (and product data) reflect the most recent prices.
+    setIsGettingCart(true);
+    const cartResult = await dispatch(getCart());
+    setIsGettingCart(false);
+
+    // If getCart succeeded, recalculate amount from fresh cart data.
+    let freshCartItems: CartItem[] = cartData;
+    let freshAmountValue = amount;
+
+    if (getCart.fulfilled.match(cartResult)) {
+      freshCartItems = cartResult.payload.cart.products || [];
+      freshAmountValue = freshCartItems.reduce((total, item) => {
+        const price = item.product.price;
+        return total + price * item.quantity;
+      }, 0);
+    }
+
+    const updatedData: CreateOrderPayload = {
+      products: freshCartItems,
+      amount: freshAmountValue,
+      deliveryFee,
+      totalAmount: freshAmountValue + deliveryFee,
+      deliveryData,
+      paymentMethod: method,
+    };
+
     if (method === 'cod') {
-      const result = await dispatch(createOrder(data));
+      const result = await dispatch(createOrder(updatedData));
       if (createOrder.fulfilled.match(result)) {
         navigate('/orders');
       }
     } else if (method === 'online') {
-      dispatch(createOrderStripe(data));
+      dispatch(createOrderStripe(updatedData));
     }
   };
 
@@ -165,9 +186,9 @@ export function PlaceOrder() {
             <button
               className={`bg-gray-700 active:bg-gray-900 text-white py-2 px-4`}
               onClick={handlePlaceOrder}
-              disabled={createOrderLoading}
+              disabled={createOrderLoading || isGettingCart}
             >
-              {createOrderLoading ? 'Placing Order...' : 'Place Order'}
+              {isGettingCart ? 'Refreshing Cart...' : createOrderLoading ? 'Placing Order...' : 'Place Order'}
             </button>
           </div>
         </div>
