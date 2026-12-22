@@ -25,7 +25,7 @@ const buildCollectionSeo = (search: string): PageSeo => {
 
   if (query) {
     return {
-      title: `Search results for “${query}” — ${SITE_NAME}`,
+      title: `Search results for “${query}” - ${SITE_NAME}`,
       description: truncate(
         `Products matching “${query}” at ${SITE_NAME}: tops, bottoms, dresses and accessories for men, women and kids.`
       ),
@@ -40,7 +40,7 @@ const buildCollectionSeo = (search: string): PageSeo => {
     const queryString = search.startsWith('?') ? search : search ? `?${search}` : '';
 
     return {
-      title: `${label} Collection — ${SITE_NAME}`,
+      title: `${label} Collection - ${SITE_NAME}`,
       description: truncate(
         `Shop ${label.toLowerCase()} at ${SITE_NAME}. Curated everyday apparel with real-time stock, cash on delivery and secure card payment.`
       ),
@@ -54,7 +54,7 @@ const buildCollectionSeo = (search: string): PageSeo => {
 /**
  * Keeps document metadata in sync with the active route.
  *
- * Mounted once per layout, so every page — public, account or admin — ships a
+ * Mounted once per layout, so every page - public, account or admin - ships a
  * correct title, description, canonical URL and robots directive.
  */
 export function SeoManager() {
@@ -64,7 +64,7 @@ export function SeoManager() {
   const seo = useMemo<PageSeo>(() => {
     if (pathname.startsWith('/admin')) {
       return {
-        title: `Admin — ${SITE_NAME}`,
+        title: `Admin - ${SITE_NAME}`,
         description: 'Rupaka administration area.',
         path: pathname,
         noIndex: true,
@@ -75,7 +75,7 @@ export function SeoManager() {
       return product && pathname === `/product/${product._id}`
         ? buildProductSeo(product, pathname)
         : {
-            title: `Loading product — ${SITE_NAME}`,
+            title: `Loading product - ${SITE_NAME}`,
             description: STATIC_ROUTES['/collection']!.description,
             path: pathname,
           };
@@ -89,7 +89,7 @@ export function SeoManager() {
     const noIndexLabel = NO_INDEX_ROUTES[pathname];
     if (noIndexLabel) {
       return {
-        title: `${noIndexLabel} — ${SITE_NAME}`,
+        title: `${noIndexLabel} - ${SITE_NAME}`,
         description: `${noIndexLabel} page for ${SITE_NAME} customers.`,
         path: pathname,
         noIndex: true,
@@ -97,7 +97,7 @@ export function SeoManager() {
     }
 
     return {
-      title: `Page not found — ${SITE_NAME}`,
+      title: `Page not found - ${SITE_NAME}`,
       description: 'The page you are looking for does not exist.',
       path: pathname,
       noIndex: true,

@@ -1,7 +1,12 @@
-export function ProductItemSkeleton() {
+const GRID_CLASSES: Record<number, string> = {
+  4: 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5',
+  5: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 gap-y-6',
+};
+
+export function ProductItemSkeleton({ columns = 5 }: { columns?: 4 | 5 }) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 gap-y-6 animate-pulse">
-      {[...Array(5)].map((_, index) => (
+    <div className={`grid ${GRID_CLASSES[columns]} animate-pulse`}>
+      {[...Array(columns)].map((_, index) => (
         <div key={index} className="border border-gray-200 rounded-lg">
           {/* Image skeleton */}
           <div className="w-full h-48 bg-gray-200"></div>

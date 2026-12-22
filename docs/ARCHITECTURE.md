@@ -100,7 +100,7 @@ Notes:
 - `getUserLoading` is checked first, which prevents redirecting while the session is still unknown.
 - `AuthRoute` sends admins to `/admin/orders` and customers to `/`, so login/register are unreachable
   for signed-in users.
-- These guards are **UX only** — the API re-validates every request.
+- These guards are **UX only** - the API re-validates every request.
 
 ## State architecture
 
@@ -378,10 +378,10 @@ page (see [`../README.md#seo-and-performance`](../README.md#seo-and-performance)
 
 Adding a new feature (for example product reviews):
 
-1. **Types** — extend `src/types/index.ts` with the response/request shapes.
-2. **Slice** — create `src/redux/slices/reviewSlice.ts` following the existing thunk/reducer pattern
+1. **Types** - extend `src/types/index.ts` with the response/request shapes.
+2. **Slice** - create `src/redux/slices/reviewSlice.ts` following the existing thunk/reducer pattern
    and register it in `src/redux/store.ts`.
-3. **UI** — build the page/component from existing primitives (`Title`, skeletons, `toast`).
-4. **Route** — add it under the correct layout in `App.tsx` (public vs `AdminRoute`).
-5. **Tests** — co-locate a `.test.tsx`; cover reducer branches and rendering.
-6. **Docs** — update the README route table and [`COMPONENTS.md`](COMPONENTS.md).
+3. **UI** - build the page/component from existing primitives (`Title`, skeletons, `toast`).
+4. **Route** - add it under the correct layout in `App.tsx` (public vs `AdminRoute`).
+5. **Tests** - co-locate a `.test.tsx`; cover reducer branches and rendering.
+6. **Docs** - update the README route table and [`COMPONENTS.md`](COMPONENTS.md).

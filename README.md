@@ -1,4 +1,4 @@
-# Rupaka Storefront — React · TypeScript · Redux Toolkit
+# Rupaka Storefront - React · TypeScript · Redux Toolkit
 
 Customer-facing and admin frontend for **Rupaka**, an online clothing store. The application covers
 product discovery, a server-backed cart with guest fallback, profile management, checkout with Cash
@@ -44,30 +44,30 @@ Related: [Backend repository](https://github.com/faukirijatul/ecommerce-backend-
 
 ## Features
 
-- **Storefront** — hero, latest collection, best sellers, store policies, and a product page with a
+- **Storefront** - hero, latest collection, best sellers, store policies, and a product page with a
   gallery, per-size stock badges, quantity stepper and related products.
-- **Search and filtering** — a top search bar plus a collection page with multi-select category and
+- **Search and filtering** - a top search bar plus a collection page with multi-select category and
   type filters, nine sort options, and server-side pagination. All filter state is mirrored in the
   URL so views are shareable and survive reloads.
-- **Authentication** — login, registration with password confirmation, profile editing, cookie-based
+- **Authentication** - login, registration with password confirmation, profile editing, cookie-based
   sessions (no tokens in JS), and role-aware redirects.
-- **Guest cart** — visitors can add items before signing in; the cart is persisted in `localStorage`
+- **Guest cart** - visitors can add items before signing in; the cart is persisted in `localStorage`
   and merged into the server cart immediately after login.
-- **Checkout** — delivery form with native validation, order summary, COD and Stripe flows, and a
+- **Checkout** - delivery form with native validation, order summary, COD and Stripe flows, and a
   `/success` page that verifies the Stripe payment and shows a verified/failed state.
-- **Order history** — customer timeline of orders with status colours, shipping details, totals and
+- **Order history** - customer timeline of orders with status colours, shipping details, totals and
   per-item links back to the product page.
-- **Admin console** — protected `/admin` layout with sidebar navigation, order table with status
+- **Admin console** - protected `/admin` layout with sidebar navigation, order table with status
   filters/sorting/pagination and inline status updates, plus product creation with drag-and-drop
   image ordering and per-size quantities.
-- **UX polish** — Tailwind-based responsive layout, React Toastify notifications, skeleton loaders
+- **UX polish** - Tailwind-based responsive layout, React Toastify notifications, skeleton loaders
   for every async surface (collection, product, cart, orders), and explicit empty states when the API
   returns no products (no `undefined.map` crashes).
-- **SEO** — static head tags (Open Graph, Twitter card, structured data), per-route metadata via
+- **SEO** - static head tags (Open Graph, Twitter card, structured data), per-route metadata via
   `SeoManager`, `robots.txt`, a sitemap, a web manifest and a branded 1200×630 social image.
-- **Load-time budget** — preloaded LCP image, route-level code splitting, Cloudinary delivery
+- **Load-time budget** - preloaded LCP image, route-level code splitting, Cloudinary delivery
   transforms, lazy decoded images and immutable asset caching (Lighthouse 100/100/100/100 locally).
-- **Tests** — Vitest + Testing Library suite covering the API error helper, presentational components,
+- **Tests** - Vitest + Testing Library suite covering the API error helper, presentational components,
   the cart reducer, route guards, SEO helpers, the image helper and the empty-list regression.
 
 ## Tech stack
@@ -246,7 +246,7 @@ cp .env.example .env
 
 ```bash
 npm run dev
-# VITE ready — http://localhost:5173
+# VITE ready - http://localhost:5173
 ```
 
 Because authentication relies on cookies, the API must allow the frontend origin in `CLIENT_URL`
@@ -305,18 +305,18 @@ npm run typecheck && npm run lint && npm test
 
 | Path                       | Page               | Guard        | Notes                                                           |
 | -------------------------- | ------------------ | ------------ | --------------------------------------------------------------- |
-| `/`                        | `Home`             | —            | Hero, latest collection, best sellers, policies                 |
-| `/collection`              | `Collection`       | —            | Filters, sorting and pagination via query string                |
-| `/product/:productId`      | `Product`          | —            | Gallery, size selection, quantity, add to cart                  |
-| `/cart`                    | `Cart`             | —            | Works for guests (local cart) and signed-in users (server cart) |
-| `/place-order`             | `PlaceOrder`       | —            | Delivery form; COD or Stripe                                    |
-| `/success`                 | `Success`          | —            | Reads `orderId` + `session_id` and verifies the payment         |
-| `/orders`                  | `Orders`           | —            | Customer order history (needs a session to return data)         |
-| `/profile`                 | `Profile`          | —            | Renders a login prompt when signed out                          |
+| `/`                        | `Home`             | -            | Hero, latest collection, best sellers, policies                 |
+| `/collection`              | `Collection`       | -            | Filters, sorting and pagination via query string                |
+| `/product/:productId`      | `Product`          | -            | Gallery, size selection, quantity, add to cart                  |
+| `/cart`                    | `Cart`             | -            | Works for guests (local cart) and signed-in users (server cart) |
+| `/place-order`             | `PlaceOrder`       | -            | Delivery form; COD or Stripe                                    |
+| `/success`                 | `Success`          | -            | Reads `orderId` + `session_id` and verifies the payment         |
+| `/orders`                  | `Orders`           | -            | Customer order history (needs a session to return data)         |
+| `/profile`                 | `Profile`          | -            | Renders a login prompt when signed out                          |
 | `/login`                   | `Login`            | `AuthRoute`  | Redirects signed-in users away                                  |
 | `/register`                | `Register`         | `AuthRoute`  | Password confirmation check                                     |
-| `/about`, `/contact`       | `About`, `Contact` | —            | Static content                                                  |
-| `*`                        | `NotFound`         | —            | Fallback inside both layouts                                    |
+| `/about`, `/contact`       | `About`, `Contact` | -            | Static content                                                  |
+| `*`                        | `NotFound`         | -            | Fallback inside both layouts                                    |
 | `/admin`                   | `AdminLayout`      | `AdminRoute` | Admin shell                                                     |
 | `/admin/orders`            | `AllOrders`        | `AdminRoute` | Filters, sorting, pagination, inline status update              |
 | `/admin/create`            | `CreateProduct`    | `AdminRoute` | Create a product                                                |
@@ -414,7 +414,7 @@ ShopContextProvider (reacts to `user` changes)
 | Add (`Product` page)            | `addToLocalCart` → `localStorage`                       | `addToCart` thunk → `POST /cart/add`               |
 | Increase/decrease (`Cart` page) | `updateLocalCart`                                       | `updateCartItem` → `PUT /cart/update`              |
 | Remove (`Cart` page)            | `removeFromLocalCart`                                   | `removeFromCart` → `DELETE /cart/remove/:id/:size` |
-| After login                     | `bulkAddToCart` merges `localStorage`, then `getCart()` | —                                                  |
+| After login                     | `bulkAddToCart` merges `localStorage`, then `getCart()` | -                                                  |
 | After logout / order placement  | Cart slice emptied by `extraReducers`                   | Same                                               |
 
 Totals always come from `getAmount()` in the context, so both modes render identically:
@@ -500,16 +500,16 @@ available"`) in front of the user instead of generic Axios text.
 
 ## Styling and UI conventions
 
-- **Tailwind utility classes only** — no CSS modules, no styled-components. `src/index.css` holds the
+- **Tailwind utility classes only** - no CSS modules, no styled-components. `src/index.css` holds the
   `@tailwind` layers plus a few global rules (for example `.no-spinner`).
-- **Responsive breakpoints** — mobile-first: single column, then `sm:`/`md:`/`lg:` grid expansions.
+- **Responsive breakpoints** - mobile-first: single column, then `sm:`/`md:`/`lg:` grid expansions.
   The navbar collapses into a full-width drawer below `sm`.
 - **Custom animations** in `tailwind.config.js`: `fadeIn`, `check`, `xmark`, `pulseRing` (used by the
   Stripe verification screen).
-- **Currency formatting** — amounts are rendered with `value.toLocaleString("id-ID")` and the `Rp.`
+- **Currency formatting** - amounts are rendered with `value.toLocaleString("id-ID")` and the `Rp.`
   prefix from the context.
-- **Icons** come from `react-icons` — no icon assets are bundled.
-- **Accessibility basics** — inputs are paired with `<label>`s in `Collection`, images carry `alt`
+- **Icons** come from `react-icons` - no icon assets are bundled.
+- **Accessibility basics** - inputs are paired with `<label>`s in `Collection`, images carry `alt`
   text, and interactive elements are real `<button>`/`<Link>` elements.
 
 ## SEO and performance
@@ -612,7 +612,7 @@ npm run test:coverage  # coverage table
 | `src/components/CartTotal.test.tsx`        | Subtotal/shipping/total maths, zero-cart default, currency prefix                                                  |
 | `src/redux/slices/cartSlice.test.ts`       | Local reducers, `localStorage` persistence, thunk lifecycle, cart clearing on logout/order                         |
 | `src/lib/routeProtector.test.tsx`          | `AdminRoute` / `AuthRoute` loading, redirects and children rendering                                               |
-| `src/components/LatestCollection.test.tsx` | Missing `products` payload, failed request and populated grid — the regression guard for the `undefined.map` crash |
+| `src/components/LatestCollection.test.tsx` | Missing `products` payload, failed request and populated grid - the regression guard for the `undefined.map` crash |
 | `src/lib/seo.test.ts`                      | Canonical URL building, truncation, meta/OG/robots updates, JSON-LD insert and removal                             |
 | `src/lib/cloudinary.test.ts`               | Delivery-transformation rewriting and pass-through for non-Cloudinary URLs                                         |
 
@@ -688,4 +688,4 @@ Deployment checklist:
 
 ## License
 
-Private project (`"private": true`) — provided for learning and portfolio purposes.
+Private project (`"private": true`) - provided for learning and portfolio purposes.

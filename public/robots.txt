@@ -1,4 +1,4 @@
-# Rupaka — storefront robots policy
+# Rupaka - storefront robots policy
 # https://rupaka.fauki.com
 
 User-agent: *

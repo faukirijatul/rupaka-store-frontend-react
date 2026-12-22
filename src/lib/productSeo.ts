@@ -7,7 +7,7 @@ export const buildProductSeo = (product: Product, pathname: string): PageSeo => 
   const url = `${SITE_URL}${pathname}`;
 
   return {
-    title: `${product.name} — ${SITE_NAME}`,
+    title: `${product.name} - ${SITE_NAME}`,
     description: truncate(
       product.description ||
         `Buy the ${product.name} at ${SITE_NAME}. ${product.category} / ${product.subCategory} with secure checkout and fast delivery.`

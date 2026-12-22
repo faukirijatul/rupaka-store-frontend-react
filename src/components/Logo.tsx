@@ -11,7 +11,7 @@ export interface LogoProps {
 
 /**
  * Rupaka brand lockup: the blue gradient "R" mark (same artwork as
- * `public/favicon.svg`) followed by the wordmark. The mark is decorative —
+ * `public/favicon.svg`) followed by the wordmark. The mark is decorative -
  * the visible wordmark provides the accessible name.
  */
 export function Logo({ className = '', markClassName = 'h-9 w-9', textClassName = 'text-2xl font-bold' }: LogoProps) {

@@ -7,7 +7,14 @@ export function ProductSkeleton() {
           <div className="w-full h-96 bg-gray-200 border rounded"></div>
           <div className="grid grid-cols-5 gap-1 mt-5 w-full">
             {[...Array(5)].map((_, index) => (
-              <div key={index} className="h-16 bg-gray-200 border border-gray-300 rounded"></div>
+              <div
+                key={index}
+                className={`aspect-square w-full overflow-hidden ${
+                  index === 0 ? 'border-2 border-gray-700' : 'border border-gray-300'
+                }`}
+              >
+                <div className="w-full h-full bg-gray-200"></div>
+              </div>
             ))}
           </div>
         </div>

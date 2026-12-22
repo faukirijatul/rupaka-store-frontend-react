@@ -3,7 +3,7 @@ import { Title } from '../../components/Title';
 export function Contact() {
   return (
     <div>
-      <h1 className="sr-only">Contact Rupaka — customer support, orders and careers</h1>
+      <h1 className="sr-only">Contact Rupaka - customer support, orders and careers</h1>
       <div className="text-2xl text-center pt-8 border-t">
         <Title text1="CONTACT" text2="US" />
       </div>

@@ -20,7 +20,7 @@ describe('seo helpers', () => {
 
   it('applies title, description, canonical and Open Graph tags', () => {
     applySeo({
-      title: 'Collection — Rupaka',
+      title: 'Collection - Rupaka',
       description: 'Browse the catalogue',
       path: '/collection',
       image: 'https://cdn.test/og.jpg',
@@ -28,7 +28,7 @@ describe('seo helpers', () => {
       jsonLd: { '@type': 'Product', name: 'Kaos' },
     });
 
-    expect(document.title).toBe('Collection — Rupaka');
+    expect(document.title).toBe('Collection - Rupaka');
     expect(metaContent('meta[name="description"]')).toBe('Browse the catalogue');
     expect(metaContent('meta[name="robots"]')).toContain('index, follow');
     expect(metaContent('meta[property="og:type"]')).toBe('product');
@@ -39,7 +39,7 @@ describe('seo helpers', () => {
 
   it('marks private pages as noindex and clears structured data', () => {
     applySeo({
-      title: 'Cart — Rupaka',
+      title: 'Cart - Rupaka',
       description: 'Your cart',
       path: '/cart',
       noIndex: true,

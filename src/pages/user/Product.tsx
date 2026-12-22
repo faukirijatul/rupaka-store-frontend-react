@@ -77,7 +77,7 @@ export function Product() {
           <div className="border-t pt-10">
             <div className="flex gap-5 md:gap-12 flex-col sm:flex-row">
               {/* product images */}
-              <div className="w-full sm:w-1/2">
+              <div className="w-full sm:w-1/2 aspect-square">
                 <img
                   src={optimizeImage(image, 900)}
                   alt={product.name}
@@ -89,17 +89,21 @@ export function Product() {
                 />
                 <div className="grid grid-cols-5 gap-1 mt-5 w-full">
                   {product.image?.map((img, index) => (
-                    <img
+                    <div
                       key={index}
-                      src={optimizeImage(img.url, 160)}
-                      alt={`${product.name} — view ${index + 1}`}
-                      loading="lazy"
-                      decoding="async"
-                      className={`object-cover border border-gray-300 cursor-pointer ${
-                        img.url === image ? 'border-2 border-gray-700' : ''
+                      className={`aspect-square w-full overflow-hidden cursor-pointer ${
+                        img.url === image ? 'border-2 border-gray-700' : 'border border-gray-300'
                       }`}
                       onClick={() => setImage(img.url)}
-                    />
+                    >
+                      <img
+                        src={optimizeImage(img.url, 160)}
+                        alt={`${product.name} - view ${index + 1}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
                   ))}
                 </div>
               </div>

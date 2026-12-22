@@ -120,7 +120,7 @@ subject and `it` titles written as behaviour statements ("renders both text part
 | `CartTotal.test.tsx`        | Render        | Subtotal/shipping/total use `toLocaleString("id")`; empty cart renders `Rp 0`; totals add up                                                                                                             |
 | `cartSlice.test.ts`         | Reducer       | Local add/update/remove/clear behaviour, `localStorage` writes, thunk `pending/fulfilled/rejected` transitions, default error messages, cart cleared on `logoutUser.fulfilled`                           |
 | `routeProtector.test.tsx`   | Render        | `AdminRoute`/`AuthRoute` show `Loading`, redirect, and render children per role/session state                                                                                                            |
-| `LatestCollection.test.tsx` | Render + mock | A missing `products` key and a rejected request both fall back to the empty state; a populated payload renders the card — the regression guard for `Cannot read properties of undefined (reading 'map')` |
+| `LatestCollection.test.tsx` | Render + mock | A missing `products` key and a rejected request both fall back to the empty state; a populated payload renders the card - the regression guard for `Cannot read properties of undefined (reading 'map')` |
 | `seo.test.ts`               | Unit          | Canonical URL joining, truncation with ellipsis, meta/OG/robots upserts, `noIndex` handling and JSON-LD insert/remove                                                                                    |
 | `cloudinary.test.ts`        | Unit          | `f_auto,q_auto,c_limit,w_*` is injected into Cloudinary URLs; other hosts and empty values pass through                                                                                                  |
 
@@ -184,14 +184,14 @@ describe('cartSlice', () => {
 
 Key techniques used by the suite:
 
-- **Async lifecycle simulation** — dispatch `thunk.pending`, `thunk.fulfilled` and `thunk.rejected`
+- **Async lifecycle simulation** - dispatch `thunk.pending`, `thunk.fulfilled` and `thunk.rejected`
   action creators directly instead of mocking Axios. The reducer only cares about the action, which
   keeps tests fast and deterministic.
-- **Cross-slice reaction** — import `logoutUser` and dispatch `logoutUser.fulfilled` to prove the cart
+- **Cross-slice reaction** - import `logoutUser` and dispatch `logoutUser.fulfilled` to prove the cart
   is emptied.
-- **Default error fallback** — pass `null`/`undefined` as the reject payload to assert the fallback
+- **Default error fallback** - pass `null`/`undefined` as the reject payload to assert the fallback
   string (`"Failed to add to cart"`).
-- **`localStorage` assertions** — read the key back and `JSON.parse` it to verify persistence.
+- **`localStorage` assertions** - read the key back and `JSON.parse` it to verify persistence.
 
 ---
 
@@ -305,7 +305,7 @@ Cases covered (and worth extending):
 | `AuthRoute`  | signed out              | children rendered             |
 
 Because `userReducer(undefined, { type: "test/init" })` produces the real initial state, every test only
-overrides the fields relevant to the scenario — the rest stays production-accurate.
+overrides the fields relevant to the scenario - the rest stays production-accurate.
 
 ---
 
@@ -328,9 +328,9 @@ overrides the fields relevant to the scenario — the rest stays production-accu
 2. **One assertion focus per test**; split unrelated expectations.
 3. **Build fixtures with helpers** (`buildProduct`, `buildItem`, `buildState`) so type changes ripple
    through one place.
-4. **Do not import the production store** — it creates module-level Axios instances and a shared state
+4. **Do not import the production store** - it creates module-level Axios instances and a shared state
    singleton.
-5. **Keep `localStorage` clean** — `setupTests.ts` clears it after every test; do not rely on state
+5. **Keep `localStorage` clean** - `setupTests.ts` clears it after every test; do not rely on state
    leaking between tests.
 6. **Avoid snapshot tests**; they churn on Tailwind class changes without proving behaviour.
 

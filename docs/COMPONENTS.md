@@ -78,11 +78,11 @@ Every internal link calls `moveToTop()` before navigating, and the bar renders
 | -------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `Logo`               | `className`, `markClassName`, `textClassName` (all optional)     | Brand lockup: the blue gradient "R" mark (same artwork as `public/favicon.svg`) + the "Rupaka" wordmark. The SVG mark is `aria-hidden`, so the visible wordmark is the accessible name. Gradient ids come from `useId()`, keeping them unique when the logo appears twice on a page                      | Navbar, Footer, AdminNavbar                                                             |
 | `Title`              | `text1: string`, `text2: string`                                 | Two-tone inline `<h2>` heading with a divider rule; `text1` in grey, `text2` bold grey-800                                                                                                                                                                                                               | Collection, Cart, Orders, Profile, PlaceOrder, CreateProduct, AllOrders, About, Contact |
-| `SeoManager`         | — (reads `useLocation()` and `state.product.product`)            | Renders nothing; writes title, description, `robots`, canonical, Open Graph and JSON-LD through `applySeo()` on every route change                                                                                                                                                                       | `Layout`, `AdminLayout`                                                                 |
-| `CartTotal`          | — (reads `useShopContext()`)                                     | "CART TOTALS" panel: subtotal, shipping fee, total, formatted with `toLocaleString("id")`                                                                                                                                                                                                                | Cart, PlaceOrder                                                                        |
+| `SeoManager`         | - (reads `useLocation()` and `state.product.product`)            | Renders nothing; writes title, description, `robots`, canonical, Open Graph and JSON-LD through `applySeo()` on every route change                                                                                                                                                                       | `Layout`, `AdminLayout`                                                                 |
+| `CartTotal`          | - (reads `useShopContext()`)                                     | "CART TOTALS" panel: subtotal, shipping fee, total, formatted with `toLocaleString("id")`                                                                                                                                                                                                                | Cart, PlaceOrder                                                                        |
 | `ProductItem`        | `productId`, `image`, `name`, `price`, `sold`                    | Product card: Cloudinary-optimised lazy image (500×500 transform, `aspect-square`), name (2-line clamp), price, sold counter. Missing images fall back to an "Image coming soon" tile. When `user.role === "admin"` it adds **Edit** (→ `/admin/create/:id`) and **Delete** (opens `DeleteConfirmation`) | Collection, LatestCollection, BestSeller, RelatedProducts                               |
 | `DeleteConfirmation` | `productId`, `productName`, `onConfirm`, `onCancel`, `isLoading` | Fixed overlay modal: "Confirm Deletion", product name, cancel and destructive confirm buttons (`Deleting...` while loading)                                                                                                                                                                              | `ProductItem`                                                                           |
-| `moveToTop()` (lib)  | —                                                                | `window.scrollTo({ top: 0, behavior: "smooth" })`                                                                                                                                                                                                                                                        | Navbar links, ProductItem navigation, Orders/AllOrders detail links, Footer             |
+| `moveToTop()` (lib)  | -                                                                | `window.scrollTo({ top: 0, behavior: "smooth" })`                                                                                                                                                                                                                                                        | Navbar links, ProductItem navigation, Orders/AllOrders detail links, Footer             |
 
 `ProductItem` stops propagation on the admin buttons so clicking Edit/Delete does not also navigate to
 the product page.
@@ -121,7 +121,7 @@ the product page.
 
 ## Customer pages
 
-### `Collection` — `/collection`
+### `Collection` - `/collection`
 
 | Aspect      | Detail                                                                                                                   |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -135,7 +135,7 @@ the product page.
 | Loading     | `ProductItemSkeleton`                                                                                                    |
 | Note        | Also rendered by the admin `AllProducts` page                                                                            |
 
-### `Product` — `/product/:productId`
+### `Product` - `/product/:productId`
 
 | Aspect      | Detail                                                                                                                                                 |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -146,7 +146,7 @@ the product page.
 | Add to cart | Signed in → `addToCart({ productId, size, quantity })`; guest → `addToLocalCart({ product, size, quantity })`; both toast on success                   |
 | Loading     | `ProductSkeleton`                                                                                                                                      |
 
-### `Cart` — `/cart`
+### `Cart` - `/cart`
 
 | Aspect      | Detail                                                                                             |
 | ----------- | -------------------------------------------------------------------------------------------------- |
@@ -157,19 +157,19 @@ the product page.
 | Empty state | "Your cart is empty" + "Continue Shopping" → `/collection`                                         |
 | Loading     | `CartSkeleton`                                                                                     |
 
-### `PlaceOrder` — `/place-order`
+### `PlaceOrder` - `/place-order`
 
 | Aspect  | Detail                                                                                                         |
 | ------- | -------------------------------------------------------------------------------------------------------------- |
 | State   | `createOrderLoading` from `state.order`; `cartData`, `deliveryFee`, `getAmount` from context                   |
-| Form    | Full name, email, street, city, state, zip code (optional), country, phone — native `required` except zip code |
+| Form    | Full name, email, street, city, state, zip code (optional), country, phone - native `required` except zip code |
 | Totals  | `amount = getAmount()`, `totalAmount = amount + deliveryFee`                                                   |
 | Payment | Selection cards, default `"online"`                                                                            |
 | COD     | `dispatch(createOrder(data))` → on `fulfilled` `navigate("/orders")`                                           |
 | Online  | `dispatch(createOrderStripe(data))`; the slice redirects to the Stripe URL                                     |
 | Submit  | Disabled while `createOrderLoading`; label switches to "Placing Order..."                                      |
 
-### `Success` — `/success`
+### `Success` - `/success`
 
 | Aspect       | Detail                                                                                                                     |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------- |
@@ -178,7 +178,7 @@ the product page.
 | States       | Verifying (double spinner), verified (animated check + order id + "View Orders"), failed (animated cross + "Back to Cart") |
 | State source | `verifyPaymentLoading`, `verifyPaymentSuccess`, `verifyPaymentError`                                                       |
 
-### `Orders` — `/orders`
+### `Orders` - `/orders`
 
 | Aspect      | Detail                                                                                                                                                                                |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -189,7 +189,7 @@ the product page.
 | Empty state | "No Orders Found" + "Start Shopping" → `/collection`                                                                                                                                  |
 | Loading     | `OrdersSkeleton`                                                                                                                                                                      |
 
-### `Profile` — `/profile` and `/admin/profile`
+### `Profile` - `/profile` and `/admin/profile`
 
 | Aspect     | Detail                                                                                                                                                |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -212,7 +212,7 @@ Minimal `NotFound` text; registered as the `*` route in both layouts.
 
 ## Admin pages
 
-### `AllOrders` — `/admin/orders`
+### `AllOrders` - `/admin/orders`
 
 | Aspect      | Detail                                                                                                                                                           |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -228,7 +228,7 @@ Minimal `NotFound` text; registered as the `*` route in both layouts.
 > Indonesian comments (`// State untuk filter…`) are original author comments and intentionally left
 > untouched.
 
-### `CreateProduct` — `/admin/create` and `/admin/create/:productId`
+### `CreateProduct` - `/admin/create` and `/admin/create/:productId`
 
 | Aspect     | Detail                                                                                                                                   |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -239,7 +239,7 @@ Minimal `NotFound` text; registered as the `*` route in both layouts.
 | Submit     | `dispatch(createProduct({ ...formData, images }))`; on `fulfilled` the form and images reset                                             |
 | Limitation | Despite the "UPDATE PRODUCT" heading, the same create thunk is dispatched for `/admin/create/:productId`                                 |
 
-### `AllProducts` — `/admin/products`
+### `AllProducts` - `/admin/products`
 
 Thin wrapper that renders the customer `Collection` component. Because `ProductItem` inspects
 `user.role`, the admin sees Edit/Delete actions under every card.

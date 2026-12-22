@@ -3,7 +3,7 @@ import { Title } from '../../components/Title';
 export function About() {
   return (
     <div>
-      <h1 className="sr-only">About Rupaka — everyday apparel for men, women and kids</h1>
+      <h1 className="sr-only">About Rupaka - everyday apparel for men, women and kids</h1>
       <div className="text-2xl text-center pt-8 border-t">
         <Title text1="ABOUT" text2="US" />
       </div>
@@ -22,7 +22,7 @@ export function About() {
             men, women and kids.
           </p>
           <p className="text-justify">
-            Every piece we carry is chosen for fit, fabric and versatility — from everyday tops and bottoms to dresses
+            Every piece we carry is chosen for fit, fabric and versatility - from everyday tops and bottoms to dresses
             and accessories. We keep stock counts accurate in real time, source from trusted suppliers, and ship from
             Bogor, Indonesia to customers across the country.
           </p>
