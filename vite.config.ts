@@ -1,16 +1,16 @@
-import { defineConfig } from "vitest/config";
-import { loadEnv } from "vite";
-import react from "@vitejs/plugin-react";
+import { defineConfig } from 'vitest/config';
+import { loadEnv } from 'vite';
+import react from '@vitejs/plugin-react';
 
-import { DEFAULT_SITE_URL, STATIC_ROUTES } from "./src/lib/seoContent";
+import { DEFAULT_SITE_URL, STATIC_ROUTES } from './src/lib/seoContent';
 
 const escapeHtml = (value: string) =>
-  value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, ".", "");
-  const siteUrl = (env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, "");
+  const env = loadEnv(mode, '.', '');
+  const siteUrl = (env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, '');
 
   return {
     plugins: [
@@ -18,24 +18,24 @@ export default defineConfig(({ mode }) => {
       {
         // Keeps the static SEO tags in index.html in sync with the deployment
         // domain: `__SITE_URL__` is replaced with VITE_SITE_URL at build time.
-        name: "rupaka-site-url",
+        name: 'rupaka-site-url',
         transformIndexHtml(html: string) {
           return html.replace(/__SITE_URL__/g, siteUrl);
         },
       },
       {
-        name: "rupaka-static-page-metadata",
-        apply: (config, { command }) => command === "build" && !config.build?.ssr,
-        enforce: "post",
+        name: 'rupaka-static-page-metadata',
+        apply: (config, { command }) => command === 'build' && !config.build?.ssr,
+        enforce: 'post',
         generateBundle(_, bundle) {
-          const index = bundle["index.html"];
-          if (!index || index.type !== "asset" || typeof index.source !== "string") {
-            this.error("Built index.html is missing");
+          const index = bundle['index.html'];
+          if (!index || index.type !== 'asset' || typeof index.source !== 'string') {
+            this.error('Built index.html is missing');
           }
           const shell = index.source;
 
           for (const [path, page] of Object.entries(STATIC_ROUTES)) {
-            if (path === "/") continue;
+            if (path === '/') continue;
             const url = escapeHtml(`${siteUrl}${path}`);
             const title = escapeHtml(page.title);
             const description = escapeHtml(page.description);
@@ -49,7 +49,7 @@ export default defineConfig(({ mode }) => {
               .replace(/(<meta\s+name="twitter:title"\s+content=")[^"]*"/, `$1${title}"`)
               .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*"/, `$1${description}"`);
 
-            this.emitFile({ type: "asset", fileName: `${path.slice(1)}.html`, source: html });
+            this.emitFile({ type: 'asset', fileName: `${path.slice(1)}.html`, source: html });
           }
         },
       },
@@ -61,17 +61,17 @@ export default defineConfig(({ mode }) => {
       noExternal: true,
     },
     build: {
-      target: "es2020",
+      target: 'es2020',
       cssCodeSplit: true,
       sourcemap: false,
       chunkSizeWarningLimit: 900,
     },
     test: {
-      environment: "jsdom",
-      setupFiles: ["./src/setupTests.ts"],
+      environment: 'jsdom',
+      setupFiles: ['./src/setupTests.ts'],
       css: false,
       clearMocks: true,
-      include: ["src/**/*.{test,spec}.{ts,tsx}"],
+      include: ['src/**/*.{test,spec}.{ts,tsx}'],
     },
   };
 });
