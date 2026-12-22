@@ -118,13 +118,14 @@ subject and `it` titles written as behaviour statements ("renders both text part
 | `apiError.test.ts`          | Unit          | The API `message` wins over Axios text; falls back to `Error.message`; returns the provided fallback for unknown values                                                                                  |
 | `Title.test.tsx`            | Render        | Both text segments render and merge into one heading (`"LATEST COLLECTIONS"`)                                                                                                                            |
 | `CartTotal.test.tsx`        | Render        | Subtotal/shipping/total use `toLocaleString("id")`; empty cart renders `Rp 0`; totals add up                                                                                                             |
-| `cartSlice.test.ts`         | Reducer       | Local add/update/remove/clear behaviour, `localStorage` writes, thunk `pending/fulfilled/rejected` transitions, default error messages, cart cleared on `logoutUser.fulfilled`                           |
+| `userSlice.test.ts`         | Reducer       | Per-operation `*Loading` / `*Error` lifecycle for `registerUser`, `loginUser`, `getUser`, `logoutUser`, `updateUser`                                                                                     |
+| `cartSlice.test.ts`         | Reducer       | Local reducers, `localStorage` persistence, thunk `pending/fulfilled/rejected` transitions, default error messages, cart cleared on `logoutUser.fulfilled`                                               |
 | `routeProtector.test.tsx`   | Render        | `AdminRoute`/`AuthRoute` show `Loading`, redirect, and render children per role/session state                                                                                                            |
 | `LatestCollection.test.tsx` | Render + mock | A missing `products` key and a rejected request both fall back to the empty state; a populated payload renders the card - the regression guard for `Cannot read properties of undefined (reading 'map')` |
 | `seo.test.ts`               | Unit          | Canonical URL joining, truncation with ellipsis, meta/OG/robots upserts, `noIndex` handling and JSON-LD insert/remove                                                                                    |
 | `cloudinary.test.ts`        | Unit          | `f_auto,q_auto,c_limit,w_*` is injected into Cloudinary URLs; other hosts and empty values pass through                                                                                                  |
 
-Total: **8 files, 41 tests**.
+Total: **9 files, 43 tests**.
 
 ## Testing reducers
 
@@ -357,7 +358,7 @@ untested page components will fail every run.
 
 - No tests for `Product`, `Collection`, `Cart`, `PlaceOrder`, `Success`, `Orders`, `AllOrders` or
   `CreateProduct`.
-- No reducer tests for `userSlice`, `productSlice` or `orderSlice`.
+- No reducer tests for `productSlice` or `orderSlice`.
 - No tests for `ShopContextProvider` cart-merge logic or `SearchBar` URL synchronisation.
 - No integration test that renders `App` against a mocked API layer.
 - Coverage thresholds are not configured, so `npm run test:coverage` reports numbers without failing

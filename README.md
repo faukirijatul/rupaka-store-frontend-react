@@ -45,7 +45,7 @@ Related: [Backend repository](https://github.com/faukirijatul/ecommerce-backend-
 ## Features
 
 - **Storefront** - hero, latest collection, best sellers, store policies, and a product page with a
-  gallery, per-size stock badges, quantity stepper and related products.
+  gallery, square thumbnail strip, per-size stock badges, quantity stepper and related products.
 - **Search and filtering** - a top search bar plus a collection page with multi-select category and
   type filters, nine sort options, and server-side pagination. All filter state is mirrored in the
   URL so views are shareable and survive reloads.
@@ -61,14 +61,15 @@ Related: [Backend repository](https://github.com/faukirijatul/ecommerce-backend-
   filters/sorting/pagination and inline status updates, plus product creation with drag-and-drop
   image ordering and per-size quantities.
 - **UX polish** - Tailwind-based responsive layout, React Toastify notifications, skeleton loaders
-  for every async surface (collection, product, cart, orders), and explicit empty states when the API
-  returns no products (no `undefined.map` crashes).
+  for every async surface (collection, product, cart, orders), explicit empty states when the API
+  returns no products (no `undefined.map` crashes), and simple black/white/grey toast styling with
+  a solid border.
 - **SEO** - static head tags (Open Graph, Twitter card, structured data), per-route metadata via
   `SeoManager`, `robots.txt`, a sitemap, a web manifest and a branded 1200×630 social image.
 - **Load-time budget** - preloaded LCP image, route-level code splitting, Cloudinary delivery
   transforms, lazy decoded images and immutable asset caching (Lighthouse 100/100/100/100 locally).
 - **Tests** - Vitest + Testing Library suite covering the API error helper, presentational components,
-  the cart reducer, route guards, SEO helpers, the image helper and the empty-list regression.
+  user/cart reducer lifecycle, route guards, SEO helpers, the image helper and the empty-list regression.
 
 ## Tech stack
 

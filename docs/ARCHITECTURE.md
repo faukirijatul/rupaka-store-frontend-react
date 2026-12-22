@@ -342,7 +342,9 @@ User-visible states used consistently:
   `f_auto,q_auto,c_limit,w_<size>`; grids request 500 px, the PDP hero 900 px and thumbnails 160 px.
 - **Off-screen media is deferred.** Cards use `loading="lazy"`, `decoding="async"` and
   `aspect-square`; skeletons (`ProductItemSkeleton`, `OrdersSkeleton`, `CartSkeleton`) keep layout
-  stable while data loads.
+  stable while data loads. Product thumbnails use a wrapper `div` with `aspect-square w-full` and
+  an inner `<img className="w-full h-full object-cover">` so the selected thumbnail border never
+  collapses to a dot during the first few milliseconds of image load (zero CLS for thumbnails).
 - **The API connection is warmed early.** `main.tsx` injects a `preconnect` for `VITE_API_URL` and
   `index.html` preconnects to `res.cloudinary.com`.
 - **Defensive data normalisation.** Every list that renders from a network payload
