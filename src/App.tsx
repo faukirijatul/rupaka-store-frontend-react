@@ -19,6 +19,8 @@ const About = lazy(() => import('./pages/user/About').then((mod) => ({ default: 
 const Cart = lazy(() => import('./pages/user/Cart').then((mod) => ({ default: mod.Cart })));
 const Login = lazy(() => import('./pages/Login').then((mod) => ({ default: mod.Login })));
 const Register = lazy(() => import('./pages/Register').then((mod) => ({ default: mod.Register })));
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword').then((mod) => ({ default: mod.ForgotPassword })));
+const ResetPassword = lazy(() => import('./pages/ResetPassword').then((mod) => ({ default: mod.ResetPassword })));
 const PlaceOrder = lazy(() => import('./pages/user/PlaceOrder').then((mod) => ({ default: mod.PlaceOrder })));
 const Orders = lazy(() => import('./pages/user/Orders').then((mod) => ({ default: mod.Orders })));
 const Success = lazy(() => import('./pages/user/Success').then((mod) => ({ default: mod.Success })));
@@ -72,6 +74,8 @@ export function App() {
               </AuthRoute>
             }
           />
+          <Route path="forgot-password" element={<ForgotPassword />} />
+          <Route path="reset-password" element={<ResetPassword />} />
           <Route path="place-order" element={<PlaceOrder />} />
           <Route path="orders" element={<Orders />} />
           <Route path="*" element={<NotFound />} />

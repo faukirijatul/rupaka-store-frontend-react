@@ -68,7 +68,7 @@ export function Login() {
       />
 
       <div className="w-full flex justify-start text-sm">
-        <Link to="#" className="text-gray-700 hover:text-gray-900 font-medium">
+        <Link to="/forgot-password" className="text-gray-700 hover:text-gray-900 font-medium">
           Forgot Password?
         </Link>
       </div>
