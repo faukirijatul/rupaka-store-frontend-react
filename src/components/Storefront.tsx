@@ -3,10 +3,10 @@ import { Provider } from 'react-redux';
 import { ToastContainer } from 'react-toastify';
 import type { ReactNode } from 'react';
 
-import { App } from '../App';
-import { ShopContextProvider } from '../context/ShopContextProvider';
-import { restoreLocalCart } from '../redux/slices/cartSlice';
-import type { AppStore } from '../redux/store';
+import { App } from '@/App';
+import { ShopContextProvider } from '@/context/ShopContextProvider';
+import { restoreLocalCart } from '@/redux/slices/cartSlice';
+import type { AppStore } from '@/redux/store';
 
 const RestoreCart = ({ store }: { store: AppStore }) => {
   useEffect(() => {

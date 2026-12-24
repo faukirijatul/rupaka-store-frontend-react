@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'url';
 import { defineConfig } from 'vitest/config';
 import { loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -13,6 +14,14 @@ export default defineConfig(({ mode }) => {
   const siteUrl = (env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, '');
 
   return {
+    resolve: {
+      alias: [
+        {
+          find: /^@\//,
+          replacement: fileURLToPath(new URL('./src', import.meta.url)) + '/',
+        },
+      ],
+    },
     plugins: [
       react(),
       {

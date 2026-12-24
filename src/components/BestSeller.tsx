@@ -5,8 +5,8 @@ import { useNavigate } from 'react-router-dom';
 import { Title } from './Title';
 import { ProductItem } from './ProductItem';
 import { ProductItemSkeleton } from './ProductItemSkeleton';
-import { moveToTop } from '../lib/moveToTop';
-import type { Product, ProductsResponse } from '../types';
+import { moveToTop } from '@/lib/moveToTop';
+import type { Product, ProductsResponse } from '@/types';
 
 export function BestSeller() {
   const [bestSeller, setBestSeller] = useState<Product[]>([]);

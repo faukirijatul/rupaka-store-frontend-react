@@ -2,8 +2,8 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 
-import { forgotPassword } from '../services/http/auth';
-import { getErrorMessage } from '../lib/apiError';
+import { forgotPassword } from '@/services/http/auth';
+import { getErrorMessage } from '@/lib/apiError';
 
 export function ForgotPassword() {
   const [email, setEmail] = useState('');

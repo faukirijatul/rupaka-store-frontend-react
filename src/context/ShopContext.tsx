@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 
-import type { CartItem } from '../types';
+import type { CartItem } from '@/types';
 
 export interface ShopContextValue {
   currency: string;

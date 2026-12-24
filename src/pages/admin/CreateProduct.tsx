@@ -3,10 +3,10 @@ import type { ChangeEvent, DragEvent, FormEvent } from 'react';
 import { FaTrash, FaImage } from 'react-icons/fa';
 import { useParams } from 'react-router-dom';
 
-import { Title } from '../../components/Title';
-import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { createProduct } from '../../redux/slices/productSlice';
-import type { ProductSize } from '../../types';
+import { Title } from '@/components/Title';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { createProduct } from '@/redux/slices/productSlice';
+import type { ProductSize } from '@/types';
 
 interface ProductFormData {
   name: string;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { SITE_URL, applySeo, canonicalUrl, truncate } from '../../src/lib/seo';
+import { SITE_URL, applySeo, canonicalUrl, truncate } from '@/lib/seo';
 
 const metaContent = (selector: string) => document.querySelector(selector)?.getAttribute('content') ?? null;
 

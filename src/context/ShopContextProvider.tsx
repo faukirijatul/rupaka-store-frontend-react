@@ -2,9 +2,9 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { toast } from 'react-toastify';
 
 import { ShopContext, type ShopContextValue } from './ShopContext';
-import { useAppDispatch, useAppSelector } from '../redux/hooks';
-import { bulkAddToCart, getCart } from '../redux/slices/cartSlice';
-import type { BulkCartItemInput, CartItem } from '../types';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { bulkAddToCart, getCart } from '@/redux/slices/cartSlice';
+import type { BulkCartItemInput, CartItem } from '@/types';
 
 const loadLocalCart = (): CartItem[] => {
   try {

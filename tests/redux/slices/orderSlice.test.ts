@@ -1,8 +1,8 @@
-import type { Order } from '../../../src/types';
+import type { Order } from '@/types';
 import { describe, expect, it, vi } from 'vitest';
-import { createOrder, getAllOrders, getOrderById, getUserOrders, updateOrderStatus, verifyPayment } from '../../../src/redux/slices/orderSlice';
-import orderReducer from '../../../src/redux/slices/orderSlice';
-import type { OrderState } from '../../../src/redux/slices/orderSlice';
+import { createOrder, getAllOrders, getOrderById, getUserOrders, updateOrderStatus, verifyPayment } from '@/redux/slices/orderSlice';
+import orderReducer from '@/redux/slices/orderSlice';
+import type { OrderState } from '@/redux/slices/orderSlice';
 import { toast } from 'react-toastify';
 
 vi.mock('react-toastify', () => ({

@@ -1,4 +1,4 @@
-import { useShopContext } from '../context/ShopContext';
+import { useShopContext } from '@/context/ShopContext';
 import { Title } from './Title';
 
 export function CartTotal() {

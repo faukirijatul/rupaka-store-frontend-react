@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { Logo } from '../../src/components/Logo';
+import { Logo } from '@/components/Logo';
 
 describe('Logo', () => {
   it('renders the Rupaka wordmark', () => {

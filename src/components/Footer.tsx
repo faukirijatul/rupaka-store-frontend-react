@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-import { moveToTop } from '../lib/moveToTop';
+import { moveToTop } from '@/lib/moveToTop';
 import { Logo } from './Logo';
 
 export function Footer() {

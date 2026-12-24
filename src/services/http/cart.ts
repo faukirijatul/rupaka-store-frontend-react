@@ -1,11 +1,11 @@
-import api from '../../lib/api';
+import api from '@/lib/api';
 import type {
   BulkCartItemInput,
   CartItemInput,
   CartResponse,
   RemoveFromCartPayload,
   UpdateCartItemPayload,
-} from '../../types';
+} from '@/types';
 
 export const addToCart = (data: CartItemInput) =>
   api.post<CartResponse>('/cart', { action: 'add', ...data }).then((res) => res.data);

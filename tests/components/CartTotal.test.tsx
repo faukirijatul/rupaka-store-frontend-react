@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { ShopContext, type ShopContextValue } from '../../src/context/ShopContext';
-import { CartTotal } from '../../src/components/CartTotal';
+import { ShopContext, type ShopContextValue } from '@/context/ShopContext';
+import { CartTotal } from '@/components/CartTotal';
 
 const buildContextValue = (overrides: Partial<ShopContextValue> = {}): ShopContextValue => ({
   currency: 'Rp',

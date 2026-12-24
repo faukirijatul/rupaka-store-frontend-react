@@ -1,6 +1,6 @@
-import type { AuthResponse, User } from '../../../src/types';
+import type { AuthResponse, User } from '@/types';
 import { describe, expect, it, vi } from 'vitest';
-import userReducer, { getUser, loginUser, logoutUser, registerUser, type UserState, updateUser } from '../../../src/redux/slices/userSlice';
+import userReducer, { getUser, loginUser, logoutUser, registerUser, type UserState, updateUser } from '@/redux/slices/userSlice';
 
 vi.mock('react-toastify', () => ({
   toast: { success: vi.fn(), error: vi.fn() },

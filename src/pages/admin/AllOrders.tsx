@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react';
 import { format } from 'date-fns';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
-import { Title } from '../../components/Title';
-import { OrdersSkeleton } from '../../components/OrdersSkeleton';
-import { useShopContext } from '../../context/ShopContext';
-import { moveToTop } from '../../lib/moveToTop';
-import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { getAllOrders, updateOrderStatus } from '../../redux/slices/orderSlice';
-import type { OrderStatus } from '../../types';
+import { Title } from '@/components/Title';
+import { OrdersSkeleton } from '@/components/OrdersSkeleton';
+import { useShopContext } from '@/context/ShopContext';
+import { moveToTop } from '@/lib/moveToTop';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { getAllOrders, updateOrderStatus } from '@/redux/slices/orderSlice';
+import type { OrderStatus } from '@/types';
 
 interface OrderFilterParams {
   page: number;

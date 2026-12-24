@@ -1,9 +1,9 @@
 import { Outlet } from 'react-router-dom';
 
-import { Navbar } from '../../../components/Navbar';
-import { SearchBar } from '../../../components/SearchBar';
-import { Footer } from '../../../components/Footer';
-import { SeoManager } from '../../../components/SeoManager';
+import { Navbar } from '@/components/Navbar';
+import { SearchBar } from '@/components/SearchBar';
+import { Footer } from '@/components/Footer';
+import { SeoManager } from '@/components/SeoManager';
 
 export function Layout() {
   return (

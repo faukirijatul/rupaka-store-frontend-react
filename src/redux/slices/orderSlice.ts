@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { toast } from 'react-toastify';
 
-import { getErrorMessage } from '../../lib/apiError';
+import { getErrorMessage } from '@/lib/apiError';
 import {
   createOrder as createOrderService,
   createOrderStripe as createOrderStripeService,
@@ -10,7 +10,7 @@ import {
   getUserOrders as getUserOrdersService,
   updateOrderStatus as updateOrderStatusService,
   verifyPayment as verifyPaymentService,
-} from '../../services/http/order';
+} from '@/services/http/order';
 import type {
   CreateOrderPayload,
   Order,
@@ -20,7 +20,7 @@ import type {
   OrderStatus,
   StripeOrderResponse,
   VerifyPaymentPayload,
-} from '../../types';
+} from '@/types';
 
 export interface OrderState {
   orders: Order[];

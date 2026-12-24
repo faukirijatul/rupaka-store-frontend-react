@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { CiUser } from 'react-icons/ci';
 
-import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { logoutUser } from '../../redux/slices/userSlice';
-import { Logo } from '../Logo';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { logoutUser } from '@/redux/slices/userSlice';
+import { Logo } from '@/components/Logo';
 
 export function AdminNavbar() {
   const dispatch = useAppDispatch();

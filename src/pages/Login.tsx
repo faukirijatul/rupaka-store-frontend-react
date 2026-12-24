@@ -2,9 +2,9 @@ import { useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
-import { useAppDispatch, useAppSelector } from '../redux/hooks';
-import { loginUser } from '../redux/slices/userSlice';
-import type { LoginPayload } from '../types';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { loginUser } from '@/redux/slices/userSlice';
+import type { LoginPayload } from '@/types';
 
 export function Login() {
   const dispatch = useAppDispatch();

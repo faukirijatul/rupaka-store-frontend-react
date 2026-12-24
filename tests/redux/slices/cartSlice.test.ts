@@ -1,4 +1,4 @@
-import type { CartItem, Product } from '../../../src/types';
+import type { CartItem, Product } from '@/types';
 import { describe, expect, it } from 'vitest';
 import cartReducer, {
   addToCart,
@@ -12,9 +12,9 @@ import cartReducer, {
   updateCartItem,
   updateLocalCart,
   type CartState,
-} from '../../../src/redux/slices/cartSlice';
-import { logoutUser } from '../../../src/redux/slices/userSlice';
-import { createStore } from '../../../src/redux/store';
+} from '@/redux/slices/cartSlice';
+import { logoutUser } from '@/redux/slices/userSlice';
+import { createStore } from '@/redux/store';
 
 const buildProduct = (overrides: Partial<Product> = {}): Product => ({
   _id: 'p1',
