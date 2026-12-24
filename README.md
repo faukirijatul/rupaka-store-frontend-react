@@ -53,8 +53,11 @@ Related: [Backend repository](https://github.com/faukirijatul/ecommerce-backend-
   sessions (no tokens in JS), and role-aware redirects.
 - **Guest cart** - visitors can add items before signing in; the cart is persisted in `localStorage`
   and merged into the server cart immediately after login.
-- **Checkout** - delivery form with native validation, order summary, COD and Stripe flows, and a
-  `/success` page that verifies the Stripe payment and shows a verified/failed state.
+- **Form validation** - all 7 forms use **react-hook-form** + **zodResolver** with centralized Zod schemas
+  in `src/schemas/`. Validation errors appear under each input with `border-red-500`.
+
+- **Checkout** - delivery form with react-hook-form + zod validation, order summary, COD and Stripe flows,
+  and a `/success` page that verifies the Stripe payment and shows a verified/failed state.
 - **Order history** - customer timeline of orders with status colours, shipping details, totals and
   per-item links back to the product page.
 - **Admin console** - protected `/admin` layout with sidebar navigation, order table with status
@@ -83,15 +86,18 @@ Related: [Backend repository](https://github.com/faukirijatul/ecommerce-backend-
 | `react-redux`         | ^9.2.0  | Typed `useSelector` / `useDispatch` bindings           |
 | `axios`               | ^1.8.4  | HTTP client with `withCredentials` for cookie auth     |
 | `react-toastify`      | ^11.0.5 | Success/error notifications                            |
-| `react-icons`         | ^5.5.0  | Icon set used across the UI                            |
-| `date-fns`            | ^4.1.0  | Order date formatting (`dd MMM yyyy, HH:mm`)           |
+| `react-icons`          | ^5.5.0  | Icon set used across the UI                            |
+| `date-fns`             | ^4.1.0  | Order date formatting (`dd MMM yyyy, HH:mm`)           |
+| `react-hook-form`      | ^7.94.0 | Form state management for all forms                    |
+| `zod`                  | ^4.6.7  | Schema validation for all forms                       |
+| `@hookform/resolvers`  | ^7.0.26 | Connects Zod schemas to react-hook-form                |
 
 ### Development dependencies
 
 | Package                                              | Version                    | Purpose                                                              |
 | ---------------------------------------------------- | -------------------------- | -------------------------------------------------------------------- |
 | `vite` / `@vitejs/plugin-react`                      | ^6.2.0 / ^4.3.4            | Dev server and production build                                      |
-| `typescript`                                         | ^5.6.3                     | Type checking (`npm run typecheck`, `build`)                         |
+| `typescript`                                         | ^5.6.3                     | Type checking (`pnpm run typecheck`, `build`)                         |
 | `tailwindcss` / `postcss` / `autoprefixer`           | ^3.4.17                    | Utility-first styling pipeline                                       |
 | `eslint` + plugins                                   | ^9.21.0                    | Linting (`eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`) |
 | `vitest` / `@vitest/coverage-v8`                     | ^3.0.8                     | Test runner and coverage provider                                    |
@@ -177,9 +183,23 @@ ecommerce-frontend-react/
 │   │   ├── ShopContext.tsx         # Context + useShopContext hook
 │   │   └── ShopContextProvider.tsx# Provider, cart sync on login, getAmount()
 │   ├── lib/
+│   │   ├── api.ts                  # Shared Axios instance (baseURL `/api/v1`, withCredentials)
 │   │   ├── apiError.ts             # getErrorMessage(error, fallback)
+│   │   ├── cloudinary.ts           # Cloudinary delivery-transform URL builder
 │   │   ├── moveToTop.ts            # Smooth scroll to top
-│   │   └── routeProtector.tsx      # AdminRoute, AuthRoute
+│   │   ├── productSeo.ts           # Product JSON-LD + BreadcrumbList builders
+│   │   ├── routeProtector.tsx      # AdminRoute, AuthRoute
+│   │   ├── seo.ts                  # applySeo() DOM writer
+│   │   └── seoContent.ts           # Static route metadata registry
+│   ├── schemas/                    # Zod form schemas (imported via @/schemas)
+│   │   ├── login.ts, register.ts, forgotPassword.ts, resetPassword.ts
+│   │   ├── profile.ts, placeOrder.ts, createProduct.ts
+│   │   └── index.ts                # re-exports every schema
+│   ├── services/http/              # Typed API call modules used by pages and slices
+│   │   ├── auth.ts                 # register, login, getUser, logout, updateUserProfile, forgot/resetPassword
+│   │   ├── cart.ts                 # cart CRUD
+│   │   ├── order.ts                # order create/verify/list/update
+│   │   └── product.ts              # product CRUD + listing
 │   ├── redux/
 │   │   ├── store.ts                # configureStore + RootState/AppDispatch
 │   │   ├── hooks.ts                # useAppDispatch, useAppSelector
@@ -189,7 +209,7 @@ ecommerce-frontend-react/
 │   │       ├── cartSlice.ts
 │   │       └── orderSlice.ts
 │   └── pages/
-│       ├── Login.tsx, Register.tsx
+│       ├── Login.tsx, Register.tsx, ForgotPassword.tsx, ResetPassword.tsx
 │       ├── user/
 │       │   ├── Home.tsx, Collection.tsx, Product.tsx, Cart.tsx, PlaceOrder.tsx
 │       │   ├── Orders.tsx, Success.tsx, Profile.tsx
@@ -198,6 +218,7 @@ ecommerce-frontend-react/
 │       └── admin/
 │           ├── AllOrders.tsx, AllProducts.tsx, CreateProduct.tsx
 │           └── layout/AdminLayout.tsx
+├── tests/                          # Vitest suites (components, lib, pages, redux, ssr)
 ├── docs/                           # Architecture, component catalogue, testing guide
 ├── public/                         # Static, cacheable assets
 │   ├── favicon.svg, apple-touch-icon.png
@@ -223,7 +244,7 @@ ecommerce-frontend-react/
 
 ### Prerequisites
 
-- **Node.js 20, 22 or 24** and npm (the suite is verified on Node 24; Node 26's experimental
+- **Node.js 20, 22 or 24** and pnpm (the suite is verified on Node 24; Node 26's experimental
   `localStorage` global shadows the jsdom implementation used by the cart tests).
 - A running instance of the
   [backend API](https://github.com/faukirijatul/ecommerce-backend-express) (default
@@ -233,7 +254,7 @@ ecommerce-frontend-react/
 
 ```bash
 # in the repository root
-npm install
+pnpm install
 ```
 
 ### Configuration
@@ -246,7 +267,7 @@ cp .env.example .env
 ### Development
 
 ```bash
-npm run dev
+pnpm run dev
 # VITE ready - http://localhost:5173
 ```
 
@@ -256,8 +277,8 @@ Because authentication relies on cookies, the API must allow the frontend origin
 ### Production build
 
 ```bash
-npm run build     # client bundle → dist/, product SSR bundle → dist-ssr/
-npm run preview   # serve dist/ locally
+pnpm run build     # client bundle → dist/, product SSR bundle → dist-ssr/
+pnpm run preview   # serve dist/ locally
 ```
 
 ## Environment variables
@@ -285,19 +306,23 @@ VITE_SITE_URL=http://localhost:5173
 
 | Script                  | Command                                                      | Description                                         |
 | ----------------------- | ------------------------------------------------------------ | --------------------------------------------------- |
-| `npm run dev`           | `vite`                                                       | Start the dev server with HMR on port `5173`.       |
-| `npm run build`         | `tsc -p tsconfig.json && vite build && vite build --ssr ...` | Type-check and emit client and product SSR bundles. |
-| `npm run preview`       | `vite preview`                                               | Serve the built bundle locally.                     |
-| `npm run typecheck`     | `tsc -p tsconfig.json --noEmit`                              | Type-check without emitting.                        |
-| `npm run lint`          | `eslint .`                                                   | Lint the repository (flat config, ignores `dist`).  |
-| `npm test`              | `vitest run`                                                 | Run the test suite once.                            |
-| `npm run test:watch`    | `vitest`                                                     | Watch mode.                                         |
-| `npm run test:coverage` | `vitest run --coverage`                                      | Run with the V8 coverage provider.                  |
+| `pnpm dev`              | `vite`                                                       | Start the dev server with HMR on port `5173`.       |
+| `pnpm build`            | `pnpm lint && pnpm typecheck && vite build && vite build --ssr ...` | Lint, type-check, emit client and product SSR bundles. |
+| `pnpm preview`          | `vite preview`                                               | Serve the built bundle locally.                     |
+| `pnpm typecheck`        | `tsc -p tsconfig.json --noEmit`                              | Type-check without emitting.                        |
+| `pnpm lint`             | `eslint . --max-warnings 0`                                  | Lint the repository (flat config, ignores `dist`).  |
+| `pnpm lint:fix`         | `eslint . --fix`                                             | Lint and auto-fix.                                  |
+| `pnpm format`           | `prettier --check src/`                                      | Check formatting.                                   |
+| `pnpm format:fix`       | `prettier --write src/`                                      | Apply formatting.                                   |
+| `pnpm test`             | `vitest run`                                                 | Run the test suite once.                            |
+| `pnpm test:watch`       | `vitest`                                                     | Watch mode.                                         |
+| `pnpm test:coverage`    | `vitest run --coverage`                                      | Run with the V8 coverage provider.                  |
+| `pnpm test:ssr`         | `node --test tests/ssr.test.js`                              | SSR, metadata, sitemap and failure responses.      |
 
 Recommended gate before a pull request:
 
 ```bash
-npm run typecheck && npm run lint && npm test
+pnpm typecheck && pnpm lint && pnpm test
 ```
 
 ---
@@ -316,6 +341,8 @@ npm run typecheck && npm run lint && npm test
 | `/profile`                 | `Profile`          | -            | Renders a login prompt when signed out                          |
 | `/login`                   | `Login`            | `AuthRoute`  | Redirects signed-in users away                                  |
 | `/register`                | `Register`         | `AuthRoute`  | Password confirmation check                                     |
+| `/forgot-password`         | `ForgotPassword`   | -            | Requests a reset link via email                                 |
+| `/reset-password`          | `ResetPassword`    | -            | Consumes `?token=` and sets a new password                      |
 | `/about`, `/contact`       | `About`, `Contact` | -            | Static content                                                  |
 | `*`                        | `NotFound`         | -            | Fallback inside both layouts                                    |
 | `/admin`                   | `AdminLayout`      | `AdminRoute` | Admin shell                                                     |
@@ -592,30 +619,42 @@ Measured on a local production build with Lighthouse 13 (mobile emulation, headl
 | Runner    | Vitest 3 (`environment: "jsdom"`, explicit imports from `vitest`)                                                      |
 | Utilities | `@testing-library/react`, `@testing-library/jest-dom`, `user-event`                                                    |
 | Setup     | `src/setupTests.ts` registers jest-dom matchers and cleans the DOM + `localStorage` after each test                    |
-| Location  | Co-located: `src/**/*.test.{ts,tsx}`                                                                                   |
-| Config    | `vite.config.ts` → `test: { environment: "jsdom", setupFiles: ["./src/setupTests.ts"], css: false, clearMocks: true }` |
+| Location  | `tests/` — controllers, services, middleware, utils, cors, helpers, setupEnv |
+| Config    | `vite.config.ts` → Vitest config (`test: { environment: "jsdom", setupFiles: ["./src/setupTests.ts"], css: false, clearMocks: true }`, includes `tests/**/*.{test,spec}.{ts,tsx}` ) |
 
 Overall coverage is low because most pages are untested;
-the covered modules (cart slice, error helper, `Title`, `CartTotal`, guards, SEO helpers, Cloudinary
-helper, `LatestCollection` states) are at 75–100%. See [`docs/TESTING.md#coverage`](docs/TESTING.md#coverage).
+the covered modules (cart slice, error helper, `Title`, `CartTotal`, guards, SEO helpers,
+Cloudinary helper, `LatestCollection` states) are at 75–100%. New suites added:
+- `tests/pages/ForgotPassword.test.tsx`, `ResetPassword.test.tsx`
+- `tests/redux/slices/{cart,order,product,user}Slice.test.ts`
+- `tests/services/user.services.forgot/reset.test.ts`
+- `tests/cors.test.ts`, `tests/ssr.test.js`
+
+See [`docs/TESTING.md`](docs/TESTING.md) for patterns and templates.
 
 ```bash
-npm test               # run once
-npm run build && npm run test:ssr  # SSR, metadata, sitemap and failure responses
-npm run test:watch     # watch mode
-npm run test:coverage  # coverage table
+pnpm test               # run once
+pnpm run build && pnpm run test:ssr  # SSR, metadata, sitemap and failure responses
+pnpm run test:watch     # watch mode
+pnpm run test:coverage  # coverage table
 ```
 
 | Suite                                      | Covers                                                                                                             |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| `src/lib/apiError.test.ts`                 | API message preference, Axios fallback, plain `Error`, unknown values                                              |
-| `src/components/Title.test.tsx`            | Both text parts render, merged heading `textContent`                                                               |
-| `src/components/CartTotal.test.tsx`        | Subtotal/shipping/total maths, zero-cart default, currency prefix                                                  |
-| `src/redux/slices/cartSlice.test.ts`       | Local reducers, `localStorage` persistence, thunk lifecycle, cart clearing on logout/order                         |
-| `src/lib/routeProtector.test.tsx`          | `AdminRoute` / `AuthRoute` loading, redirects and children rendering                                               |
-| `src/components/LatestCollection.test.tsx` | Missing `products` payload, failed request and populated grid - the regression guard for the `undefined.map` crash |
-| `src/lib/seo.test.ts`                      | Canonical URL building, truncation, meta/OG/robots updates, JSON-LD insert and removal                             |
-| `src/lib/cloudinary.test.ts`               | Delivery-transformation rewriting and pass-through for non-Cloudinary URLs                                         |
+| `tests/lib/apiError.test.ts`               | API message preference, Axios fallback, plain `Error`, unknown values                                              |
+| `tests/components/Title.test.tsx`          | Both text parts render, merged heading `textContent`                                                               |
+| `tests/components/CartTotal.test.tsx`      | Subtotal/shipping/total maths, zero-cart default, currency prefix                                                  |
+| `tests/components/Logo.test.tsx`           | Renders brand mark + wordmark (header and footer)                                                                  |
+| `tests/components/LatestCollection.test.tsx`| Missing `products` payload, failed request and populated grid - regression guard for `undefined.map` crash      |
+| `tests/redux/slices/cartSlice.test.ts`     | Local reducers, `localStorage` persistence, thunk lifecycle, cart clearing on logout/order                         |
+| `tests/redux/slices/orderSlice.test.ts`    | Order state reducers and thunk lifecycle                                                                           |
+| `tests/redux/slices/productSlice.test.ts`  | Product catalog state reducers and thunk lifecycle                                                                 |
+| `tests/redux/slices/userSlice.test.ts`     | Session + profile request lifecycle                                                                                |
+| `tests/lib/routeProtector.test.tsx`        | `AdminRoute` / `AuthRoute` loading, redirects and children rendering                                               |
+| `tests/lib/seo.test.ts`                    | Canonical URL building, truncation, meta/OG/robots updates, JSON-LD insert and removal                             |
+| `tests/lib/cloudinary.test.ts`             | Delivery-transformation rewriting and pass-through for non-Cloudinary URLs                                         |
+| `tests/pages/ForgotPassword.test.tsx`      | Submit error/success flow, missing token guard                                                                     |
+| `tests/pages/ResetPassword.test.tsx`       | Token guard, password + confirm password validation                                                                |
 
 See [`docs/TESTING.md`](docs/TESTING.md) for patterns and templates.
 
@@ -624,8 +663,8 @@ See [`docs/TESTING.md`](docs/TESTING.md) for patterns and templates.
 ## Build and deployment
 
 ```bash
-npm run build      # build client and server bundles
-npm run preview    # preview the static SPA (does not run Vercel functions)
+pnpm run build      # build client and server bundles
+pnpm run preview    # preview the static SPA (does not run Vercel functions)
 ```
 
 `vercel.json` routes product pages and sitemap requests to Node functions, serves route-specific
@@ -633,7 +672,7 @@ metadata for static pages, falls back to the SPA elsewhere, and sends noindex he
 pages. Product HTML is public and anonymous; session and local-cart state are restored after hydration.
 SSR product responses are cached for 60 seconds at the CDN, with up to 300 seconds of stale content;
 the sitemap uses 300 and 600 seconds respectively. Missing products return 404; API failures return
-503 without caching. `npm run dev` and `npm run preview` do not execute the Vercel functions.
+503 without caching. `pnpm run dev` and `pnpm run preview` do not execute the Vercel functions.
 
 Deployment checklist:
 
@@ -671,7 +710,7 @@ Deployment checklist:
 - **No global Axios interceptor.** A `403` from an expired session surfaces as a toast rather than an
   automatic redirect to `/login`.
 - **ESLint config targets `**/*.{js,jsx}` only**, so `.ts`/`.tsx` files are effectively unlinted;
-  `npm run typecheck` is the main static gate for TypeScript sources.
+  `pnpm run typecheck` is the main static gate for TypeScript sources.
 
 ---
 
