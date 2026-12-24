@@ -27,13 +27,13 @@ export function Contact() {
             </p>
             <p>
               <span className="font-semibold">Phone:</span>{' '}
-              <a href="https://wa.me/6287845352397" target="_blank" rel="noopener noreferrer">
-                +6287845352397
+              <a href="https://wa.me/6281818913201" target="_blank" rel="noopener noreferrer">
+                +6281818913201
               </a>
             </p>
             <p>
               <span className="font-semibold">Email:</span>{' '}
-              <a href="mailto:faukiofficial@gmail.com">faukiofficial@gmail.com</a>
+              <a href="mailto:faukirijatul42@gmail.com">faukirijatul42@gmail.com</a>
             </p>
             <p>
               <span className="font-semibold">Opening Hours:</span> Monday to Friday: 9:00 AM to 6:00 PM
@@ -47,7 +47,7 @@ export function Contact() {
             together!
           </p>
           <button className="border border-gray-400 py-1.5 px-3.5 w-fit">
-            <a href="mailto:faukiofficial@gmail.com">Email Us</a>
+            <a href="mailto:faukirijatul42@gmail.com">Email Us</a>
           </button>
         </div>
       </div>

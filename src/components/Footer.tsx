@@ -47,12 +47,12 @@ export function Footer() {
           <p className="font-medium text-xl mb-5">GET IN TOUCH</p>
           <ul className="flex flex-col gap-1 text-gray-600">
             <li>
-              <a href="https://wa.me/6287845352397" target="_blank" rel="noopener noreferrer">
-                +6287845352397
+              <a href="https://wa.me/6281818913201" target="_blank" rel="noopener noreferrer">
+                +6281818913201
               </a>
             </li>
             <li>
-              <a href="mailto:faukiofficial@gmail.com">faukiofficial@gmail.com</a>
+              <a href="mailto:faukirijatul42@gmail.com">faukirijatul42@gmail.com</a>
             </li>
           </ul>
         </div>

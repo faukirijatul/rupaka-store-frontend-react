@@ -65,7 +65,7 @@ Static footer with three columns and a copyright bar:
 | -------------- | ----------------------------------------------------------------------------- |
 | Brand          | `<Logo />` (mark + wordmark, `h-8 w-8` / `text-2xl`) + short shop description |
 | `COMPANY`      | Home, Collection, About, Contact                                              |
-| `GET IN TOUCH` | WhatsApp link (`+6287845352397`) and `mailto:faukiofficial@gmail.com`         |
+| `GET IN TOUCH` | WhatsApp link (`+6281818913201`) and `mailto:faukirijatul42@gmail.com`        |
 
 Every internal link calls `moveToTop()` before navigating, and the bar renders
 `© {currentYear}. Rupaka - All rights reserved`.
