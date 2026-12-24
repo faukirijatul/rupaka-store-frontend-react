@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
-import type { ChangeEvent, FormEvent } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'react-toastify';
 
 import { Title } from '@/components/Title';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { getUser, updateUser } from '@/redux/slices/userSlice';
+import { updateUserSchema } from '@/schemas';
 import type { UpdateUserPayload } from '@/types';
+
+type ProfileFormValues = { name: string; email: string; password?: string };
 
 export function Profile() {
   const dispatch = useAppDispatch();
@@ -14,11 +18,6 @@ export function Profile() {
   );
 
   const [isEditing, setIsEditing] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    password: '',
-  });
 
   useEffect(() => {
     if (isAuthenticated && !user) {
@@ -26,34 +25,38 @@ export function Profile() {
     }
   }, [dispatch, isAuthenticated, user]);
 
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<ProfileFormValues>({
+    resolver: zodResolver(updateUserSchema),
+    defaultValues: {
+      name: '',
+      email: '',
+      password: '',
+    },
+  });
+
   useEffect(() => {
     if (user) {
-      setFormData({
+      reset({
         name: user.name || '',
         email: user.email || '',
         password: '',
       });
     }
-  }, [user]);
+  }, [user, reset]);
 
-  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
+  const onSubmit = async (data: ProfileFormValues) => {
     if (!user) return;
 
     const updateData: UpdateUserPayload = {};
 
-    if (formData.name !== user.name) updateData.name = formData.name;
-    if (formData.email !== user.email) updateData.email = formData.email;
-    if (formData.password) updateData.password = formData.password;
+    if (data.name !== user.name) updateData.name = data.name;
+    if (data.email !== user.email) updateData.email = data.email;
+    if (data.password) updateData.password = data.password;
 
     if (Object.keys(updateData).length === 0) {
       toast.info('No changes to update');
@@ -64,7 +67,7 @@ export function Profile() {
       .unwrap()
       .then(() => {
         setIsEditing(false);
-        setFormData((prev) => ({ ...prev, password: '' }));
+        reset({ name: data.name, email: data.email, password: '' });
       })
       .catch((error) => {
         console.log('Update error:', error);
@@ -99,20 +102,21 @@ export function Profile() {
       </div>
 
       <div className="max-w-2xl mx-auto bg-white p-6 rounded-lg border">
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           <div className="space-y-6">
             {/* Name */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
               {isEditing ? (
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                  className="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-gray-700"
-                  required
-                />
+                <>
+                  <input
+                    type="text"
+                    {...register('name')}
+                    className={`w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-gray-700 ${errors.name ? 'border-red-500' : ''}`}
+                    required
+                  />
+                  {errors.name && <p className="text-sm text-red-600">{errors.name.message}</p>}
+                </>
               ) : (
                 <p className="text-gray-900">{user.name}</p>
               )}
@@ -122,14 +126,15 @@ export function Profile() {
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
               {isEditing ? (
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  className="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-gray-700"
-                  required
-                />
+                <>
+                  <input
+                    type="email"
+                    {...register('email')}
+                    className={`w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-gray-700 ${errors.email ? 'border-red-500' : ''}`}
+                    required
+                  />
+                  {errors.email && <p className="text-sm text-red-600">{errors.email.message}</p>}
+                </>
               ) : (
                 <p className="text-gray-900">{user.email}</p>
               )}
@@ -141,12 +146,11 @@ export function Profile() {
                 <label className="block text-sm font-medium text-gray-700 mb-1">New Password (optional)</label>
                 <input
                   type="password"
-                  name="password"
-                  value={formData.password}
-                  onChange={handleInputChange}
-                  className="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-gray-700"
+                  {...register('password')}
+                  className={`w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-gray-700 ${errors.password ? 'border-red-500' : ''}`}
                   placeholder="Enter new password"
                 />
+                {errors.password && <p className="text-sm text-red-600">{errors.password.message}</p>}
               </div>
             )}
 
@@ -177,9 +181,9 @@ export function Profile() {
                       type="button"
                       onClick={() => {
                         setIsEditing(false);
-                        setFormData({
-                          name: user.name,
-                          email: user.email,
+                        reset({
+                          name: user.name || '',
+                          email: user.email || '',
                           password: '',
                         });
                       }}

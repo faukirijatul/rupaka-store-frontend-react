@@ -1,10 +1,11 @@
-import { useState } from 'react';
-import type { ChangeEvent, FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { toast } from 'react-toastify';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 
+import { toast } from 'react-toastify';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { registerUser } from '@/redux/slices/userSlice';
+import { registerSchema } from '@/schemas';
 import type { RegisterPayload } from '@/types';
 
 export function Register() {
@@ -12,42 +13,30 @@ export function Register() {
   const { registerLoading } = useAppSelector((state) => state.user);
   const navigate = useNavigate();
 
-  const [formData, setFormData] = useState<RegisterPayload>({
-    name: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<RegisterPayload>({
+    resolver: zodResolver(registerSchema),
   });
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    if (formData.password !== formData.confirmPassword) {
+  const onSubmit = async (data: RegisterPayload) => {
+    if (data.password !== data.confirmPassword) {
       toast.error('Password and Confirm Password not match');
       return;
     }
 
-    const result = await dispatch(registerUser(formData)).unwrap();
+    const result = await dispatch(registerUser(data)).unwrap();
 
     if (result.success) {
       navigate('/login', { replace: true });
     }
-    // Reset form data after successful registration
-    setFormData({
-      name: '',
-      email: '',
-      password: '',
-      confirmPassword: '',
-    });
   };
 
   return (
     <form
-      onSubmit={handleSubmit}
+      onSubmit={handleSubmit(onSubmit)}
       className="flex flex-col items-center w-[90%] sm:w-96 m-auto mt-14 gap-4 text-gray-800 min-h-[52vh]"
     >
       <div className="inline-flex items-center gap-3 mb-2 mt-10">
@@ -58,37 +47,36 @@ export function Register() {
       <input
         type="text"
         placeholder="Name"
-        name="name"
-        className="border border-gray-400 rounded py-1.5 px-3.5 w-full"
-        onChange={handleChange}
-        required
+        {...register('name')}
+        className={`border border-gray-400 rounded py-1.5 px-3.5 w-full ${errors.name ? 'border-red-500' : ''}`}
       />
+      {errors.name && <p className="w-full text-left text-xs text-red-600">{errors.name.message}</p>}
+
       <input
         type="email"
         placeholder="Email"
-        name="email"
-        className="border border-gray-400 rounded py-1.5 px-3.5 w-full"
-        onChange={handleChange}
-        required
+        {...register('email')}
+        className={`border border-gray-400 rounded py-1.5 px-3.5 w-full ${errors.email ? 'border-red-500' : ''}`}
       />
+      {errors.email && <p className="w-full text-left text-xs text-red-600">{errors.email.message}</p>}
+
       <input
         type="password"
         placeholder="Password"
-        name="password"
-        className="border border-gray-400 rounded py-1.5 px-3.5 w-full"
-        onChange={handleChange}
-        required
+        {...register('password', { validate: (value) => value.length >= 6 ? true : 'Password must be at least 6 characters' })}
+        className={`border border-gray-400 rounded py-1.5 px-3.5 w-full ${errors.password ? 'border-red-500' : ''}`}
       />
+      {errors.password && <p className="w-full text-left text-xs text-red-600">{errors.password.message}</p>}
+
       <input
         type="password"
         placeholder="Confirm Password"
-        name="confirmPassword"
-        className="border border-gray-400 rounded py-1.5 px-3.5 w-full"
-        onChange={handleChange}
-        required
+        {...register('confirmPassword')}
+        className={`border border-gray-400 rounded py-1.5 px-3.5 w-full ${errors.confirmPassword ? 'border-red-500' : ''}`}
       />
+      {errors.confirmPassword && <p className="w-full text-left text-xs text-red-600">{errors.confirmPassword.message}</p>}
 
-      <button className="bg-gray-700 active:bg-gray-900 text-white py-2 px-4 w-full">
+      <button className="bg-gray-700 active:bg-gray-900 text-white py-2 px-4 w-full disabled:opacity-70" disabled={registerLoading}>
         {registerLoading ? 'Loading...' : 'Register'}
       </button>
 
