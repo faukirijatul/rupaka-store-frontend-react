@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import type { ChangeEvent, FormEvent } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate } from 'react-router-dom';
 
 import { Title } from '@/components/Title';
@@ -8,6 +9,7 @@ import { useShopContext } from '@/context/ShopContext';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { createOrder, createOrderStripe } from '@/redux/slices/orderSlice';
 import { getCart } from '@/redux/slices/cartSlice';
+import { deliverySchema } from '@/schemas';
 import type { CreateOrderPayload, DeliveryData, PaymentMethod, CartItem } from '@/types';
 
 export function PlaceOrder() {
@@ -17,29 +19,29 @@ export function PlaceOrder() {
   const { createOrderLoading } = useAppSelector((state) => state.order);
   const { cartData, deliveryFee, getAmount } = useShopContext();
   const [method, setMethod] = useState<PaymentMethod>('online');
-  const [deliveryData, setDeliveryData] = useState<DeliveryData>({
-    fullName: '',
-    email: '',
-    street: '',
-    city: '',
-    state: '',
-    zipCode: '',
-    country: '',
-    phone: '',
-  });
-
   const [isGettingCart, setIsGettingCart] = useState(false);
 
   const amount = getAmount() || 0;
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setDeliveryData((prev) => ({ ...prev, [name]: value }));
-  };
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<DeliveryData>({
+    resolver: zodResolver(deliverySchema),
+    defaultValues: {
+      fullName: '',
+      email: '',
+      street: '',
+      city: '',
+      state: '',
+      zipCode: '',
+      country: '',
+      phone: '',
+    },
+  });
 
-  const handlePlaceOrder = async (e: FormEvent) => {
-    e.preventDefault();
-
+  const onSubmit = async (data: DeliveryData) => {
     // Fetch the latest cart from the server before creating the order so
     // that the total (and product data) reflect the most recent prices.
     setIsGettingCart(true);
@@ -63,7 +65,7 @@ export function PlaceOrder() {
       amount: freshAmountValue,
       deliveryFee,
       totalAmount: freshAmountValue + deliveryFee,
-      deliveryData,
+      deliveryData: data,
       paymentMethod: method,
     };
 
@@ -78,7 +80,7 @@ export function PlaceOrder() {
   };
 
   return (
-    <form className="flex flex-col sm:flex-row justify-between gap-4 pt-5 sm:pt-14 min-h-[80vh] border-t">
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col sm:flex-row justify-between gap-4 pt-5 sm:pt-14 min-h-[80vh] border-t">
       {/* Left */}
       <div className="flex flex-col gap-4 w-full sm:max-w-[480px]">
         <div className="text-xl sm:text-2xl my-3">
@@ -88,78 +90,70 @@ export function PlaceOrder() {
         <input
           type="text"
           placeholder="Full Name"
-          name="fullName"
-          value={deliveryData.fullName}
-          className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
-          onChange={handleChange}
+          {...register('fullName')}
+          className={`border border-gray-300 rounded py-1.5 px-3.5 w-full ${errors.fullName ? 'border-red-500' : ''}`}
           required
         />
+        {errors.fullName && <p className="w-full text-left text-xs text-red-600">{errors.fullName.message}</p>}
         <input
           type="email"
           placeholder="Email Address"
-          name="email"
-          value={deliveryData.email}
-          className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
-          onChange={handleChange}
+          {...register('email')}
+          className={`border border-gray-300 rounded py-1.5 px-3.5 w-full ${errors.email ? 'border-red-500' : ''}`}
           required
         />
+        {errors.email && <p className="w-full text-left text-xs text-red-600">{errors.email.message}</p>}
         <input
           type="text"
           placeholder="Street"
-          name="street"
-          value={deliveryData.street}
-          className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
-          onChange={handleChange}
+          {...register('street')}
+          className={`border border-gray-300 rounded py-1.5 px-3.5 w-full ${errors.street ? 'border-red-500' : ''}`}
           required
         />
+        {errors.street && <p className="w-full text-left text-xs text-red-600">{errors.street.message}</p>}
         <div className="flex gap-3">
           <input
             type="text"
             placeholder="City"
-            name="city"
-            value={deliveryData.city}
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
-            onChange={handleChange}
+            {...register('city')}
+            className={`border border-gray-300 rounded py-1.5 px-3.5 w-full ${errors.city ? 'border-red-500' : ''}`}
             required
           />
+          {errors.city && <p className="w-full text-xs text-red-600">{errors.city.message}</p>}
           <input
             type="text"
             placeholder="State"
-            name="state"
-            value={deliveryData.state}
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
-            onChange={handleChange}
+            {...register('state')}
+            className={`border border-gray-300 rounded py-1.5 px-3.5 w-full ${errors.state ? 'border-red-500' : ''}`}
             required
           />
+          {errors.state && <p className="w-full text-xs text-red-600">{errors.state.message}</p>}
         </div>
         <div className="flex gap-3">
           <input
             type="number"
             placeholder="Zip Code"
-            name="zipCode"
-            value={deliveryData.zipCode}
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full no-spinner"
-            onChange={handleChange}
+            {...register('zipCode')}
+            className={`border border-gray-300 rounded py-1.5 px-3.5 w-full no-spinner ${errors.zipCode ? 'border-red-500' : ''}`}
           />
+          {errors.zipCode && <p className="w-full text-xs text-red-600">{errors.zipCode.message}</p>}
           <input
             type="text"
             placeholder="Country"
-            name="country"
-            value={deliveryData.country}
-            className="border border-gray-300 rounded py-1.5 px-3.5 w-full"
-            onChange={handleChange}
+            {...register('country')}
+            className={`border border-gray-300 rounded py-1.5 px-3.5 w-full ${errors.country ? 'border-red-500' : ''}`}
             required
           />
+          {errors.country && <p className="w-full text-xs text-red-600">{errors.country.message}</p>}
         </div>
         <input
           type="text"
           placeholder="Phone Number: +62..."
-          name="phone"
-          value={deliveryData.phone}
-          className="border border-gray-300 rounded py-1.5 px-3.5 w-full no-spinner"
-          onChange={handleChange}
+          {...register('phone')}
+          className={`border border-gray-300 rounded py-1.5 px-3.5 w-full no-spinner ${errors.phone ? 'border-red-500' : ''}`}
           required
         />
+        {errors.phone && <p className="w-full text-xs text-red-600">{errors.phone.message}</p>}
       </div>
 
       {/* Right */}
@@ -184,8 +178,8 @@ export function PlaceOrder() {
 
           <div className="mt-10 flex justify-end">
             <button
+              type="submit"
               className={`bg-gray-700 active:bg-gray-900 text-white py-2 px-4`}
-              onClick={handlePlaceOrder}
               disabled={createOrderLoading || isGettingCart}
             >
               {isGettingCart ? 'Refreshing Cart...' : createOrderLoading ? 'Placing Order...' : 'Place Order'}

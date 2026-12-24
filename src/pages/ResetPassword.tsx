@@ -1,36 +1,40 @@
 import { useState } from 'react';
-import type { FormEvent } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 import { resetPassword } from '@/services/http/auth';
 import { getErrorMessage } from '@/lib/apiError';
+import { resetPasswordSchema } from '@/schemas';
 
 export function ResetPassword() {
   const [searchParams] = useSearchParams();
   const token = searchParams.get('token') ?? '';
 
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<{ password: string; confirmPassword: string }>({
+    resolver: zodResolver(resetPasswordSchema),
+  });
+
+  const onSubmit = async (data: { password: string; confirmPassword: string }) => {
     setError('');
 
-    if (password.length < 8) {
-      setError('Password must be at least 8 characters');
-      return;
-    }
-    if (password !== confirmPassword) {
+    if (data.password !== data.confirmPassword) {
       setError('Passwords do not match');
       return;
     }
 
     setLoading(true);
     try {
-      await resetPassword(token, password);
+      await resetPassword(token, data.password);
       setSuccess(true);
     } catch (err) {
       setError(getErrorMessage(err as Error, 'Password reset failed'));
@@ -59,7 +63,7 @@ export function ResetPassword() {
 
   return (
     <form
-      onSubmit={handleSubmit}
+      onSubmit={handleSubmit(onSubmit)}
       className="flex flex-col items-center w-[90%] sm:w-96 m-auto mt-14 gap-4 text-gray-800 min-h-[52vh]"
     >
       <div className="inline-flex items-center gap-3 mb-2 mt-10">
@@ -80,21 +84,21 @@ export function ResetPassword() {
           <input
             type="password"
             placeholder="New password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            {...register('password')}
             className={`border rounded py-1.5 px-3.5 w-full ${error ? 'border-red-500' : 'border-gray-400'}`}
             minLength={8}
             required
           />
+          {errors.password && <p className="w-full text-center text-sm text-red-600">{errors.password.message}</p>}
 
           <input
             type="password"
             placeholder="Confirm password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
+            {...register('confirmPassword')}
             className={`border rounded py-1.5 px-3.5 w-full ${error ? 'border-red-500' : 'border-gray-400'}`}
             required
           />
+          {errors.confirmPassword && <p className="w-full text-center text-sm text-red-600">{errors.confirmPassword.message}</p>}
 
           {error && <p className="w-full text-center text-sm text-red-600">{error}</p>}
 

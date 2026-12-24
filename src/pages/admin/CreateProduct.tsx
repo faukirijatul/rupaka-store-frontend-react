@@ -1,21 +1,18 @@
 import { useRef, useState } from 'react';
-import type { ChangeEvent, DragEvent, FormEvent } from 'react';
+import type { ChangeEvent, DragEvent } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
 import { FaTrash, FaImage } from 'react-icons/fa';
 import { useParams } from 'react-router-dom';
 
 import { Title } from '@/components/Title';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { createProduct } from '@/redux/slices/productSlice';
+import { productSchema } from '@/schemas';
 import type { ProductSize } from '@/types';
 
-interface ProductFormData {
-  name: string;
-  description: string;
-  price: string;
-  category: string;
-  subCategory: string;
-  sizes: ProductSize[];
-}
+type ProductFormValues = z.infer<typeof productSchema>;
 
 // Predefined options
 const CATEGORIES = ['Men', 'Women', 'Kids'];
@@ -26,15 +23,6 @@ const SUB_CATEGORIES: Record<string, string[]> = {
 };
 const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL'];
 
-const EMPTY_FORM: ProductFormData = {
-  name: '',
-  description: '',
-  price: '',
-  category: '',
-  subCategory: '',
-  sizes: [],
-};
-
 export function CreateProduct() {
   const dispatch = useAppDispatch();
   const { createProductLoading } = useAppSelector((state) => state.product);
@@ -42,9 +30,27 @@ export function CreateProduct() {
 
   const [images, setImages] = useState<File[]>([]);
   const [draggedImage, setDraggedImage] = useState<number | null>(null);
-  const [formData, setFormData] = useState<ProductFormData>(EMPTY_FORM);
+  const [sizes, setSizes] = useState<ProductSize[]>([]);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm<ProductFormValues>({
+    resolver: zodResolver(productSchema) as any,
+    defaultValues: {
+      name: '',
+      description: '',
+      price: 0,
+      category: '',
+      subCategory: '',
+    },
+  });
+
+  const category = watch('category');
 
   // Handle image upload
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
@@ -86,42 +92,31 @@ export function CreateProduct() {
     setDraggedImage(null);
   };
 
-  // Handle form input changes
-  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
   // Handle size selection
   const handleSizeChange = (size: string) => {
-    setFormData((prev) => {
-      const existingSizeIndex = prev.sizes.findIndex((s) => s.size === size);
+    const existingSizeIndex = sizes.findIndex((s) => s.size === size);
 
-      if (existingSizeIndex !== -1) {
-        const updatedSizes = prev.sizes.filter((s) => s.size !== size);
-        return { ...prev, sizes: updatedSizes };
-      } else {
-        const updatedSizes = [...prev.sizes, { size, quantity: 1 }];
-        return { ...prev, sizes: updatedSizes };
-      }
-    });
+    if (existingSizeIndex !== -1) {
+      setSizes(sizes.filter((s) => s.size !== size));
+    } else {
+      setSizes([...sizes, { size, quantity: 1 }]);
+    }
   };
 
   const handleQuantityChange = (size: string, quantity: string) => {
-    setFormData((prev) => {
-      const updatedSizes = prev.sizes.map((s) => (s.size === size ? { ...s, quantity: parseInt(quantity) || 0 } : s));
-      return { ...prev, sizes: updatedSizes };
-    });
+    setSizes(
+      sizes.map((s) => (s.size === size ? { ...s, quantity: parseInt(quantity) || 0 } : s))
+    );
   };
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
+  const onSubmit = async (data: ProductFormValues) => {
     const productData = {
-      ...formData,
+      name: data.name,
+      description: data.description,
+      price: data.price,
+      category: data.category,
+      subCategory: data.subCategory,
+      sizes,
       images,
     };
 
@@ -129,8 +124,8 @@ export function CreateProduct() {
     const result = await dispatch(createProduct(productData));
 
     if (createProduct.fulfilled.match(result)) {
-      setFormData(EMPTY_FORM);
       setImages([]);
+      setSizes([]);
     }
   };
 
@@ -139,7 +134,7 @@ export function CreateProduct() {
       <h2 className="text-xl font-bold mb-6 text-gray-700">
         <Title text1={productId ? 'UPDATE' : 'CREATE'} text2={'PRODUCT'} />
       </h2>
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         {/* Image Upload Section */}
         <div className="border-2 border-dashed border-gray-300 p-4 bg-white">
           <div className="flex space-x-4 flex-wrap">
@@ -193,40 +188,30 @@ export function CreateProduct() {
 
         <input
           type="text"
-          name="name"
           placeholder="Product Name"
-          value={formData.name}
-          onChange={handleChange}
-          className="w-full border border-gray-300 p-2"
-          required
+          {...register('name')}
+          className={`w-full border border-gray-300 p-2 ${errors.name ? 'border-red-500' : ''}`}
         />
+        {errors.name && <p className="w-full text-sm text-red-600">{errors.name.message}</p>}
 
         <textarea
-          name="description"
           placeholder="Product Description"
-          value={formData.description}
-          onChange={handleChange}
-          className="w-full border border-gray-300 p-2 h-32"
-          required
+          {...register('description')}
+          className={`w-full border border-gray-300 p-2 h-32 ${errors.description ? 'border-red-500' : ''}`}
         />
+        {errors.description && <p className="w-full text-sm text-red-600">{errors.description.message}</p>}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
           <input
             type="number"
-            name="price"
             placeholder="Price"
-            value={formData.price}
-            onChange={handleChange}
-            className="w-full border border-gray-300 p-2"
-            required
+            {...register('price')}
+            className={`w-full border border-gray-300 p-2 ${errors.price ? 'border-red-500' : ''}`}
           />
-
+          {errors.price && <p className="w-full text-sm text-red-600">{errors.price.message}</p>}
           <select
-            name="category"
-            value={formData.category}
-            onChange={handleChange}
-            className="w-full border border-gray-300 p-2"
-            required
+            {...register('category')}
+            className={`w-full border border-gray-300 p-2 ${errors.category ? 'border-red-500' : ''}`}
           >
             <option value="">Select Category</option>
             {CATEGORIES.map((cat) => (
@@ -235,23 +220,21 @@ export function CreateProduct() {
               </option>
             ))}
           </select>
-
+          {errors.category && <p className="w-full text-sm text-red-600">{errors.category.message}</p>}
           <select
-            name="subCategory"
-            value={formData.subCategory}
-            onChange={handleChange}
-            className="w-full border border-gray-300 p-2"
-            disabled={!formData.category}
-            required
+            {...register('subCategory')}
+            className={`w-full border border-gray-300 p-2 ${errors.subCategory ? 'border-red-500' : ''}`}
+            disabled={!category}
           >
             <option value="">Select Sub Category</option>
-            {formData.category &&
-              SUB_CATEGORIES[formData.category]?.map((subCat) => (
+            {category &&
+              SUB_CATEGORIES[category]?.map((subCat) => (
                 <option key={subCat} value={subCat}>
                   {subCat}
                 </option>
               ))}
           </select>
+          {errors.subCategory && <p className="w-full text-sm text-red-600">{errors.subCategory.message}</p>}
         </div>
 
         <div className="space-y-2">
@@ -263,9 +246,9 @@ export function CreateProduct() {
                   type="button"
                   onClick={() => handleSizeChange(size)}
                   className={`
-                    px-3 py-1 border 
+                    px-3 py-1 border
                     ${
-                      formData.sizes.some((s) => s.size === size)
+                      sizes.some((s) => s.size === size)
                         ? 'bg-gray-700 text-white'
                         : 'bg-white text-gray-700 border-gray-300'
                     }
@@ -273,11 +256,11 @@ export function CreateProduct() {
                 >
                   {size}
                 </button>
-                {formData.sizes.some((s) => s.size === size) && (
+                {sizes.some((s) => s.size === size) && (
                   <input
                     type="number"
                     placeholder="Qty"
-                    value={formData.sizes.find((s) => s.size === size)?.quantity || 0}
+                    value={sizes.find((s) => s.size === size)?.quantity || 0}
                     onChange={(e) => handleQuantityChange(size, e.target.value)}
                     className="mt-1 w-12 border border-gray-300 p-1 text-center no-spinner"
                   />
@@ -293,15 +276,15 @@ export function CreateProduct() {
           disabled={
             createProductLoading ||
             images.length === 0 ||
-            !formData.name ||
-            !formData.description ||
-            !formData.price ||
-            !formData.category ||
-            !formData.subCategory
+            !watch('name') ||
+            !watch('description') ||
+            !watch('price') ||
+            !watch('category') ||
+            !watch('subCategory')
           }
         >
           {createProductLoading ? 'Creating...' : `${productId ? 'Update' : 'Create'} Product`}
-        </button>
+      </button>
       </form>
     </div>
   );

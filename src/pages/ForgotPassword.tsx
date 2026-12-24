@@ -1,22 +1,31 @@
 import { useState } from 'react';
-import type { FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
 
 import { forgotPassword } from '@/services/http/auth';
 import { getErrorMessage } from '@/lib/apiError';
+import { forgotSchema } from '@/schemas';
 
 export function ForgotPassword() {
-  const [email, setEmail] = useState('');
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<{ email: string }>({
+    resolver: zodResolver(forgotSchema),
+  });
+
+  const onSubmit = async (data: { email: string }) => {
     setLoading(true);
     setError('');
+
     try {
-      await forgotPassword(email);
+      await forgotPassword(data.email);
       setSent(true);
     } catch (err) {
       setError(getErrorMessage(err as Error, 'Password reset failed'));
@@ -27,7 +36,7 @@ export function ForgotPassword() {
 
   return (
     <form
-      onSubmit={handleSubmit}
+      onSubmit={handleSubmit(onSubmit)}
       className="flex flex-col items-center w-[90%] sm:w-96 m-auto mt-14 gap-4 text-gray-800 min-h-[52vh]"
     >
       <div className="inline-flex items-center gap-3 mb-2 mt-10">
@@ -40,17 +49,14 @@ export function ForgotPassword() {
           <input
             type="email"
             placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            {...register('email')}
             className={`border rounded py-1.5 px-3.5 w-full ${error ? 'border-red-500' : 'border-gray-400'}`}
-            required
           />
+          {errors.email && <p className="w-full text-left text-xs text-red-600">{errors.email.message}</p>}
 
           <button className="bg-gray-700 active:bg-gray-900 text-white py-2 px-4 w-full disabled:opacity-70" disabled={loading}>
             {loading ? 'Sending...' : 'Reset Password'}
           </button>
-
-          {error && <p className="w-full text-center text-sm text-red-600">{error}</p>}
         </>
       ) : (
         <p className="text-sm text-gray-600">
