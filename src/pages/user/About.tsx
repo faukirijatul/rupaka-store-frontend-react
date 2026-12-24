@@ -9,11 +9,13 @@ export function About() {
       </div>
 
       <div className="my-10 flex flex-col md:flex-row gap-16">
-        <img
-          src="https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1742&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="about"
-          className="w-full md:w-1/2 object-cover"
-        />
+        <div className="relative w-full md:w-1/2 aspect-[4/3] overflow-hidden rounded-lg">
+          <img
+            src="https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1742&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="about"
+            className="object-cover w-full h-full"
+          />
+        </div>
 
         <div className="flex flex-col gap-3">
           <p className="text-justify">
