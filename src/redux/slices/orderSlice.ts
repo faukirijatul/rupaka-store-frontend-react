@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import axios from 'axios';
+import api from '../../lib/api';
 import { toast } from 'react-toastify';
 
 import { getErrorMessage } from '../../lib/apiError';
@@ -13,11 +13,6 @@ import type {
   StripeOrderResponse,
   VerifyPaymentPayload,
 } from '../../types';
-
-const api = axios.create({
-  baseURL: `${import.meta.env.VITE_API_URL}/api/v1`,
-  withCredentials: true,
-});
 
 export interface OrderState {
   orders: Order[];

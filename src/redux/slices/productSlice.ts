@@ -1,14 +1,9 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import axios from 'axios';
+import api from '../../lib/api';
 import { toast } from 'react-toastify';
 
 import { getErrorMessage } from '../../lib/apiError';
 import type { Product, ProductPayload, ProductQuery, ProductResponse, ProductsResponse } from '../../types';
-
-const api = axios.create({
-  baseURL: `${import.meta.env.VITE_API_URL}/api/v1/products`,
-  withCredentials: true,
-});
 
 export interface ProductState {
   products: Product[];
@@ -60,7 +55,7 @@ export const createProduct = createAsyncThunk<ProductResponse, ProductPayload, {
         formData.append('images', image);
       });
 
-      const response = await api.post<ProductResponse>('/', formData, {
+      const response = await api.post<ProductResponse>('/products', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
@@ -87,7 +82,7 @@ export const getAllProducts = createAsyncThunk<ProductsResponse, ProductQuery | 
     } = params ?? {};
 
     try {
-      const response = await api.get<ProductsResponse>('/', {
+      const response = await api.get<ProductsResponse>('/products', {
         params: {
           search,
           category,
@@ -109,7 +104,7 @@ export const getProduct = createAsyncThunk<ProductResponse, string, { rejectValu
   'products/getProduct',
   async (productId, { rejectWithValue }) => {
     try {
-      const response = await api.get<ProductResponse>(`/${productId}`);
+      const response = await api.get<ProductResponse>(`/products/${productId}`);
       return response.data;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Product retrieval failed'));
@@ -122,7 +117,7 @@ export const deleteProduct = createAsyncThunk<ProductResponse, string, { rejectV
   'products/deleteProduct',
   async (productId, { rejectWithValue }) => {
     try {
-      const response = await api.delete<ProductResponse>(`/${productId}`);
+      const response = await api.delete<ProductResponse>(`/products/${productId}`);
       return response.data;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Product deletion failed'));

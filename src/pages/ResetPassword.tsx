@@ -2,13 +2,8 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
-import axios from 'axios';
+import api from '../lib/api';
 import { getErrorMessage } from '../lib/apiError';
-
-const api = axios.create({
-  baseURL: `${import.meta.env.VITE_API_URL}/api/v1`,
-  withCredentials: true,
-});
 
 export function ResetPassword() {
   const [searchParams] = useSearchParams();

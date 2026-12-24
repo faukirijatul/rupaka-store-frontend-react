@@ -2,14 +2,9 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 
-import axios from 'axios';
+import api from '../lib/api';
 import { getErrorMessage } from '../lib/apiError';
 import type { AxiosError } from 'axios';
-
-const api = axios.create({
-  baseURL: `${import.meta.env.VITE_API_URL}/api/v1`,
-  withCredentials: true,
-});
 
 export function ForgotPassword() {
   const [email, setEmail] = useState('');

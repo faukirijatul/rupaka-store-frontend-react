@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import axios from 'axios';
+import api from '../../lib/api';
 
 import { getErrorMessage } from '../../lib/apiError';
 import type {
@@ -12,11 +12,6 @@ import type {
 } from '../../types';
 import { logoutUser } from './userSlice';
 import { createOrder, verifyPayment } from './orderSlice';
-
-const api = axios.create({
-  baseURL: `${import.meta.env.VITE_API_URL}/api/v1/cart`,
-  withCredentials: true,
-});
 
 const loadCartFromStorage = (): CartItem[] => {
   if (typeof window === 'undefined') return [];
@@ -62,7 +57,7 @@ export const addToCart = createAsyncThunk<CartResponse, CartItemInput, { rejectV
   'cart/addToCart',
   async (data, { rejectWithValue }) => {
     try {
-      const response = await api.post<CartResponse>('/', { action: 'add', ...data });
+      const response = await api.post<CartResponse>('/cart', { action: 'add', ...data });
       return response.data;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Add to cart failed'));
@@ -74,7 +69,7 @@ export const bulkAddToCart = createAsyncThunk<CartResponse, BulkCartItemInput[],
   'cart/bulkAddToCart',
   async (products, { rejectWithValue }) => {
     try {
-      const response = await api.post<CartResponse>('/', { action: 'bulk-add', products });
+      const response = await api.post<CartResponse>('/cart', { action: 'bulk-add', products });
       return response.data;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Bulk add to cart failed'));
@@ -86,7 +81,7 @@ export const getCart = createAsyncThunk<CartResponse, void, { rejectValue: strin
   'cart/getCart',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await api.get<CartResponse>('/');
+      const response = await api.get<CartResponse>('/cart');
       return response.data;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Get cart failed'));
@@ -98,7 +93,7 @@ export const updateCartItem = createAsyncThunk<CartResponse, UpdateCartItemPaylo
   'cart/updateCartItem',
   async (item, { rejectWithValue }) => {
     try {
-      const response = await api.put<CartResponse>('/', { action: 'update', ...item });
+      const response = await api.put<CartResponse>('/cart', { action: 'update', ...item });
       return response.data;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Update cart item failed'));
@@ -110,7 +105,7 @@ export const removeFromCart = createAsyncThunk<CartResponse, RemoveFromCartPaylo
   'cart/removeFromCart',
   async ({ productId, size }, { rejectWithValue }) => {
     try {
-      const response = await api.delete<CartResponse>(`/products/${productId}/${size}`);
+      const response = await api.delete<CartResponse>(`/cart/products/${productId}/${size}`);
       return response.data;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Remove from cart failed'));
