@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 
 import { Title } from './Title';
 import { ProductItem } from './ProductItem';
-import type { Product, ProductsResponse } from '../types';
+import type { Product, ProductsResponse } from '@/types';
 
 export interface RelatedProductsProps {
   category: string;

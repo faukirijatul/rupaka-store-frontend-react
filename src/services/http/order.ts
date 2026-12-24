@@ -1,4 +1,4 @@
-import api from '../../lib/api';
+import api from '@/lib/api';
 import type {
   CreateOrderPayload,
   OrderQuery,
@@ -6,7 +6,7 @@ import type {
   OrdersResponse,
   StripeOrderResponse,
   VerifyPaymentPayload,
-} from '../../types';
+} from '@/types';
 
 export const createOrder = (data: CreateOrderPayload) =>
   api.post<OrderResponse>('/orders', data).then((res) => res.data);

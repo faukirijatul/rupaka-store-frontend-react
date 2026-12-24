@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { toast } from 'react-toastify';
 
-import { Title } from '../../components/Title';
-import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { getUser, updateUser } from '../../redux/slices/userSlice';
-import type { UpdateUserPayload } from '../../types';
+import { Title } from '@/components/Title';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { getUser, updateUser } from '@/redux/slices/userSlice';
+import type { UpdateUserPayload } from '@/types';
 
 export function Profile() {
   const dispatch = useAppDispatch();

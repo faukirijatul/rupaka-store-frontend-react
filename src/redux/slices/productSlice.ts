@@ -1,14 +1,14 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { toast } from 'react-toastify';
 
-import { getErrorMessage } from '../../lib/apiError';
+import { getErrorMessage } from '@/lib/apiError';
 import {
   createProduct as createProductRequest,
   deleteProduct as deleteProductRequest,
   getAllProducts as getAllProductsRequest,
   getProduct as getProductRequest,
-} from '../../services/http/product';
-import type { Product, ProductPayload, ProductQuery, ProductResponse, ProductsResponse } from '../../types';
+} from '@/services/http/product';
+import type { Product, ProductPayload, ProductQuery, ProductResponse, ProductsResponse } from '@/types';
 
 export interface ProductState {
   products: Product[];

@@ -4,9 +4,9 @@ import { IoCartOutline, IoSearchOutline } from 'react-icons/io5';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { CiUser } from 'react-icons/ci';
 
-import { useShopContext } from '../context/ShopContext';
-import { useAppDispatch, useAppSelector } from '../redux/hooks';
-import { logoutUser } from '../redux/slices/userSlice';
+import { useShopContext } from '@/context/ShopContext';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { logoutUser } from '@/redux/slices/userSlice';
 import { Logo } from './Logo';
 
 const navLinks = [

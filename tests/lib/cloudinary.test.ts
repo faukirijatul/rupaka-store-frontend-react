@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { optimizeImage } from '../../src/lib/cloudinary';
+import { optimizeImage } from '@/lib/cloudinary';
 
 describe('optimizeImage', () => {
   it('adds auto format, auto quality and width to Cloudinary URLs', () => {

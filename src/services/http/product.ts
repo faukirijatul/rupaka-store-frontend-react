@@ -1,5 +1,5 @@
-import api from '../../lib/api';
-import type { ProductPayload, ProductQuery, ProductResponse, ProductsResponse } from '../../types';
+import api from '@/lib/api';
+import type { ProductPayload, ProductQuery, ProductResponse, ProductsResponse } from '@/types';
 
 export const createProduct = (productData: ProductPayload) => {
   const formData = new FormData();

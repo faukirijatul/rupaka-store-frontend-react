@@ -1,10 +1,10 @@
 import { useEffect, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 
-import { SITE_NAME, applySeo, truncate, type PageSeo } from '../lib/seo';
-import { STATIC_ROUTES } from '../lib/seoContent';
-import { buildProductSeo } from '../lib/productSeo';
-import { useAppSelector } from '../redux/hooks';
+import { SITE_NAME, applySeo, truncate, type PageSeo } from '@/lib/seo';
+import { STATIC_ROUTES } from '@/lib/seoContent';
+import { buildProductSeo } from '@/lib/productSeo';
+import { useAppSelector } from '@/redux/hooks';
 
 /** Routes that must never be indexed (account, checkout and admin areas). */
 const NO_INDEX_ROUTES: Record<string, string> = {

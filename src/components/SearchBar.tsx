@@ -3,7 +3,7 @@ import { IoSearchOutline } from 'react-icons/io5';
 import { IoMdClose } from 'react-icons/io';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { useShopContext } from '../context/ShopContext';
+import { useShopContext } from '@/context/ShopContext';
 
 export function SearchBar() {
   const { showSearch, setShowSearch, search: contextSearch, setSearch: setContextSearch } = useShopContext();

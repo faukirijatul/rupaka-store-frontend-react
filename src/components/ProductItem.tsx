@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaEdit, FaTrash } from 'react-icons/fa';
 
-import { useShopContext } from '../context/ShopContext';
-import { optimizeImage } from '../lib/cloudinary';
-import { moveToTop } from '../lib/moveToTop';
-import { useAppDispatch, useAppSelector } from '../redux/hooks';
-import { deleteProduct } from '../redux/slices/productSlice';
+import { useShopContext } from '@/context/ShopContext';
+import { optimizeImage } from '@/lib/cloudinary';
+import { moveToTop } from '@/lib/moveToTop';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { deleteProduct } from '@/redux/slices/productSlice';
 import { DeleteConfirmation } from './admin/DeleteConfirmation';
 
 export interface ProductItemProps {

@@ -3,13 +3,13 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { FaChevronDown } from 'react-icons/fa';
 import { MdNavigateBefore, MdNavigateNext } from 'react-icons/md';
 
-import { Title } from '../../components/Title';
-import { ProductItem } from '../../components/ProductItem';
-import { ProductItemSkeleton } from '../../components/ProductItemSkeleton';
-import { useShopContext } from '../../context/ShopContext';
-import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { getAllProducts } from '../../redux/slices/productSlice';
-import type { Product } from '../../types';
+import { Title } from '@/components/Title';
+import { ProductItem } from '@/components/ProductItem';
+import { ProductItemSkeleton } from '@/components/ProductItemSkeleton';
+import { useShopContext } from '@/context/ShopContext';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { getAllProducts } from '@/redux/slices/productSlice';
+import type { Product } from '@/types';
 
 interface CollectionFilters {
   search: string;

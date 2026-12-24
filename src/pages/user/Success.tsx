@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
-import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { verifyPayment } from '../../redux/slices/orderSlice';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { verifyPayment } from '@/redux/slices/orderSlice';
 
 export function Success() {
   const dispatch = useAppDispatch();

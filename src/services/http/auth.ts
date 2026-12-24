@@ -1,5 +1,5 @@
-import api from '../../lib/api';
-import type { AuthResponse, LoginPayload, RegisterPayload, UpdateUserPayload } from '../../types';
+import api from '@/lib/api';
+import type { AuthResponse, LoginPayload, RegisterPayload, UpdateUserPayload } from '@/types';
 
 export const register = (userData: RegisterPayload) =>
   api.post<AuthResponse>('/auth/register', userData).then((res) => res.data);

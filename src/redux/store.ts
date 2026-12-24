@@ -3,7 +3,7 @@ import userSlice from './slices/userSlice';
 import productSlice, { getProduct } from './slices/productSlice';
 import cartReducer from './slices/cartSlice';
 import orderSlice from './slices/orderSlice';
-import type { Product } from '../types';
+import type { Product } from '@/types';
 
 export const createStore = (product?: Product) => {
   const store = configureStore({

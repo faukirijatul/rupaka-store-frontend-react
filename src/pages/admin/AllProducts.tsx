@@ -1,4 +1,4 @@
-import { Collection } from '../user/Collection';
+import { Collection } from '@/pages/user/Collection';
 
 export function AllProducts() {
   return (

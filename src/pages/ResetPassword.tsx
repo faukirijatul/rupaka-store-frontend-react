@@ -2,8 +2,8 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
-import { resetPassword } from '../services/http/auth';
-import { getErrorMessage } from '../lib/apiError';
+import { resetPassword } from '@/services/http/auth';
+import { getErrorMessage } from '@/lib/apiError';
 
 export function ResetPassword() {
   const [searchParams] = useSearchParams();

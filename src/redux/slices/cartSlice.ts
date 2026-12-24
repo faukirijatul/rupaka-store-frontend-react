@@ -1,14 +1,14 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { toast } from 'react-toastify';
 
-import { getErrorMessage } from '../../lib/apiError';
+import { getErrorMessage } from '@/lib/apiError';
 import {
   addToCart as addToCartService,
   bulkAddToCart as bulkAddToCartService,
   getCart as getCartService,
   removeFromCart as removeFromCartService,
   updateCartItem as updateCartItemService,
-} from '../../services/http/cart';
+} from '@/services/http/cart';
 import type {
   BulkCartItemInput,
   CartItem,
@@ -16,7 +16,7 @@ import type {
   CartResponse,
   RemoveFromCartPayload,
   UpdateCartItemPayload,
-} from '../../types';
+} from '@/types';
 import { logoutUser } from './userSlice';
 import { createOrder, verifyPayment } from './orderSlice';
 

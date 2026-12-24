@@ -2,13 +2,13 @@ import { useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { Title } from '../../components/Title';
-import { CartTotal } from '../../components/CartTotal';
-import { useShopContext } from '../../context/ShopContext';
-import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { createOrder, createOrderStripe } from '../../redux/slices/orderSlice';
-import { getCart } from '../../redux/slices/cartSlice';
-import type { CreateOrderPayload, DeliveryData, PaymentMethod, CartItem } from '../../types';
+import { Title } from '@/components/Title';
+import { CartTotal } from '@/components/CartTotal';
+import { useShopContext } from '@/context/ShopContext';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { createOrder, createOrderStripe } from '@/redux/slices/orderSlice';
+import { getCart } from '@/redux/slices/cartSlice';
+import type { CreateOrderPayload, DeliveryData, PaymentMethod, CartItem } from '@/types';
 
 export function PlaceOrder() {
   const navigate = useNavigate();

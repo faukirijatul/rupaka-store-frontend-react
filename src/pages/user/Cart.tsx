@@ -2,12 +2,12 @@ import { useNavigate } from 'react-router-dom';
 import { AiOutlineDelete } from 'react-icons/ai';
 import { toast } from 'react-toastify';
 
-import { Title } from '../../components/Title';
-import { CartTotal } from '../../components/CartTotal';
-import { CartSkeleton } from '../../components/CartSkeleton';
-import { useShopContext } from '../../context/ShopContext';
-import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { removeFromCart, removeFromLocalCart, updateCartItem, updateLocalCart } from '../../redux/slices/cartSlice';
+import { Title } from '@/components/Title';
+import { CartTotal } from '@/components/CartTotal';
+import { CartSkeleton } from '@/components/CartSkeleton';
+import { useShopContext } from '@/context/ShopContext';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { removeFromCart, removeFromLocalCart, updateCartItem, updateLocalCart } from '@/redux/slices/cartSlice';
 
 export function Cart() {
   const { cartData, currency } = useShopContext();

@@ -3,9 +3,9 @@ import type { ChangeEvent, FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
-import { useAppDispatch, useAppSelector } from '../redux/hooks';
-import { registerUser } from '../redux/slices/userSlice';
-import type { RegisterPayload } from '../types';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { registerUser } from '@/redux/slices/userSlice';
+import type { RegisterPayload } from '@/types';
 
 export function Register() {
   const dispatch = useAppDispatch();

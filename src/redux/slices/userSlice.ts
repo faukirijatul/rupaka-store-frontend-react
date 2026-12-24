@@ -1,15 +1,15 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { toast } from 'react-toastify';
 
-import { getErrorMessage } from '../../lib/apiError';
+import { getErrorMessage } from '@/lib/apiError';
 import {
   getUser as getUserRequest,
   login,
   logout,
   register as registerRequest,
   updateUserProfile,
-} from '../../services/http/auth';
-import type { AuthResponse, LoginPayload, RegisterPayload, UpdateUserPayload, User } from '../../types';
+} from '@/services/http/auth';
+import type { AuthResponse, LoginPayload, RegisterPayload, UpdateUserPayload, User } from '@/types';
 
 export interface UserState {
   user: User | null;

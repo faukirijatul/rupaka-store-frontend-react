@@ -1,5 +1,5 @@
 import { SITE_NAME, SITE_URL, truncate, type PageSeo } from './seo';
-import type { Product } from '../types';
+import type { Product } from '@/types';
 
 export const buildProductSeo = (product: Product, pathname: string): PageSeo => {
   const inStock = product.sizes?.some((size) => size.quantity > 0) ?? false;
