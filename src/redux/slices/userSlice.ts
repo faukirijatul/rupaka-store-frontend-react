@@ -1,8 +1,14 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import api from '../../lib/api';
 import { toast } from 'react-toastify';
 
 import { getErrorMessage } from '../../lib/apiError';
+import {
+  getUser as getUserRequest,
+  login,
+  logout,
+  register as registerRequest,
+  updateUserProfile,
+} from '../../services/http/auth';
 import type { AuthResponse, LoginPayload, RegisterPayload, UpdateUserPayload, User } from '../../types';
 
 export interface UserState {
@@ -41,8 +47,8 @@ export const registerUser = createAsyncThunk<AuthResponse, RegisterPayload, { re
   'users/registerUser',
   async (userData, { rejectWithValue }) => {
     try {
-      const response = await api.post<AuthResponse>('/auth/register', userData);
-      return response.data;
+      const response = await registerRequest(userData);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Register failed'));
     }
@@ -53,8 +59,8 @@ export const loginUser = createAsyncThunk<AuthResponse, LoginPayload, { rejectVa
   'users/loginUser',
   async (userData, { rejectWithValue }) => {
     try {
-      const response = await api.post<AuthResponse>('/auth/login', userData);
-      return response.data;
+      const response = await login(userData);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Login failed'));
     }
@@ -65,8 +71,8 @@ export const getUser = createAsyncThunk<AuthResponse, void, { rejectValue: strin
   'users/getUser',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await api.get<AuthResponse>('/users/me');
-      return response.data;
+      const response = await getUserRequest();
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Get user failed'));
     }
@@ -77,8 +83,8 @@ export const logoutUser = createAsyncThunk<{ success: boolean; message: string }
   'users/logoutUser',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await api.post<{ success: boolean; message: string }>('/auth/logout');
-      return response.data;
+      const response = await logout();
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Logout failed'));
     }
@@ -89,8 +95,8 @@ export const updateUser = createAsyncThunk<AuthResponse, UpdateUserPayload, { re
   'users/updateUser',
   async (userData, { rejectWithValue }) => {
     try {
-      const response = await api.put<AuthResponse>('/users/profile', userData);
-      return response.data;
+      const response = await updateUserProfile(userData);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Update user failed'));
     }

@@ -1,12 +1,19 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import api from '../../lib/api';
+import { toast } from 'react-toastify';
 
 import { getErrorMessage } from '../../lib/apiError';
+import {
+  addToCart as addToCartService,
+  bulkAddToCart as bulkAddToCartService,
+  getCart as getCartService,
+  removeFromCart as removeFromCartService,
+  updateCartItem as updateCartItemService,
+} from '../../services/http/cart';
 import type {
   BulkCartItemInput,
   CartItem,
-  CartResponse,
   CartItemInput,
+  CartResponse,
   RemoveFromCartPayload,
   UpdateCartItemPayload,
 } from '../../types';
@@ -57,8 +64,8 @@ export const addToCart = createAsyncThunk<CartResponse, CartItemInput, { rejectV
   'cart/addToCart',
   async (data, { rejectWithValue }) => {
     try {
-      const response = await api.post<CartResponse>('/cart', { action: 'add', ...data });
-      return response.data;
+      const response = await addToCartService(data);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Add to cart failed'));
     }
@@ -69,8 +76,8 @@ export const bulkAddToCart = createAsyncThunk<CartResponse, BulkCartItemInput[],
   'cart/bulkAddToCart',
   async (products, { rejectWithValue }) => {
     try {
-      const response = await api.post<CartResponse>('/cart', { action: 'bulk-add', products });
-      return response.data;
+      const response = await bulkAddToCartService(products);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Bulk add to cart failed'));
     }
@@ -81,8 +88,8 @@ export const getCart = createAsyncThunk<CartResponse, void, { rejectValue: strin
   'cart/getCart',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await api.get<CartResponse>('/cart');
-      return response.data;
+      const response = await getCartService();
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Get cart failed'));
     }
@@ -93,8 +100,8 @@ export const updateCartItem = createAsyncThunk<CartResponse, UpdateCartItemPaylo
   'cart/updateCartItem',
   async (item, { rejectWithValue }) => {
     try {
-      const response = await api.put<CartResponse>('/cart', { action: 'update', ...item });
-      return response.data;
+      const response = await updateCartItemService(item);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Update cart item failed'));
     }
@@ -103,10 +110,10 @@ export const updateCartItem = createAsyncThunk<CartResponse, UpdateCartItemPaylo
 
 export const removeFromCart = createAsyncThunk<CartResponse, RemoveFromCartPayload, { rejectValue: string }>(
   'cart/removeFromCart',
-  async ({ productId, size }, { rejectWithValue }) => {
+  async (data, { rejectWithValue }) => {
     try {
-      const response = await api.delete<CartResponse>(`/cart/products/${productId}/${size}`);
-      return response.data;
+      const response = await removeFromCartService(data);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Remove from cart failed'));
     }
@@ -155,11 +162,11 @@ const cartSlice = createSlice({
       })
       .addCase(addToCart.fulfilled, (state, action) => {
         state.addToCartLoading = false;
-        state.items = action.payload.cart.products;
+        state.items = action.payload.cart.products || [];
       })
       .addCase(addToCart.rejected, (state, action) => {
         state.addToCartLoading = false;
-        state.addToCartError = action.payload ?? 'Failed to add to cart';
+        state.addToCartError = action.payload ?? 'Add to cart failed';
       })
       .addCase(bulkAddToCart.pending, (state) => {
         state.bulkAddToCartLoading = true;
@@ -218,6 +225,5 @@ const cartSlice = createSlice({
   },
 });
 
-export const { restoreLocalCart, addToLocalCart, updateLocalCart, removeFromLocalCart, clearLocalCart } =
-  cartSlice.actions;
+export const { restoreLocalCart, addToLocalCart, updateLocalCart, removeFromLocalCart, clearLocalCart } = cartSlice.actions;
 export default cartSlice.reducer;
