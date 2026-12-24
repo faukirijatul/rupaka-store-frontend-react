@@ -1,8 +1,16 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import api from '../../lib/api';
 import { toast } from 'react-toastify';
 
 import { getErrorMessage } from '../../lib/apiError';
+import {
+  createOrder as createOrderService,
+  createOrderStripe as createOrderStripeService,
+  getAllOrders as getAllOrdersService,
+  getOrderById as getOrderByIdService,
+  getUserOrders as getUserOrdersService,
+  updateOrderStatus as updateOrderStatusService,
+  verifyPayment as verifyPaymentService,
+} from '../../services/http/order';
 import type {
   CreateOrderPayload,
   Order,
@@ -49,8 +57,8 @@ export const createOrder = createAsyncThunk<OrderResponse, CreateOrderPayload, {
   'order/createOrder',
   async (data, { rejectWithValue }) => {
     try {
-      const response = await api.post<OrderResponse>('/orders', data);
-      return response.data;
+      const response = await createOrderService(data);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Create order failed'));
     }
@@ -61,8 +69,8 @@ export const createOrderStripe = createAsyncThunk<StripeOrderResponse, CreateOrd
   'order/createOrderStripe',
   async (data, { rejectWithValue }) => {
     try {
-      const response = await api.post<StripeOrderResponse>('/orders', data);
-      return response.data;
+      const response = await createOrderStripeService(data);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Create order failed'));
     }
@@ -74,8 +82,8 @@ export const getUserOrders = createAsyncThunk<OrdersResponse, void, { rejectValu
   'order/getUserOrders',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await api.get<OrdersResponse>('/orders');
-      return response.data;
+      const response = await getUserOrdersService();
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Get user orders failed'));
     }
@@ -84,13 +92,10 @@ export const getUserOrders = createAsyncThunk<OrdersResponse, void, { rejectValu
 
 export const verifyPayment = createAsyncThunk<OrderResponse, VerifyPaymentPayload, { rejectValue: string }>(
   'order/verifyPayment',
-  async ({ orderId, session_id }, { rejectWithValue }) => {
+  async (data, { rejectWithValue }) => {
     try {
-      const response = await api.post<OrderResponse>('/orders/verify-stripe', {
-        orderId,
-        session_id,
-      });
-      return response.data;
+      const response = await verifyPaymentService(data);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Verify payment failed'));
     }
@@ -101,8 +106,8 @@ export const getAllOrders = createAsyncThunk<OrdersResponse, OrderQuery | void, 
   'order/getAllOrders',
   async (params, { rejectWithValue }) => {
     try {
-      const response = await api.get<OrdersResponse>('/orders/all', { params: params ?? {} });
-      return response.data;
+      const response = await getAllOrdersService(params ?? undefined);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Get orders failed'));
     }
@@ -113,26 +118,25 @@ export const getOrderById = createAsyncThunk<OrderResponse, string, { rejectValu
   'order/getOrderById',
   async (orderId, { rejectWithValue }) => {
     try {
-      const response = await api.get<OrderResponse>(`/orders/${orderId}`);
-      return response.data;
+      const response = await getOrderByIdService(orderId);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Get order failed'));
     }
   }
 );
 
-export const updateOrderStatus = createAsyncThunk<
-  OrderResponse,
-  { orderId: string; status: OrderStatus },
-  { rejectValue: string }
->('order/updateOrderStatus', async ({ orderId, status }, { rejectWithValue }) => {
-  try {
-    const response = await api.put<OrderResponse>(`/orders/${orderId}`, { status });
-    return response.data;
-  } catch (error) {
-    return rejectWithValue(getErrorMessage(error, 'Update order status failed'));
+export const updateOrderStatus = createAsyncThunk<OrderResponse, { orderId: string; status: OrderStatus }, { rejectValue: string }>(
+  'order/updateOrderStatus',
+  async ({ orderId, status }, { rejectWithValue }) => {
+    try {
+      const response = await updateOrderStatusService(orderId, status);
+      return response;
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error, 'Update order status failed'));
+    }
   }
-});
+);
 
 const orderSlice = createSlice({
   name: 'order',

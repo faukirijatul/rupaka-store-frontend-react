@@ -1,8 +1,13 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import api from '../../lib/api';
 import { toast } from 'react-toastify';
 
 import { getErrorMessage } from '../../lib/apiError';
+import {
+  createProduct as createProductRequest,
+  deleteProduct as deleteProductRequest,
+  getAllProducts as getAllProductsRequest,
+  getProduct as getProductRequest,
+} from '../../services/http/product';
 import type { Product, ProductPayload, ProductQuery, ProductResponse, ProductsResponse } from '../../types';
 
 export interface ProductState {
@@ -41,27 +46,8 @@ export const createProduct = createAsyncThunk<ProductResponse, ProductPayload, {
   'products/createProduct',
   async (productData, { rejectWithValue }) => {
     try {
-      const formData = new FormData();
-
-      formData.append('name', productData.name);
-      formData.append('description', productData.description);
-      formData.append('price', String(productData.price));
-      formData.append('category', productData.category);
-      formData.append('subCategory', productData.subCategory);
-
-      formData.append('sizes', JSON.stringify(productData.sizes));
-
-      productData.images.forEach((image) => {
-        formData.append('images', image);
-      });
-
-      const response = await api.post<ProductResponse>('/products', formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      });
-
-      return response.data;
+      const response = await createProductRequest(productData);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Product creation failed'));
     }
@@ -71,29 +57,9 @@ export const createProduct = createAsyncThunk<ProductResponse, ProductPayload, {
 export const getAllProducts = createAsyncThunk<ProductsResponse, ProductQuery | void, { rejectValue: string }>(
   'products/getAllProducts',
   async (params, { rejectWithValue }) => {
-    const {
-      search = '',
-      category = '',
-      subCategory = '',
-      sortBy = 'createdAt',
-      sortOrder = 'desc',
-      page = 1,
-      limit = 40,
-    } = params ?? {};
-
     try {
-      const response = await api.get<ProductsResponse>('/products', {
-        params: {
-          search,
-          category,
-          subCategory,
-          sortBy,
-          sortOrder,
-          page,
-          limit,
-        },
-      });
-      return response.data;
+      const response = await getAllProductsRequest(params as ProductQuery);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Product retrieval failed'));
     }
@@ -104,8 +70,8 @@ export const getProduct = createAsyncThunk<ProductResponse, string, { rejectValu
   'products/getProduct',
   async (productId, { rejectWithValue }) => {
     try {
-      const response = await api.get<ProductResponse>(`/products/${productId}`);
-      return response.data;
+      const response = await getProductRequest(productId);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Product retrieval failed'));
     }
@@ -117,8 +83,8 @@ export const deleteProduct = createAsyncThunk<ProductResponse, string, { rejectV
   'products/deleteProduct',
   async (productId, { rejectWithValue }) => {
     try {
-      const response = await api.delete<ProductResponse>(`/products/${productId}`);
-      return response.data;
+      const response = await deleteProductRequest(productId);
+      return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Product deletion failed'));
     }

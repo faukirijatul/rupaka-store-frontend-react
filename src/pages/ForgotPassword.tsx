@@ -2,9 +2,8 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 
-import api from '../lib/api';
+import { forgotPassword } from '../services/http/auth';
 import { getErrorMessage } from '../lib/apiError';
-import type { AxiosError } from 'axios';
 
 export function ForgotPassword() {
   const [email, setEmail] = useState('');
@@ -17,10 +16,10 @@ export function ForgotPassword() {
     setLoading(true);
     setError('');
     try {
-      await api.post('/auth/forgot-password', { email });
+      await forgotPassword(email);
       setSent(true);
     } catch (err) {
-      setError(getErrorMessage(err, 'Password reset failed'));
+      setError(getErrorMessage(err as Error, 'Password reset failed'));
     } finally {
       setLoading(false);
     }

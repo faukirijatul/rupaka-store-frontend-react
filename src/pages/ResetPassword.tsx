@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
-import api from '../lib/api';
+import { resetPassword } from '../services/http/auth';
 import { getErrorMessage } from '../lib/apiError';
 
 export function ResetPassword() {
@@ -30,10 +30,10 @@ export function ResetPassword() {
 
     setLoading(true);
     try {
-      await api.post('/auth/reset-password', { token, password });
+      await resetPassword(token, password);
       setSuccess(true);
     } catch (err) {
-      setError(getErrorMessage(err, 'Password reset failed'));
+      setError(getErrorMessage(err as Error, 'Password reset failed'));
     } finally {
       setLoading(false);
     }
@@ -98,7 +98,10 @@ export function ResetPassword() {
 
           {error && <p className="w-full text-center text-sm text-red-600">{error}</p>}
 
-          <button className="bg-gray-700 active:bg-gray-900 text-white py-2 px-4 w-full disabled:opacity-70" disabled={loading}>
+          <button
+            className="bg-gray-700 active:bg-gray-900 text-white py-2 px-4 w-full disabled:opacity-70"
+            disabled={loading}
+          >
             {loading ? 'Saving...' : 'Reset Password'}
           </button>
         </>
