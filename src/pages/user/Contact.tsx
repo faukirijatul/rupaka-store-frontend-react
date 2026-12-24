@@ -9,15 +9,17 @@ export function Contact() {
       </div>
 
       <div className="my-10 flex flex-col md:flex-row gap-16">
-        <img
-          src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?q=75&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt="Rupaka clothing rail in the Bogor studio"
-          width={900}
-          height={1200}
-          loading="lazy"
-          decoding="async"
-          className="w-full md:w-1/2 object-cover"
-        />
+        <div className="relative w-full md:w-1/2 aspect-[3/4] overflow-hidden rounded-lg">
+          <img
+            src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?q=75&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Rupaka clothing rail in the Bogor studio"
+            width={900}
+            height={1200}
+            loading="lazy"
+            decoding="async"
+            className="object-cover w-full h-full"
+          />
+        </div>
 
         <div className="flex flex-col gap-3">
           <h2 className="text-xl font-semibold">Our Store</h2>
