@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { describe, expect, it } from 'vitest';
 
-import { getErrorMessage } from './apiError';
+import { getErrorMessage } from '../../src/lib/apiError';
 
 describe('getErrorMessage', () => {
   it('prefers the message returned by the API', () => {

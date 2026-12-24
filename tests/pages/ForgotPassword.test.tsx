@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 
-import { ForgotPassword } from './ForgotPassword';
+import { ForgotPassword } from '../../src/pages/ForgotPassword';
 
 describe('ForgotPassword', () => {
   it('renders the form with heading and email input', () => {

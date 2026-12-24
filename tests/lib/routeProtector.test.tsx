@@ -4,12 +4,12 @@ import { Provider } from 'react-redux';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 
-import cartReducer from '../redux/slices/cartSlice';
-import orderReducer from '../redux/slices/orderSlice';
-import productReducer from '../redux/slices/productSlice';
-import userReducer, { type UserState } from '../redux/slices/userSlice';
-import type { User } from '../types';
-import { AdminRoute, AuthRoute } from './routeProtector';
+import cartReducer from '../../src/redux/slices/cartSlice';
+import orderReducer from '../../src/redux/slices/orderSlice';
+import productReducer from '../../src/redux/slices/productSlice';
+import userReducer, { type UserState } from '../../src/redux/slices/userSlice';
+import type { User } from '../../src/types';
+import { AdminRoute, AuthRoute } from '../../src/lib/routeProtector';
 
 const buildUser = (overrides: Partial<User> = {}): User => ({
   _id: 'u1',
