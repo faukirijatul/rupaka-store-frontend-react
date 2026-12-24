@@ -71,7 +71,7 @@ export default defineConfig(({ mode }) => {
       setupFiles: ['./src/setupTests.ts'],
       css: false,
       clearMocks: true,
-      include: ['src/**/*.{test,spec}.{ts,tsx}'],
+      include: ['tests/**/*.{test,spec}.{ts,tsx}'],
     },
   };
 });

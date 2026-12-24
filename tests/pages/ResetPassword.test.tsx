@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 
-import { ResetPassword } from './ResetPassword';
+import { ResetPassword } from '../../src/pages/ResetPassword';
 
 describe('ResetPassword', () => {
   it('shows the invalid link state when no token is present', () => {
