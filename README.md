@@ -224,7 +224,7 @@ ecommerce-frontend-react/
 │   ├── favicon.svg, apple-touch-icon.png
 │   ├── robots.txt, sitemap-static.xml, site.webmanifest
 │   ├── brand/og-image.jpg          # 1200×630 social card
-│   └── images/hero-wardrobe.jpg    # Preloaded LCP image (93 KB, down from 523 KB PNG)
+│   └── images/hero-wardrobe*.webp  # Preloaded responsive WebP LCP variants (9–32 KB) + .jpg fallback
 ├── index.html                      # SEO shell: meta, Open Graph, JSON-LD, no-JS fallback
 ├── vite.config.ts                  # Single Vite + Vitest config (build target and test env)
 ├── tailwind.config.js              # Content globs + custom animations
@@ -583,7 +583,7 @@ Behaviour worth knowing:
 
 | Change                                                                                           | Effect                                                                                                                                                     |
 | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hero moved to `public/images/hero-wardrobe.jpg` (1045×807, quality 75)                           | 523 KB PNG → **93 KB**, and the file is `<link rel="preload" as="image" fetchpriority="high">` so the LCP candidate starts downloading before React mounts |
+| Hero served as responsive WebP variants (`480/800/1045` px) via `<picture>` + JPEG fallback      | 523 KB PNG → **9 KB (480w) / 21 KB (800w) / 32 KB (1045w)**, preloaded via `imagesrcset` and `fetchpriority="high"` |
 | Route-level `React.lazy` + `Suspense` in `App.tsx`                                               | Admin, cart, checkout and product screens ship as 2–8 KB chunks; the initial bundle only carries the landing page                                          |
 | Global auth gate removed from `App.tsx`                                                          | The shell renders on the first paint; `<AdminRoute>` / `<AuthRoute>` still gate their own subtrees while `getUser` resolves                                |
 | Cloudinary `f_auto,q_auto,c_limit,w_*` via `src/lib/cloudinary.ts`                               | Product grids request AVIF/WebP at display size instead of full-resolution JPEGs                                                                           |
