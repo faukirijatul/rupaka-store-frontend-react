@@ -50,15 +50,22 @@ export function Hero() {
       {/* Right */}
       <div className="w-full sm:w-1/2 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent z-10"></div>
-        <img
-          src="/images/hero-wardrobe.jpg"
-          alt="Model wearing the new Rupaka season collection"
-          width={1045}
-          height={807}
-          fetchPriority="high"
-          decoding="async"
-          className="w-full h-full object-cover object-center transform hover:scale-105 transition duration-700"
-        />
+        <picture className="block w-full h-full">
+          <source
+            type="image/webp"
+            srcSet="/images/hero-wardrobe-480.webp 480w, /images/hero-wardrobe-800.webp 800w, /images/hero-wardrobe-1045.webp 1045w"
+            sizes="(max-width: 639px) 100vw, 50vw"
+          />
+          <img
+            src="/images/hero-wardrobe.jpg"
+            alt="Model wearing the new Rupaka season collection"
+            width={1045}
+            height={807}
+            fetchPriority="high"
+            decoding="async"
+            className="w-full h-full object-cover object-center transform hover:scale-105 transition duration-700"
+          />
+        </picture>
         <div className="absolute bottom-4 right-4 bg-white/60 hover:bg-white/70 backdrop-blur-sm px-4 py-2 rounded-full z-20 text-sm font-medium text-gray-800 cursor-pointer">
           New Season Collection
         </div>

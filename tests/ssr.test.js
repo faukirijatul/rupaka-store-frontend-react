@@ -51,7 +51,7 @@ test('product SSR returns escaped content, metadata and bootstrap data', async (
   assert.equal(doc.querySelector('meta[property="og:type"]').content, 'product');
   assert.equal(doc.querySelector('meta[property="og:image"]').content, product.image[0].url);
   assert.equal(doc.querySelector('meta[property="og:image:alt"]').content, product.name);
-  assert.equal(doc.querySelector('link[rel="preload"][href="/images/hero-wardrobe.jpg"]'), null);
+  assert.equal(doc.querySelector('link[rel="preload"][imagesrcset*="hero-wardrobe"]'), null);
   assert.equal(doc.querySelector('noscript'), null);
   assert.equal(JSON.parse(doc.getElementById('product-bootstrap').textContent).description, product.description);
   assert.equal(JSON.parse(doc.getElementById('page-structured-data').textContent)['@graph'][0].name, product.name);

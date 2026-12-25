@@ -5,7 +5,6 @@ import { toast } from 'react-toastify';
 import { Home } from './pages/user/Home';
 import { Layout } from './layouts/Layout';
 import { Loading } from './components/ui/Loading';
-import { Product } from './pages/user/Product';
 import { AdminRoute, AuthRoute } from './lib/routeProtector';
 import { useAppDispatch, useAppSelector } from './redux/hooks';
 import { getUser } from './redux/slices/userSlice';
@@ -26,6 +25,7 @@ const loadLocalCart = (): CartItem[] => {
 // Route-level code splitting keeps the initial bundle focused on the landing
 // page; every other screen loads its own chunk on demand.
 const NotFound = lazy(() => import('./pages/user/NotFound').then((mod) => ({ default: mod.NotFound })));
+const Product = lazy(() => import('./pages/user/Product').then((mod) => ({ default: mod.Product })));
 const Collection = lazy(() => import('./pages/user/Collection').then((mod) => ({ default: mod.Collection })));
 const Contact = lazy(() => import('./pages/user/Contact').then((mod) => ({ default: mod.Contact })));
 const About = lazy(() => import('./pages/user/About').then((mod) => ({ default: mod.About })));

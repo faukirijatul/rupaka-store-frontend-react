@@ -91,12 +91,21 @@ describe('userSlice', () => {
 
     const fulfilled = userReducer(pending, {
       type: getUser.fulfilled.type,
-      payload: authResponse(),
+      payload: { success: true, authenticated: true, user: userFixture },
     });
     expect(fulfilled.getUserLoading).toBe(false);
     expect(fulfilled.getUserInitialized).toBe(true);
     expect(fulfilled.isAuthenticated).toBe(true);
     expect(fulfilled.user).toEqual(userFixture);
+
+    const unauthenticated = userReducer(fulfilled, {
+      type: getUser.fulfilled.type,
+      payload: { success: true, authenticated: false, user: null },
+    });
+    expect(unauthenticated.getUserLoading).toBe(false);
+    expect(unauthenticated.getUserInitialized).toBe(true);
+    expect(unauthenticated.isAuthenticated).toBe(false);
+    expect(unauthenticated.user).toBeNull();
 
     const rejected = userReducer(fulfilled, {
       type: getUser.rejected.type,

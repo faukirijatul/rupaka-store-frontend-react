@@ -96,7 +96,8 @@ the product page.
 ### `Hero`
 
 - Split layout: marketing copy with the blue `<h1>` "Elevate Your Wardrobe" and the preloaded
-  `public/images/hero-wardrobe.jpg` (1045×807, `fetchpriority="high"`, explicit dimensions).
+  responsive WebP variants of `public/images/hero-wardrobe` (`480/800/1045` px inside `<picture>`,
+  JPEG fallback, `fetchpriority="high"`, explicit dimensions).
 - Primary button → `/collection`; secondary "Trending Now" → `/collection?sortBy=sold`.
 
 ### `LatestCollection`

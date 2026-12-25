@@ -40,7 +40,7 @@ const renderPage = (template, product, id) => {
   );
   html = replaceRequired(
     html,
-    /<link\s+rel="preload"\s+as="image"\s+href="\/images\/hero-wardrobe\.jpg"\s+fetchpriority="high"\s*\/>/,
+    /<link[\s\S]*?rel="preload"[\s\S]*?as="image"[\s\S]*?hero-wardrobe[\s\S]*?\/>/,
     ''
   );
   html = replaceRequired(html, /<noscript>[\s\S]*?<\/noscript>/, '');

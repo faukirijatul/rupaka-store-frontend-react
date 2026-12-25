@@ -32,7 +32,7 @@ Provider order matters:
 | 4     | `ToastContainer`      | Sits as a sibling of `App` so toasts survive route changes.                                |
 
 Product HTML is always anonymous and safe for public CDN caching. After hydration, the local cart
-is restored and `App` probes `/users/me` to restore the session. A returning user may briefly see the
+is restored and `App` probes `/auth/session` to restore the session without triggering a 401 console error. A returning user may briefly see the
 guest navbar until that request completes.
 
 ---
@@ -185,9 +185,9 @@ Cross-slice reactions:
 ### 1. Session restore
 
 ```text
-mount → dispatch(getUser()) → GET /api/v1/users/me
-  ├── 200 → user set, isAuthenticated = true
-  └── 401/403 → getUserError set, user = null
+mount → dispatch(getUser()) → GET /api/v1/auth/session
+  ├── 200 (authenticated: true) → user set, isAuthenticated = true
+  └── 200 (authenticated: false) → user = null, isAuthenticated = false
 ```
 
 ### 2. Guest adds to cart
@@ -334,10 +334,9 @@ User-visible states used consistently:
 - **No global auth gate.** `App` renders immediately after mount and dispatches `getUser()` in the
   background; `<AdminRoute>` and `<AuthRoute>` show `Loading` only for their own subtree. This removal
   is what lets first paint paint the shell instead of a spinner.
-- **The LCP image is preloaded.** `index.html` declares
-  `<link rel="preload" as="image" href="/images/hero-wardrobe.jpg" fetchpriority="high">` and `Hero`
-  repeats the same URL with explicit `width`/`height`, so the download starts before React mounts and
-  no layout shift is produced.
+- **The LCP image is preloaded.** `index.html` preloads responsive WebP variants
+  (`hero-wardrobe-480.webp`, `hero-wardrobe-800.webp`, `hero-wardrobe-1045.webp`) via `imagesrcset`
+  and `Hero` renders them inside `<picture>` with the JPEG fallback and explicit `width`/`height`.
 - **Product images are transformed at the edge.** `src/lib/cloudinary.ts` rewrites Cloudinary URLs to
   `f_auto,q_auto,c_limit,w_<size>`; grids request 500 px, the PDP hero 900 px and thumbnails 160 px.
 - **Off-screen media is deferred.** Cards use `loading="lazy"`, `decoding="async"` and

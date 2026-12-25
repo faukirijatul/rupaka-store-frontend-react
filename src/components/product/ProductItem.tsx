@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { FaEdit, FaTrash } from 'react-icons/fa';
 
 import { CURRENCY } from '@/lib/shopConstants';
-import { optimizeImage } from '@/lib/cloudinary';
+import { optimizeImage, buildImageSrcSet } from '@/lib/cloudinary';
 import { moveToTop } from '@/lib/moveToTop';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { deleteProduct } from '@/redux/slices/productSlice';
@@ -35,7 +35,9 @@ export function ProductItem({ productId, image, name, price, sold }: ProductItem
           <div className="overflow-hidden">
             {image ? (
               <img
-                src={optimizeImage(image, 500)}
+                src={optimizeImage(image, 400)}
+                srcSet={buildImageSrcSet(image, [200, 320, 400, 500])}
+                sizes="(max-width: 640px) 45vw, (max-width: 768px) 30vw, (max-width: 1024px) 22vw, 194px"
                 alt={name}
                 width={500}
                 height={500}
