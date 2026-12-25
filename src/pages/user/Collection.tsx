@@ -6,9 +6,9 @@ import { MdNavigateBefore, MdNavigateNext } from 'react-icons/md';
 import { Title } from '@/components/Title';
 import { ProductItem } from '@/components/ProductItem';
 import { ProductItemSkeleton } from '@/components/ProductItemSkeleton';
-import { useShopContext } from '@/context/ShopContext';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { getAllProducts } from '@/redux/slices/productSlice';
+import { setSearch as setReduxSearch } from '@/redux/slices/uiSlice';
 import type { Product } from '@/types';
 
 interface CollectionFilters {
@@ -24,7 +24,7 @@ interface CollectionFilters {
 export function Collection() {
   const dispatch = useAppDispatch();
   const { products, totalPages, getAllProductsLoading } = useAppSelector((state) => state.product);
-  const { search: contextSearch, setSearch: setContextSearch } = useShopContext();
+  const reduxSearch = useAppSelector((state) => state.ui.search);
   const navigate = useNavigate();
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
@@ -48,11 +48,11 @@ export function Collection() {
     if (searchFromUrl !== filters.search) {
       setFilters((prev) => ({ ...prev, search: searchFromUrl, page: 1 }));
     }
-    if (searchFromUrl !== contextSearch) {
-      setContextSearch(searchFromUrl);
+    if (searchFromUrl !== reduxSearch) {
+      dispatch(setReduxSearch(searchFromUrl));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [location.search, contextSearch, setContextSearch, searchParams, filters.search]);
+  }, [location.search, reduxSearch, dispatch, searchParams, filters.search]);
 
   // Fetch products when filters change
   useEffect(() => {

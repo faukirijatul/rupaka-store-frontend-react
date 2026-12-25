@@ -224,5 +224,9 @@ const cartSlice = createSlice({
   },
 });
 
-export const { restoreLocalCart, addToLocalCart, updateLocalCart, removeFromLocalCart, clearLocalCart } = cartSlice.actions;
+export const selectCartAmount = (state: { cart: CartState }): number =>
+  state.cart.items.reduce((total, item) => total + item.product.price * item.quantity, 0);
+
+export const { restoreLocalCart, addToLocalCart, updateLocalCart, removeFromLocalCart, clearLocalCart } =
+  cartSlice.actions;
 export default cartSlice.reducer;

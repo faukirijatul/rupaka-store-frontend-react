@@ -4,7 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { Title } from '@/components/Title';
 import { OrdersSkeleton } from '@/components/OrdersSkeleton';
-import { useShopContext } from '@/context/ShopContext';
+import { CURRENCY } from '@/lib/shopConstants';
 import { moveToTop } from '@/lib/moveToTop';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { getAllOrders, updateOrderStatus } from '@/redux/slices/orderSlice';
@@ -33,7 +33,7 @@ export function AllOrders() {
   const dispatch = useAppDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
   const { getOrdersLoading, orders, totalPages } = useAppSelector((state) => state.order);
-  const { currency } = useShopContext();
+  const currency = CURRENCY;
 
   // State untuk filter, sort, dan pagination
   const [filterStatus, setFilterStatus] = useState('');

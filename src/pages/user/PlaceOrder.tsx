@@ -5,10 +5,10 @@ import { useNavigate } from 'react-router-dom';
 
 import { Title } from '@/components/Title';
 import { CartTotal } from '@/components/CartTotal';
-import { useShopContext } from '@/context/ShopContext';
+import { DELIVERY_FEE } from '@/lib/shopConstants';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { createOrder, createOrderStripe } from '@/redux/slices/orderSlice';
-import { getCart } from '@/redux/slices/cartSlice';
+import { getCart, selectCartAmount } from '@/redux/slices/cartSlice';
 import { deliverySchema } from '@/schemas';
 import type { CreateOrderPayload, DeliveryData, PaymentMethod, CartItem } from '@/types';
 
@@ -17,11 +17,11 @@ export function PlaceOrder() {
   const dispatch = useAppDispatch();
 
   const { createOrderLoading } = useAppSelector((state) => state.order);
-  const { cartData, deliveryFee, getAmount } = useShopContext();
+  const cartData = useAppSelector((state) => state.cart.items);
+  const amount = useAppSelector(selectCartAmount);
+  const deliveryFee = DELIVERY_FEE;
   const [method, setMethod] = useState<PaymentMethod>('online');
   const [isGettingCart, setIsGettingCart] = useState(false);
-
-  const amount = getAmount() || 0;
 
   const {
     register,

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { Title } from '@/components/Title';
 import { OrdersSkeleton } from '@/components/OrdersSkeleton';
-import { useShopContext } from '@/context/ShopContext';
+import { CURRENCY } from '@/lib/shopConstants';
 import { moveToTop } from '@/lib/moveToTop';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { getUserOrders } from '@/redux/slices/orderSlice';
@@ -18,7 +18,7 @@ export function Orders() {
     dispatch(getUserOrders());
   }, [dispatch]);
 
-  const { currency } = useShopContext();
+  const currency = CURRENCY;
 
   const formatDate = (dateString: string) => {
     try {

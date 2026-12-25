@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaEdit, FaTrash } from 'react-icons/fa';
 
-import { useShopContext } from '@/context/ShopContext';
+import { CURRENCY } from '@/lib/shopConstants';
 import { optimizeImage } from '@/lib/cloudinary';
 import { moveToTop } from '@/lib/moveToTop';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
@@ -20,7 +20,6 @@ export interface ProductItemProps {
 export function ProductItem({ productId, image, name, price, sold }: ProductItemProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const { user } = useAppSelector((state) => state.user);
-  const { currency } = useShopContext();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { deleteProductLoading } = useAppSelector((state) => state.product);
@@ -54,7 +53,7 @@ export function ProductItem({ productId, image, name, price, sold }: ProductItem
             <p className="line-clamp-2 text-base leading-5 font-medium">{name}</p>
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium">
-                {currency} {price.toLocaleString('id')}
+                {CURRENCY} {price.toLocaleString('id')}
               </p>
               <p className="text-gray-500 text-xs">Sold: {sold}x</p>
             </div>

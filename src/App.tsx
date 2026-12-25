@@ -1,13 +1,27 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { Route, Routes } from 'react-router-dom';
+import { toast } from 'react-toastify';
 
 import { Home } from './pages/user/Home';
 import { Layout } from './pages/user/layout/Layout';
 import { Loading } from './components/Loading';
 import { Product } from './pages/user/Product';
 import { AdminRoute, AuthRoute } from './lib/routeProtector';
-import { useAppDispatch } from './redux/hooks';
+import { useAppDispatch, useAppSelector } from './redux/hooks';
 import { getUser } from './redux/slices/userSlice';
+import { bulkAddToCart, getCart } from './redux/slices/cartSlice';
+import type { BulkCartItemInput, CartItem } from './types';
+
+const loadLocalCart = (): CartItem[] => {
+  try {
+    const stored = localStorage.getItem('cartItems');
+    if (!stored) return [];
+    const parsed: unknown = JSON.parse(stored);
+    return Array.isArray(parsed) ? (parsed as CartItem[]) : [];
+  } catch {
+    return [];
+  }
+};
 
 // Route-level code splitting keeps the initial bundle focused on the landing
 // page; every other screen loads its own chunk on demand.
@@ -33,10 +47,43 @@ const AllOrders = lazy(() => import('./pages/admin/AllOrders').then((mod) => ({ 
 
 export function App() {
   const dispatch = useAppDispatch();
+  const { user } = useAppSelector((state) => state.user);
 
   useEffect(() => {
     dispatch(getUser());
   }, [dispatch]);
+
+  useEffect(() => {
+    const syncCartWithServer = async () => {
+      if (!user) return;
+
+      const localCart = loadLocalCart();
+
+      if (localCart.length > 0) {
+        const productsToSync: BulkCartItemInput[] = localCart.map((item) => ({
+          productId: item.product._id,
+          name: item.product.name,
+          size: item.size,
+          quantity: item.quantity,
+        }));
+
+        try {
+          const result = await dispatch(bulkAddToCart(productsToSync));
+          if (bulkAddToCart.fulfilled.match(result)) {
+            toast.success('Local cart synced with server');
+          } else {
+            toast.error('Failed to sync cart');
+          }
+        } catch {
+          toast.error('Failed to sync cart');
+        }
+      }
+
+      dispatch(getCart());
+    };
+
+    syncCartWithServer();
+  }, [user, dispatch]);
 
   return (
     <Suspense fallback={<Loading />}>

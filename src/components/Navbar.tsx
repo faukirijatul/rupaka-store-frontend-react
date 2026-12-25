@@ -4,8 +4,8 @@ import { IoCartOutline, IoSearchOutline } from 'react-icons/io5';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { CiUser } from 'react-icons/ci';
 
-import { useShopContext } from '@/context/ShopContext';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { setSearch, setShowSearch } from '@/redux/slices/uiSlice';
 import { logoutUser } from '@/redux/slices/userSlice';
 import { Logo } from './Logo';
 
@@ -26,9 +26,10 @@ const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { setSearch, showSearch, setShowSearch, cartData } = useShopContext();
   const dispatch = useAppDispatch();
   const { user, logoutLoading } = useAppSelector((state) => state.user);
+  const cartData = useAppSelector((state) => state.cart.items);
+  const showSearch = useAppSelector((state) => state.ui.showSearch);
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
@@ -57,8 +58,8 @@ export function Navbar() {
         <IoSearchOutline
           className="text-xl md:text-2xl cursor-pointer text-gray-600 hover:text-gray-900 transition duration-300"
           onClick={() => {
-            setShowSearch(!showSearch);
-            setSearch('');
+            dispatch(setShowSearch(!showSearch));
+            dispatch(setSearch(''));
           }}
         />
 

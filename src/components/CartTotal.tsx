@@ -1,8 +1,10 @@
-import { useShopContext } from '@/context/ShopContext';
+import { CURRENCY, DELIVERY_FEE } from '@/lib/shopConstants';
+import { useAppSelector } from '@/redux/hooks';
+import { selectCartAmount } from '@/redux/slices/cartSlice';
 import { Title } from './Title';
 
 export function CartTotal() {
-  const { currency, deliveryFee, getAmount } = useShopContext();
+  const amount = useAppSelector(selectCartAmount);
 
   return (
     <div className="w-full">
@@ -14,20 +16,20 @@ export function CartTotal() {
         <div className="flex justify-between">
           <p>Subtotal:</p>
           <p>
-            {currency} {getAmount().toLocaleString('id') || 0}
+            {CURRENCY} {amount.toLocaleString('id') || 0}
           </p>
         </div>
         <div className="flex justify-between">
           <p>Shipping Fee:</p>
           <p>
-            {currency} {deliveryFee.toLocaleString('id') || 0}
+            {CURRENCY} {DELIVERY_FEE.toLocaleString('id') || 0}
           </p>
         </div>
         <hr />
         <div className="flex justify-between font-semibold text-lg">
           <p>Total:</p>
           <p>
-            {currency} {((getAmount() || 0) + deliveryFee).toLocaleString('id')}
+            {CURRENCY} {((amount || 0) + DELIVERY_FEE).toLocaleString('id')}
           </p>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { toast } from 'react-toastify';
 
 import { RelatedProducts } from '@/components/RelatedProducts';
 import { ProductSkeleton } from '@/components/ProductSkeleton';
-import { useShopContext } from '@/context/ShopContext';
+import { CURRENCY } from '@/lib/shopConstants';
 import { optimizeImage } from '@/lib/cloudinary';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { getProduct } from '@/redux/slices/productSlice';
@@ -16,7 +16,7 @@ export function Product() {
   const dispatch = useAppDispatch();
   const { product, getProductLoading } = useAppSelector((state) => state.product);
   const { user } = useAppSelector((state) => state.user);
-  const { currency } = useShopContext();
+  const currency = CURRENCY;
   const [image, setImage] = useState(() => (product?._id === productId ? (product.image?.[0]?.url ?? '') : ''));
   const [size, setSize] = useState<ProductSize>({
     size: '',

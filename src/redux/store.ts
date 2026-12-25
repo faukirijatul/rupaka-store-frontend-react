@@ -3,6 +3,7 @@ import userSlice from './slices/userSlice';
 import productSlice, { getProduct } from './slices/productSlice';
 import cartReducer from './slices/cartSlice';
 import orderSlice from './slices/orderSlice';
+import uiSlice from './slices/uiSlice';
 import { sideEffectListener } from './middleware/sideEffectListener';
 import type { Product } from '@/types';
 
@@ -13,6 +14,7 @@ export const createStore = (product?: Product) => {
       product: productSlice,
       cart: cartReducer,
       order: orderSlice,
+      ui: uiSlice,
     },
     middleware: (getDefaultMiddleware) => getDefaultMiddleware().prepend(sideEffectListener.middleware),
     preloadedState: product ? { cart: { ...cartReducer(undefined, { type: '@@INIT' }), items: [] } } : undefined,

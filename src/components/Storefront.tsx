@@ -4,7 +4,6 @@ import { ToastContainer } from 'react-toastify';
 import type { ReactNode } from 'react';
 
 import { App } from '@/App';
-import { ShopContextProvider } from '@/context/ShopContextProvider';
 import { restoreLocalCart } from '@/redux/slices/cartSlice';
 import type { AppStore } from '@/redux/store';
 
@@ -38,8 +37,8 @@ export function Storefront({
 }
 
 export const StorefrontContent = () => (
-  <ShopContextProvider>
+  <>
     <App />
     <ToastContainer position="bottom-right" autoClose={5000} hideProgressBar theme="light" />
-  </ShopContextProvider>
+  </>
 );

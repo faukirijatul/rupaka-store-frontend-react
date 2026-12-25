@@ -5,32 +5,18 @@ import { Provider } from 'react-redux';
 import { describe, expect, it, vi } from 'vitest';
 
 import { LatestCollection } from '@/components/LatestCollection';
-import { ShopContext, type ShopContextValue } from '@/context/ShopContext';
 import store from '@/redux/store';
 
 vi.mock('axios');
 
 const mockedGet = vi.mocked(axios.get);
 
-const shopContextValue: ShopContextValue = {
-  currency: 'Rp',
-  deliveryFee: 20000,
-  search: '',
-  setSearch: vi.fn(),
-  showSearch: false,
-  setShowSearch: vi.fn(),
-  cartData: [],
-  getAmount: () => 0,
-};
-
 const renderLatestCollection = () =>
   render(
     <Provider store={store}>
-      <ShopContext.Provider value={shopContextValue}>
-        <MemoryRouter>
-          <LatestCollection />
-        </MemoryRouter>
-      </ShopContext.Provider>
+      <MemoryRouter>
+        <LatestCollection />
+      </MemoryRouter>
     </Provider>
   );
 

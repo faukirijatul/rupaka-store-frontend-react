@@ -5,15 +5,15 @@ import { toast } from 'react-toastify';
 import { Title } from '@/components/Title';
 import { CartTotal } from '@/components/CartTotal';
 import { CartSkeleton } from '@/components/CartSkeleton';
-import { useShopContext } from '@/context/ShopContext';
+import { CURRENCY } from '@/lib/shopConstants';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { removeFromCart, removeFromLocalCart, updateCartItem, updateLocalCart } from '@/redux/slices/cartSlice';
 
 export function Cart() {
-  const { cartData, currency } = useShopContext();
   const navigate = useNavigate();
   const { user } = useAppSelector((state) => state.user);
-  const { getCartLoading } = useAppSelector((state) => state.cart);
+  const { getCartLoading, items: cartData } = useAppSelector((state) => state.cart);
+  const currency = CURRENCY;
   const dispatch = useAppDispatch();
 
   const increaseQuantity = async (productId: string, size: string, currentQuantity: number) => {
