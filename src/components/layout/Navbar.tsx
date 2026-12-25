@@ -47,10 +47,12 @@ export function Navbar() {
 
       <ul className="hidden sm:flex gap-6 md:gap-8 text-gray-600">
         {navLinks.map((link) => (
-          <NavLink key={link.to} to={link.to} className={desktopLinkClass}>
-            {link.label}
-            <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-blue-600 transition-all duration-300 hover:w-full"></span>
-          </NavLink>
+          <li key={link.to}>
+            <NavLink to={link.to} className={desktopLinkClass}>
+              {link.label}
+              <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-blue-600 transition-all duration-300 hover:w-full"></span>
+            </NavLink>
+          </li>
         ))}
       </ul>
 
