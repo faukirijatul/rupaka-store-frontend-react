@@ -48,7 +48,14 @@
     <!-- Performance hints -->
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
     <link rel="dns-prefetch" href="https://res.cloudinary.com" />
-    <link rel="preload" as="image" href="/images/hero-wardrobe.jpg" fetchpriority="high" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      imagesrcset="/images/hero-wardrobe-480.webp 480w, /images/hero-wardrobe-800.webp 800w, /images/hero-wardrobe-1045.webp 1045w"
+      imagesizes="(max-width: 639px) 100vw, 50vw"
+      fetchpriority="high"
+    />
 
     <!-- Structured data: organization, website and store -->
     <script type="application/ld+json">
