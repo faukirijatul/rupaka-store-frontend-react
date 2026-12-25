@@ -28,6 +28,7 @@ export interface Product {
   name: string;
   description: string;
   price: number;
+  weight?: number;
   image: ProductImage[];
   category: string;
   subCategory: string;
@@ -77,6 +78,7 @@ export interface Order {
   totalAmount: number;
   status: OrderStatus;
   deliveryData: DeliveryData;
+  shipping?: OrderShipping;
   paymentMethod: PaymentMethod;
   payment: boolean;
   createdAt: string;
@@ -115,10 +117,50 @@ export interface SessionResponse {
   user: User | null;
 }
 
+export interface ShippingDestination {
+  id: number;
+  label: string;
+  province_name: string;
+  city_name: string;
+  district_name: string;
+  subdistrict_name: string;
+  zip_code: string;
+}
+
+export interface ShippingRate {
+  name: string;
+  code: string;
+  service: string;
+  description: string;
+  cost: number;
+  etd: string;
+}
+
+export interface ShippingSelectionInput {
+  destinationId: string;
+  destinationLabel?: string;
+  courier: string;
+  service: string;
+}
+
+export interface OrderShipping {
+  originId: string;
+  destinationId: string;
+  destinationLabel?: string;
+  courier: string;
+  service: string;
+  description?: string;
+  etd?: string;
+  weight: number;
+  cost: number;
+  trackingNumber?: string;
+}
+
 export interface ProductPayload {
   name: string;
   description: string;
   price: string | number;
+  weight?: string | number;
   category: string;
   subCategory: string;
   sizes: ProductSize[];
@@ -197,6 +239,7 @@ export interface CreateOrderPayload {
   deliveryFee: number;
   totalAmount: number;
   deliveryData: DeliveryData;
+  shipping?: ShippingSelectionInput;
   paymentMethod: PaymentMethod;
 }
 

@@ -45,6 +45,7 @@ export function CreateProduct() {
       name: '',
       description: '',
       price: 0,
+      weight: 250,
       category: '',
       subCategory: '',
     },
@@ -114,6 +115,7 @@ export function CreateProduct() {
       name: data.name,
       description: data.description,
       price: data.price,
+      weight: data.weight,
       category: data.category,
       subCategory: data.subCategory,
       sizes,
@@ -201,7 +203,7 @@ export function CreateProduct() {
         />
         {errors.description && <p className="w-full text-sm text-red-600">{errors.description.message}</p>}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           <input
             type="number"
             placeholder="Price"
@@ -209,6 +211,13 @@ export function CreateProduct() {
             className={`w-full border border-gray-300 p-2 ${errors.price ? 'border-red-500' : ''}`}
           />
           {errors.price && <p className="w-full text-sm text-red-600">{errors.price.message}</p>}
+          <input
+            type="number"
+            placeholder="Weight (grams)"
+            {...register('weight')}
+            className={`w-full border border-gray-300 p-2 ${errors.weight ? 'border-red-500' : ''}`}
+          />
+          {errors.weight && <p className="w-full text-sm text-red-600">{errors.weight.message}</p>}
           <select
             {...register('category')}
             className={`w-full border border-gray-300 p-2 ${errors.category ? 'border-red-500' : ''}`}

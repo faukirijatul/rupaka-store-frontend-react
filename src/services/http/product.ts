@@ -7,6 +7,7 @@ export const createProduct = (productData: ProductPayload) => {
   formData.append('name', productData.name);
   formData.append('description', productData.description);
   formData.append('price', String(productData.price));
+  formData.append('weight', String(productData.weight ?? 250));
   formData.append('category', productData.category);
   formData.append('subCategory', productData.subCategory);
   formData.append('sizes', JSON.stringify(productData.sizes));
