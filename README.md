@@ -112,7 +112,7 @@ Related: [Backend repository](https://github.com/faukirijatul/ecommerce-backend-
 main.tsx
  ├── Provider(store)                     Redux Toolkit store (user, product, cart, order)
  ├── BrowserRouter                       React Router history
- ├── ShopContextProvider                context: currency, deliveryFee, search, cartData
+ ├── App (guest-cart sync) + Redux uiSlice                context: currency, deliveryFee, search, cartData
  │    └── App
  │         ├── dispatches getUser() once on mount (session restore)
  │         └── Routes
@@ -180,8 +180,8 @@ ecommerce-frontend-react/
 │   │       ├── AdminSidebar.tsx    # Orders / Create / Products navigation
 │   │       └── DeleteConfirmation.tsx
 │   ├── context/
-│   │   ├── ShopContext.tsx         # Context + useShopContext hook
-│   │   └── ShopContextProvider.tsx# Provider, cart sync on login, getAmount()
+│   │   ├── Redux uiSlice + lib/shopConstants.ts.tsx         # Context + useRedux uiSlice + lib/shopConstants.ts hook
+│   │   └── App (guest-cart sync) + Redux uiSlice.tsx# Provider, cart sync on login, getAmount()
 │   ├── lib/
 │   │   ├── api.ts                  # Shared Axios instance (baseURL `/api/v1`, withCredentials)
 │   │   ├── apiError.ts             # getErrorMessage(error, fallback)
@@ -404,7 +404,7 @@ export const useAppSelector = useSelector.withTypes<RootState>();
 
 ### Shop context
 
-`ShopContext` (`src/context/ShopContext.tsx`) exposes:
+`Redux uiSlice + lib/shopConstants.ts` (`src/redux/slices/uiSlice.ts + lib/shopConstants.ts`) exposes:
 
 | Value                         | Type              | Source                                                       |
 | ----------------------------- | ----------------- | ------------------------------------------------------------ |
@@ -415,7 +415,7 @@ export const useAppSelector = useSelector.withTypes<RootState>();
 | `cartData`                    | `CartItem[]`      | `state.cart.items`                                           |
 | `getAmount()`                 | `() => number`    | `Σ price × quantity` over `cartData`                         |
 
-`useShopContext()` throws when used outside `ShopContextProvider`, which makes a missing provider
+`useAppSelector / CURRENCY / DELIVERY_FEE` throws when used outside `App (guest-cart sync) + Redux uiSlice`, which makes a missing provider
 loud during development.
 
 ### Session restore and cart sync
@@ -426,7 +426,7 @@ App mounts
         ├── 200 → user + isAuthenticated in the store
         └── 401/403 → user stays null (guest)
 
-ShopContextProvider (reacts to `user` changes)
+App (guest-cart sync) + Redux uiSlice (reacts to `user` changes)
   ├── if no user → stop
   ├── read localStorage["cartItems"]
   │     └── if non-empty → dispatch(bulkAddToCart(...)) → remove localStorage key
@@ -551,7 +551,7 @@ the build generates route-specific HTML metadata for the four static public page
 | -------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Static shell   | `index.html`                                             | Title, description, keywords, canonical, Open Graph, Twitter card, `Organization` / `WebSite` / `OnlineStore` JSON-LD, `<noscript>` fallback |
 | Product SSR    | `api/product.js`, `src/entry-server.tsx`                 | Fetches public product data and renders product content, metadata and JSON-LD before hydration                                               |
-| Route registry | `src/lib/seoContent.ts`, `src/components/SeoManager.tsx` | Shared static-page metadata plus dynamic metadata for filters, search and products                                                           |
+| Route registry | `src/lib/seoContent.ts`, `src/components/layout/SeoManager.tsx` | Shared static-page metadata plus dynamic metadata for filters, search and products                                                           |
 | DOM writer     | `src/lib/seo.ts`                                         | `applySeo()` upserts title, description, `robots`, canonical, OG/Twitter tags and an optional JSON-LD block                                  |
 
 Behaviour worth knowing:
@@ -706,7 +706,7 @@ Deployment checklist:
 - **Admin guard is UX-only.** It reads `state.user.role`, populated from `/users/me`; the API remains
   the authority.
 - **`CartTotal` uses provider constants.** Currency and delivery fee come from
-  `ShopContextProvider`, so changing them requires a code change.
+  `App (guest-cart sync) + Redux uiSlice`, so changing them requires a code change.
 - **No global Axios interceptor.** A `403` from an expired session surfaces as a toast rather than an
   automatic redirect to `/login`.
 - **ESLint config targets `**/*.{js,jsx}` only**, so `.ts`/`.tsx` files are effectively unlinted;
