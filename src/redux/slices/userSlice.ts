@@ -2,13 +2,13 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
 import { getErrorMessage } from '@/lib/apiError';
 import {
-  getUser as getUserRequest,
+  getSession as getSessionRequest,
   login,
   logout,
   register as registerRequest,
   updateUserProfile,
 } from '@/services/http/auth';
-import type { AuthResponse, LoginPayload, RegisterPayload, UpdateUserPayload, User } from '@/types';
+import type { AuthResponse, LoginPayload, RegisterPayload, SessionResponse, UpdateUserPayload, User } from '@/types';
 
 export interface UserState {
   user: User | null;
@@ -66,11 +66,11 @@ export const loginUser = createAsyncThunk<AuthResponse, LoginPayload, { rejectVa
   }
 );
 
-export const getUser = createAsyncThunk<AuthResponse, void, { rejectValue: string }>(
+export const getUser = createAsyncThunk<SessionResponse, void, { rejectValue: string }>(
   'users/getUser',
   async (_, { rejectWithValue }) => {
     try {
-      const response = await getUserRequest();
+      const response = await getSessionRequest();
       return response;
     } catch (error) {
       return rejectWithValue(getErrorMessage(error, 'Get user failed'));
@@ -142,7 +142,7 @@ const userSlice = createSlice({
         state.getUserLoading = false;
         state.getUserError = null;
         state.getUserInitialized = true;
-        state.isAuthenticated = true;
+        state.isAuthenticated = Boolean(action.payload.authenticated && action.payload.user);
         state.user = action.payload.user;
       })
       .addCase(getUser.rejected, (state, action) => {

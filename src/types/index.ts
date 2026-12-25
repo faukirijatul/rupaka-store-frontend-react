@@ -109,6 +109,12 @@ export interface AuthResponse {
   user: User;
 }
 
+export interface SessionResponse {
+  success: boolean;
+  authenticated: boolean;
+  user: User | null;
+}
+
 export interface ProductPayload {
   name: string;
   description: string;

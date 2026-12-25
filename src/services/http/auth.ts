@@ -1,11 +1,13 @@
 import api from '@/lib/api';
-import type { AuthResponse, LoginPayload, RegisterPayload, UpdateUserPayload } from '@/types';
+import type { AuthResponse, LoginPayload, RegisterPayload, SessionResponse, UpdateUserPayload } from '@/types';
 
 export const register = (userData: RegisterPayload) =>
   api.post<AuthResponse>('/auth/register', userData).then((res) => res.data);
 
 export const login = (userData: LoginPayload) =>
   api.post<AuthResponse>('/auth/login', userData).then((res) => res.data);
+
+export const getSession = () => api.get<SessionResponse>('/auth/session').then((res) => res.data);
 
 export const getUser = () => api.get<AuthResponse>('/users/me').then((res) => res.data);
 
