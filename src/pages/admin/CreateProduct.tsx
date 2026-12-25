@@ -6,7 +6,7 @@ import * as z from 'zod';
 import { FaTrash, FaImage } from 'react-icons/fa';
 import { useParams } from 'react-router-dom';
 
-import { Title } from '@/components/Title';
+import { Title } from '@/components/ui/Title';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { createProduct } from '@/redux/slices/productSlice';
 import { productSchema } from '@/schemas';

@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import { format } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
 
-import { Title } from '@/components/Title';
-import { OrdersSkeleton } from '@/components/OrdersSkeleton';
+import { Title } from '@/components/ui/Title';
+import { OrdersSkeleton } from '@/components/skeletons/OrdersSkeleton';
 import { CURRENCY } from '@/lib/shopConstants';
 import { moveToTop } from '@/lib/moveToTop';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';

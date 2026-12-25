@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import { moveToTop } from '@/lib/moveToTop';
-import { Logo } from './Logo';
+import { Logo } from '@/components/ui/Logo';
 
 export function Footer() {
   return (

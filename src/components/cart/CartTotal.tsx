@@ -1,7 +1,7 @@
 import { CURRENCY, DELIVERY_FEE } from '@/lib/shopConstants';
 import { useAppSelector } from '@/redux/hooks';
 import { selectCartAmount } from '@/redux/slices/cartSlice';
-import { Title } from './Title';
+import { Title } from '@/components/ui/Title';
 
 export function CartTotal() {
   const amount = useAppSelector(selectCartAmount);

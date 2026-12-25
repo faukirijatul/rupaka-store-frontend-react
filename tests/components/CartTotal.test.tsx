@@ -3,7 +3,7 @@ import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 import { describe, expect, it } from 'vitest';
 
-import { CartTotal } from '@/components/CartTotal';
+import { CartTotal } from '@/components/cart/CartTotal';
 import { CURRENCY, DELIVERY_FEE } from '@/lib/shopConstants';
 import cartReducer from '@/redux/slices/cartSlice';
 import type { CartItem } from '@/types';

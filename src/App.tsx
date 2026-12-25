@@ -4,7 +4,7 @@ import { toast } from 'react-toastify';
 
 import { Home } from './pages/user/Home';
 import { Layout } from './layouts/Layout';
-import { Loading } from './components/Loading';
+import { Loading } from './components/ui/Loading';
 import { Product } from './pages/user/Product';
 import { AdminRoute, AuthRoute } from './lib/routeProtector';
 import { useAppDispatch, useAppSelector } from './redux/hooks';
