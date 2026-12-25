@@ -175,8 +175,14 @@ export interface RemoveFromCartPayload {
   size: string;
 }
 
+export interface CreateOrderItemPayload {
+  product: string;
+  quantity: number;
+  size: string;
+}
+
 export interface CreateOrderPayload {
-  products: CartItem[];
+  products: CreateOrderItemPayload[];
   amount: number;
   deliveryFee: number;
   totalAmount: number;

@@ -61,7 +61,11 @@ export function PlaceOrder() {
     }
 
     const updatedData: CreateOrderPayload = {
-      products: freshCartItems,
+      products: freshCartItems.map((item) => ({
+        product: item.product._id,
+        quantity: item.quantity,
+        size: item.size,
+      })),
       amount: freshAmountValue,
       deliveryFee,
       totalAmount: freshAmountValue + deliveryFee,
