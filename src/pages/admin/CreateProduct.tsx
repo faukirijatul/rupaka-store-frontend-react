@@ -7,6 +7,7 @@ import { FaTrash, FaImage } from 'react-icons/fa';
 import { useParams } from 'react-router-dom';
 
 import { Title } from '@/components/ui/Title';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { createProduct } from '@/redux/slices/productSlice';
 import { productSchema } from '@/schemas';
@@ -38,6 +39,7 @@ export function CreateProduct() {
     register,
     handleSubmit,
     watch,
+    setValue,
     formState: { errors },
   } = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema) as any,
@@ -52,6 +54,7 @@ export function CreateProduct() {
   });
 
   const category = watch('category');
+  const subCategory = watch('subCategory');
 
   // Handle image upload
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
@@ -218,32 +221,47 @@ export function CreateProduct() {
             className={`w-full border border-gray-300 p-2 ${errors.weight ? 'border-red-500' : ''}`}
           />
           {errors.weight && <p className="w-full text-sm text-red-600">{errors.weight.message}</p>}
-          <select
-            {...register('category')}
-            className={`w-full border border-gray-300 p-2 ${errors.category ? 'border-red-500' : ''}`}
-          >
-            <option value="">Select Category</option>
-            {CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat}
-              </option>
-            ))}
-          </select>
-          {errors.category && <p className="w-full text-sm text-red-600">{errors.category.message}</p>}
-          <select
-            {...register('subCategory')}
-            className={`w-full border border-gray-300 p-2 ${errors.subCategory ? 'border-red-500' : ''}`}
-            disabled={!category}
-          >
-            <option value="">Select Sub Category</option>
-            {category &&
-              SUB_CATEGORIES[category]?.map((subCat) => (
-                <option key={subCat} value={subCat}>
-                  {subCat}
-                </option>
-              ))}
-          </select>
-          {errors.subCategory && <p className="w-full text-sm text-red-600">{errors.subCategory.message}</p>}
+          <div>
+            <Select
+              value={category || undefined}
+              onValueChange={(value) => {
+                setValue('category', value, { shouldValidate: true });
+                setValue('subCategory', '', { shouldValidate: true });
+              }}
+            >
+              <SelectTrigger className={errors.category ? 'border-red-500' : ''}>
+                <SelectValue placeholder="Select Category" />
+              </SelectTrigger>
+              <SelectContent>
+                {CATEGORIES.map((cat) => (
+                  <SelectItem key={cat} value={cat}>
+                    {cat}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            {errors.category && <p className="w-full text-sm text-red-600 mt-1">{errors.category.message}</p>}
+          </div>
+          <div>
+            <Select
+              value={subCategory || undefined}
+              onValueChange={(value) => setValue('subCategory', value, { shouldValidate: true })}
+              disabled={!category}
+            >
+              <SelectTrigger className={errors.subCategory ? 'border-red-500' : ''}>
+                <SelectValue placeholder="Select Sub Category" />
+              </SelectTrigger>
+              <SelectContent>
+                {category &&
+                  SUB_CATEGORIES[category]?.map((subCat) => (
+                    <SelectItem key={subCat} value={subCat}>
+                      {subCat}
+                    </SelectItem>
+                  ))}
+              </SelectContent>
+            </Select>
+            {errors.subCategory && <p className="w-full text-sm text-red-600 mt-1">{errors.subCategory.message}</p>}
+          </div>
         </div>
 
         <div className="space-y-2">

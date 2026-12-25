@@ -4,6 +4,11 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 import { Title } from '@/components/ui/Title';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { TrackingDialog } from '@/components/order/TrackingDialog';
 import { OrdersSkeleton } from '@/components/skeletons/OrdersSkeleton';
 import { CURRENCY } from '@/lib/shopConstants';
 import { getErrorMessage } from '@/lib/apiError';
@@ -31,6 +36,13 @@ const validStatuses: OrderStatus[] = [
   'Returned',
 ];
 
+const getStatusBadgeVariant = (status: OrderStatus) => {
+  if (status === 'Delivered') return 'success';
+  if (status === 'Shipped') return 'info';
+  if (status === 'Cancelled' || status === 'Returned') return 'destructive';
+  return 'warning';
+};
+
 export function AllOrders() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
@@ -47,8 +59,9 @@ export function AllOrders() {
 
   const [trackingInputs, setTrackingInputs] = useState<Record<string, string>>({});
   const [trackingByOrder, setTrackingByOrder] = useState<Record<string, OrderTrackingResponse>>({});
-  const [trackingLoadingId, setTrackingLoadingId] = useState<string | null>(null);
-  const [openTrackingId, setOpenTrackingId] = useState<string | null>(null);
+  const [trackingDialogOpen, setTrackingDialogOpen] = useState(false);
+  const [activeTrackingOrderId, setActiveTrackingOrderId] = useState<string | null>(null);
+  const [trackingLoading, setTrackingLoading] = useState(false);
 
   const fetchOrders = (params: OrderFilterParams) => {
     dispatch(
@@ -108,7 +121,11 @@ export function AllOrders() {
       updateOrderStatus({
         orderId,
         status: newStatus,
-        ...(inputTracking !== undefined ? { trackingNumber: inputTracking } : currentTracking ? { trackingNumber: currentTracking } : {}),
+        ...(inputTracking !== undefined
+          ? { trackingNumber: inputTracking }
+          : currentTracking
+            ? { trackingNumber: currentTracking }
+            : {}),
       })
     );
   };
@@ -128,34 +145,32 @@ export function AllOrders() {
   };
 
   const handleTrackOrder = async (orderId: string) => {
-    if (openTrackingId === orderId) {
-      setOpenTrackingId(null);
-      return;
-    }
+    setActiveTrackingOrderId(orderId);
+    setTrackingDialogOpen(true);
 
-    setOpenTrackingId(orderId);
     if (trackingByOrder[orderId]) return;
 
-    setTrackingLoadingId(orderId);
+    setTrackingLoading(true);
     try {
       const result = await getOrderTracking(orderId);
       setTrackingByOrder((prev) => ({ ...prev, [orderId]: result }));
     } catch (error) {
-      setOpenTrackingId(null);
+      setTrackingDialogOpen(false);
       toast.error(getErrorMessage(error, 'Failed to load tracking information'));
     } finally {
-      setTrackingLoadingId(null);
+      setTrackingLoading(false);
     }
   };
 
   const formatDate = (dateString: string) => {
     try {
       return format(new Date(dateString), 'dd MMM yyyy, HH:mm');
-    } catch (error) {
-      console.log(error);
+    } catch {
       return dateString;
     }
   };
+
+  const activeTrackingData = activeTrackingOrderId ? (trackingByOrder[activeTrackingOrderId] ?? null) : null;
 
   if (getOrdersLoading) {
     return (
@@ -178,57 +193,68 @@ export function AllOrders() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
             <label className="block text-sm font-medium mb-1">Status</label>
-            <select
-              value={filterStatus}
-              onChange={(e) => setFilterStatus(e.target.value)}
-              className="w-full p-2 border rounded"
+            <Select
+              value={filterStatus || 'all'}
+              onValueChange={(value) => setFilterStatus(value === 'all' ? '' : value)}
             >
-              <option value="">All Status</option>
-              {validStatuses.map((status) => (
-                <option key={status} value={status}>
-                  {status}
-                </option>
-              ))}
-            </select>
+              <SelectTrigger>
+                <SelectValue placeholder="All Status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Status</SelectItem>
+                {validStatuses.map((status) => (
+                  <SelectItem key={status} value={status}>
+                    {status}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">Payment Method</label>
-            <select
-              value={filterPaymentMethod}
-              onChange={(e) => setFilterPaymentMethod(e.target.value)}
-              className="w-full p-2 border rounded"
+            <Select
+              value={filterPaymentMethod || 'all'}
+              onValueChange={(value) => setFilterPaymentMethod(value === 'all' ? '' : value)}
             >
-              <option value="">All Methods</option>
-              <option value="cod">Cash on Delivery</option>
-              <option value="online">Online Payment</option>
-            </select>
+              <SelectTrigger>
+                <SelectValue placeholder="All Methods" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Methods</SelectItem>
+                <SelectItem value="cod">Cash on Delivery</SelectItem>
+                <SelectItem value="online">Online Payment</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">Sort By</label>
-            <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="w-full p-2 border rounded">
-              <option value="createdAt">Date Created</option>
-              <option value="totalAmount">Total Amount</option>
-              <option value="status">Status</option>
-            </select>
+            <Select value={sortBy} onValueChange={setSortBy}>
+              <SelectTrigger>
+                <SelectValue placeholder="Sort by" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="createdAt">Date Created</SelectItem>
+                <SelectItem value="totalAmount">Total Amount</SelectItem>
+                <SelectItem value="status">Status</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">Sort Order</label>
-            <select
-              value={sortOrder}
-              onChange={(e) => setSortOrder(e.target.value)}
-              className="w-full p-2 border rounded"
-            >
-              <option value="desc">Descending</option>
-              <option value="asc">Ascending</option>
-            </select>
+            <Select value={sortOrder} onValueChange={setSortOrder}>
+              <SelectTrigger>
+                <SelectValue placeholder="Sort order" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="desc">Descending</SelectItem>
+                <SelectItem value="asc">Ascending</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
         </div>
-        <button
-          onClick={handleFilterSort}
-          className="mt-4 bg-gray-700 text-white py-2 px-4 rounded hover:bg-gray-900 transition"
-        >
+        <Button onClick={handleFilterSort} className="mt-4">
           Apply Filters
-        </button>
+        </Button>
       </div>
 
       {orders && orders.length > 0 ? (
@@ -236,8 +262,6 @@ export function AllOrders() {
           {orders.map((order) => {
             const currentInput = trackingInputs[order._id] ?? order.shipping?.trackingNumber ?? '';
             const hasTracking = Boolean(order.shipping?.courier && order.shipping?.trackingNumber);
-            const trackingData = trackingByOrder[order._id];
-            const isTrackingOpen = openTrackingId === order._id;
 
             return (
               <div key={order._id} className="border rounded-lg shadow-sm overflow-hidden">
@@ -249,39 +273,31 @@ export function AllOrders() {
                   </div>
                   <div className="flex flex-col md:items-end gap-2">
                     <div className="flex items-center gap-2">
-                      <div
-                        className={`w-2 h-2 rounded-full ${
-                          order.status === 'Delivered'
-                            ? 'bg-green-500'
-                            : order.status === 'Shipped'
-                              ? 'bg-blue-500'
-                              : order.status === 'Cancelled'
-                                ? 'bg-red-500'
-                                : 'bg-yellow-500'
-                        }`}
-                      ></div>
-                      <select
+                      <Badge variant={getStatusBadgeVariant(order.status)}>{order.status}</Badge>
+                      <Select
                         value={order.status}
-                        onChange={(e) =>
-                          handleStatusUpdate(
-                            order._id,
-                            e.target.value as OrderStatus,
-                            order.shipping?.trackingNumber
-                          )
+                        onValueChange={(value) =>
+                          handleStatusUpdate(order._id, value as OrderStatus, order.shipping?.trackingNumber)
                         }
-                        className="p-1 border rounded text-sm"
                       >
-                        {validStatuses.map((status) => (
-                          <option key={status} value={status}>
-                            {status}
-                          </option>
-                        ))}
-                      </select>
+                        <SelectTrigger className="h-8 w-36 text-xs">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {validStatuses.map((status) => (
+                            <SelectItem key={status} value={status}>
+                              {status}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </div>
-                    <p className="text-sm">
-                      {order.paymentMethod === 'cod' ? 'Cash on Delivery' : 'Online Payment'}
-                      {order.payment ? ' (Paid)' : ' (Pending)'}
-                    </p>
+                    <div className="flex items-center gap-2 text-xs text-gray-600">
+                      <span>{order.paymentMethod === 'cod' ? 'Cash on Delivery' : 'Online Payment'}</span>
+                      <Badge variant={order.payment ? 'success' : 'secondary'}>
+                        {order.payment ? 'Paid' : 'Pending'}
+                      </Badge>
+                    </div>
                   </div>
                 </div>
 
@@ -309,7 +325,7 @@ export function AllOrders() {
 
                       {order.shipping && (
                         <div className="flex flex-wrap items-center gap-2">
-                          <input
+                          <Input
                             type="text"
                             placeholder="Tracking number (AWB)"
                             value={currentInput}
@@ -319,27 +335,26 @@ export function AllOrders() {
                                 [order._id]: e.target.value,
                               }))
                             }
-                            className="border border-gray-300 rounded px-2.5 py-1.5 text-xs w-52"
+                            className="h-8 w-52 text-xs"
                           />
-                          <button
+                          <Button
                             type="button"
+                            size="sm"
+                            className="shrink-0"
                             onClick={() => handleSaveTracking(order._id, order.status)}
-                            className="bg-gray-700 text-white px-3 py-1.5 text-xs rounded hover:bg-gray-900 transition"
                           >
                             Save AWB
-                          </button>
-                          <button
+                          </Button>
+                          <Button
                             type="button"
+                            variant="outline"
+                            size="sm"
+                            className="shrink-0"
                             onClick={() => handleTrackOrder(order._id)}
-                            disabled={!hasTracking || trackingLoadingId === order._id}
-                            className="border border-gray-400 px-3 py-1.5 text-xs rounded hover:bg-gray-50 transition disabled:opacity-50"
+                            disabled={!hasTracking}
                           >
-                            {trackingLoadingId === order._id
-                              ? 'Loading...'
-                              : isTrackingOpen
-                                ? 'Hide Tracking'
-                                : 'Track Order'}
-                          </button>
+                            Track Order
+                          </Button>
                         </div>
                       )}
                     </div>
@@ -356,35 +371,6 @@ export function AllOrders() {
                       </p>
                     </div>
                   </div>
-
-                  {isTrackingOpen && trackingData && (
-                    <div className="mb-4 p-3 bg-gray-50 border rounded text-xs space-y-2">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="font-semibold text-gray-800">
-                          {trackingData.courier.toUpperCase()} — {trackingData.trackingNumber}
-                        </p>
-                        {trackingData.tracking?.summary?.status && (
-                          <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-medium">
-                            {trackingData.tracking.summary.status}
-                          </span>
-                        )}
-                      </div>
-                      {trackingData.tracking?.manifest && trackingData.tracking.manifest.length > 0 ? (
-                        <ul className="space-y-1.5 border-t pt-2">
-                          {trackingData.tracking.manifest.map((entry, idx) => (
-                            <li key={idx} className="flex flex-col sm:flex-row sm:justify-between gap-0.5">
-                              <span className="text-gray-800">{entry.manifest_description}</span>
-                              <span className="text-gray-500 whitespace-nowrap">
-                                {[entry.city_name, entry.manifest_date, entry.manifest_time].filter(Boolean).join(' · ')}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="text-gray-500 border-t pt-2">No tracking history available yet.</p>
-                      )}
-                    </div>
-                  )}
 
                   <div className="border-t pt-4">
                     {order.products.map((item, index) => (
@@ -410,15 +396,16 @@ export function AllOrders() {
                           </div>
                         </div>
                         <div className="md:w-1/4 flex justify-end gap-2">
-                          <button
-                            className="border border-gray-400 p-2 text-sm rounded hover:bg-gray-50 transition"
+                          <Button
+                            variant="outline"
+                            size="sm"
                             onClick={() => {
                               navigate(`/product/${item.product._id}`);
                               moveToTop();
                             }}
                           >
                             Details
-                          </button>
+                          </Button>
                         </div>
                       </div>
                     ))}
@@ -437,25 +424,24 @@ export function AllOrders() {
 
       {orders && orders.length > 0 && (
         <div className="mt-8 flex justify-center gap-4">
-          <button
-            onClick={() => handlePageChange(page - 1)}
-            disabled={page === 1}
-            className="px-4 py-2 border rounded disabled:opacity-50 hover:bg-gray-100"
-          >
+          <Button variant="outline" onClick={() => handlePageChange(page - 1)} disabled={page === 1}>
             Previous
-          </button>
-          <span className="self-center">
+          </Button>
+          <span className="self-center text-sm">
             Page {page} of {totalPages}
           </span>
-          <button
-            onClick={() => handlePageChange(page + 1)}
-            disabled={page === totalPages}
-            className="px-4 py-2 border rounded disabled:opacity-50 hover:bg-gray-100"
-          >
+          <Button variant="outline" onClick={() => handlePageChange(page + 1)} disabled={page === totalPages}>
             Next
-          </button>
+          </Button>
         </div>
       )}
+
+      <TrackingDialog
+        open={trackingDialogOpen}
+        onOpenChange={setTrackingDialogOpen}
+        loading={trackingLoading}
+        data={activeTrackingData}
+      />
     </div>
   );
 }
