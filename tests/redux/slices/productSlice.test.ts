@@ -68,7 +68,11 @@ describe('productSlice', () => {
 
     const fulfilled = productReducer(pending, {
       type: getAllProducts.fulfilled.type,
-      payload: { success: true, products: [productFixture], total: 1, page: 1, pages: 1, limit: 40, count: 1 } as const,
+      payload: {
+        success: true,
+        products: [productFixture],
+        pagination: { currentPage: 1, totalPages: 1, totalProducts: 1, limit: 40 },
+      } as const,
     });
     expect(fulfilled.getAllProductsLoading).toBe(false);
     expect(fulfilled.getAllProductsError).toBe(null);

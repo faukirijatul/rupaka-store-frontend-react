@@ -129,14 +129,18 @@ export interface ProductQuery {
   limit?: number;
 }
 
+export interface ProductsPagination {
+  currentPage: number;
+  totalPages: number;
+  totalProducts: number;
+  limit: number;
+}
+
 export interface ProductsResponse {
   success: boolean;
+  message?: string;
   products: Product[];
-  total: number;
-  page: number;
-  pages: number;
-  limit: number;
-  count: number;
+  pagination: ProductsPagination;
 }
 
 export interface ProductResponse {

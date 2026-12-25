@@ -120,7 +120,7 @@ export const productSlice = createSlice({
         state.getAllProductsLoading = false;
         state.getAllProductsError = null;
         state.products = Array.isArray(action.payload?.products) ? action.payload.products : [];
-        state.totalPages = action.payload?.pages ?? 0;
+        state.totalPages = action.payload?.pagination?.totalPages ?? 0;
       })
       .addCase(getAllProducts.rejected, (state, action) => {
         state.getAllProductsLoading = false;
