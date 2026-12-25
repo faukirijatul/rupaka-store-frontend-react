@@ -233,17 +233,21 @@ PlaceOrder → dispatch(createOrder({ products, amount, deliveryFee, totalAmount
         └── cartSlice.items = []
 ```
 
-### 6. Stripe checkout and verification
+### 6. Midtrans Snap redirect checkout and status sync
 
 ```text
-PlaceOrder → dispatch(createOrderStripe(...))
-  └── fulfilled → window.location.replace(payload.url)
+PlaceOrder → destination autocomplete (RajaOngkir V2) → courier rates → select rate
+  └── form + destination + selected rate auto-saved to sessionStorage (`rupaka_checkout_draft`)
+  └── guest clicking Place Order → redirected to `/login?redirect=/place-order`
+  └── authenticated submit → POST /api/v1/orders (`paymentMethod: "online"`)
+        └── fulfilled → window.location.replace(payload.url) (Midtrans Snap page, no popup)
 
-Stripe → ${ORIGIN}/success?orderId=...&session_id=...
+Midtrans → ${CLIENT_URL}/success?orderId=...
 
-Success page mounts → dispatch(verifyPayment({ orderId, session_id }))
-  ├── fulfilled → verifyPaymentSuccess = true, verifyPaymentError = null, cart cleared
-  └── rejected  → verifyPaymentError = payload, cart untouched
+Success page mounts → GET /api/v1/orders/:orderId/payment-status
+  ├── paid    → cart cleared, confirmation shown
+  ├── pending → waiting message + Refresh Status button (VA / QRIS / e-wallet)
+  └── failed  → error / expired state + Back to Cart
 ```
 
 ### 7. Admin order management
