@@ -1,13 +1,8 @@
 import type { Order } from '@/types';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { createOrder, getAllOrders, getOrderById, getUserOrders, updateOrderStatus, verifyPayment } from '@/redux/slices/orderSlice';
 import orderReducer from '@/redux/slices/orderSlice';
 import type { OrderState } from '@/redux/slices/orderSlice';
-import { toast } from 'react-toastify';
-
-vi.mock('react-toastify', () => ({
-  toast: { success: vi.fn(), error: vi.fn() },
-}));
 
 const orderFixture: Order = {
   _id: 'o1',

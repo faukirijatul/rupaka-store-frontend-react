@@ -1,13 +1,8 @@
 import type { Product } from '@/types';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { createProduct, deleteProduct, getAllProducts, getProduct } from '@/redux/slices/productSlice';
 import productReducer from '@/redux/slices/productSlice';
 import type { ProductState } from '@/redux/slices/productSlice';
-import { toast } from 'react-toastify';
-
-vi.mock('react-toastify', () => ({
-  toast: { success: vi.fn(), error: vi.fn() },
-}));
 
 const productFixture: Product = {
   _id: 'p1',

@@ -1,5 +1,4 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { toast } from 'react-toastify';
 
 import { getErrorMessage } from '@/lib/apiError';
 import {
@@ -52,7 +51,6 @@ const initialState: OrderState = {
   updateOrderLoading: false,
 };
 
-// create order
 export const createOrder = createAsyncThunk<OrderResponse, CreateOrderPayload, { rejectValue: string }>(
   'order/createOrder',
   async (data, { rejectWithValue }) => {
@@ -77,7 +75,6 @@ export const createOrderStripe = createAsyncThunk<StripeOrderResponse, CreateOrd
   }
 );
 
-// get user orders
 export const getUserOrders = createAsyncThunk<OrdersResponse, void, { rejectValue: string }>(
   'order/getUserOrders',
   async (_, { rejectWithValue }) => {
@@ -126,17 +123,18 @@ export const getOrderById = createAsyncThunk<OrderResponse, string, { rejectValu
   }
 );
 
-export const updateOrderStatus = createAsyncThunk<OrderResponse, { orderId: string; status: OrderStatus }, { rejectValue: string }>(
-  'order/updateOrderStatus',
-  async ({ orderId, status }, { rejectWithValue }) => {
-    try {
-      const response = await updateOrderStatusService(orderId, status);
-      return response;
-    } catch (error) {
-      return rejectWithValue(getErrorMessage(error, 'Update order status failed'));
-    }
+export const updateOrderStatus = createAsyncThunk<
+  OrderResponse,
+  { orderId: string; status: OrderStatus },
+  { rejectValue: string }
+>('order/updateOrderStatus', async ({ orderId, status }, { rejectWithValue }) => {
+  try {
+    const response = await updateOrderStatusService(orderId, status);
+    return response;
+  } catch (error) {
+    return rejectWithValue(getErrorMessage(error, 'Update order status failed'));
   }
-);
+});
 
 const orderSlice = createSlice({
   name: 'order',
@@ -150,22 +148,18 @@ const orderSlice = createSlice({
       .addCase(createOrder.fulfilled, (state, action) => {
         state.createOrderLoading = false;
         state.orders.push(action.payload.order);
-        toast.success('Order placed');
       })
-      .addCase(createOrder.rejected, (state, action) => {
+      .addCase(createOrder.rejected, (state) => {
         state.createOrderLoading = false;
-        toast.error(action.payload ?? 'Create order failed');
       })
       .addCase(createOrderStripe.pending, (state) => {
         state.createOrderLoading = true;
       })
-      .addCase(createOrderStripe.fulfilled, (state, action) => {
+      .addCase(createOrderStripe.fulfilled, (state) => {
         state.createOrderLoading = false;
-        window.location.replace(action.payload.url);
       })
-      .addCase(createOrderStripe.rejected, (state, action) => {
+      .addCase(createOrderStripe.rejected, (state) => {
         state.createOrderLoading = false;
-        toast.error(action.payload ?? 'Create order failed');
       })
       .addCase(getUserOrders.pending, (state) => {
         state.getUserOrdersLoading = true;
@@ -174,9 +168,8 @@ const orderSlice = createSlice({
         state.getUserOrdersLoading = false;
         state.userOrders = Array.isArray(action.payload?.orders) ? action.payload.orders : [];
       })
-      .addCase(getUserOrders.rejected, (state, action) => {
+      .addCase(getUserOrders.rejected, (state) => {
         state.getUserOrdersLoading = false;
-        toast.error(action.payload ?? 'Get user orders failed');
       })
       .addCase(verifyPayment.pending, (state) => {
         state.verifyPaymentLoading = true;
@@ -185,12 +178,10 @@ const orderSlice = createSlice({
         state.verifyPaymentLoading = false;
         state.order = action.payload.order;
         state.verifyPaymentSuccess = true;
-        toast.success('Payment verified');
       })
       .addCase(verifyPayment.rejected, (state, action) => {
         state.verifyPaymentLoading = false;
         state.verifyPaymentError = action.payload ?? 'Verify payment failed';
-        toast.error(state.verifyPaymentError);
       })
       .addCase(getAllOrders.pending, (state) => {
         state.getOrdersLoading = true;
@@ -200,9 +191,8 @@ const orderSlice = createSlice({
         state.orders = Array.isArray(action.payload?.orders) ? action.payload.orders : [];
         state.totalPages = action.payload?.pages || 1;
       })
-      .addCase(getAllOrders.rejected, (state, action) => {
+      .addCase(getAllOrders.rejected, (state) => {
         state.getOrdersLoading = false;
-        toast.error(action.payload ?? 'Get orders failed');
       })
       .addCase(getOrderById.pending, (state) => {
         state.getOrderLoading = true;
@@ -211,9 +201,8 @@ const orderSlice = createSlice({
         state.getOrderLoading = false;
         state.order = action.payload.order;
       })
-      .addCase(getOrderById.rejected, (state, action) => {
+      .addCase(getOrderById.rejected, (state) => {
         state.getOrderLoading = false;
-        toast.error(action.payload ?? 'Get order failed');
       })
       .addCase(updateOrderStatus.pending, (state) => {
         state.updateOrderLoading = true;
@@ -221,21 +210,17 @@ const orderSlice = createSlice({
       .addCase(updateOrderStatus.fulfilled, (state, action) => {
         state.updateOrderLoading = false;
         state.order = action.payload.order;
-        // Update orders array if exists
         const index = state.orders.findIndex((o) => o._id === action.payload.order._id);
         if (index !== -1) {
           state.orders[index] = action.payload.order;
         }
-        // Update userOrders array if exists
         const userIndex = state.userOrders.findIndex((o) => o._id === action.payload.order._id);
         if (userIndex !== -1) {
           state.userOrders[userIndex] = action.payload.order;
         }
-        toast.success('Order status updated');
       })
-      .addCase(updateOrderStatus.rejected, (state, action) => {
+      .addCase(updateOrderStatus.rejected, (state) => {
         state.updateOrderLoading = false;
-        toast.error(action.payload ?? 'Update order status failed');
       });
   },
 });

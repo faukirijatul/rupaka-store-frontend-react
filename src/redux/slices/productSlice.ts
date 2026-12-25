@@ -1,5 +1,4 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { toast } from 'react-toastify';
 
 import { getErrorMessage } from '@/lib/apiError';
 import {
@@ -78,7 +77,6 @@ export const getProduct = createAsyncThunk<ProductResponse, string, { rejectValu
   }
 );
 
-// delete
 export const deleteProduct = createAsyncThunk<ProductResponse, string, { rejectValue: string }>(
   'products/deleteProduct',
   async (productId, { rejectWithValue }) => {
@@ -105,12 +103,10 @@ export const productSlice = createSlice({
         state.createProductLoading = false;
         state.createProductError = null;
         state.products.push(action.payload.product);
-        toast.success('Product created successfully');
       })
       .addCase(createProduct.rejected, (state, action) => {
         state.createProductLoading = false;
         state.createProductError = action.payload ?? 'Product creation failed';
-        toast.error(state.createProductError);
       })
       .addCase(getAllProducts.pending, (state) => {
         state.getAllProductsLoading = true;
@@ -125,7 +121,6 @@ export const productSlice = createSlice({
       .addCase(getAllProducts.rejected, (state, action) => {
         state.getAllProductsLoading = false;
         state.getAllProductsError = action.payload ?? 'Product retrieval failed';
-        toast.error(state.getAllProductsError);
       })
       .addCase(getProduct.pending, (state) => {
         state.getProductLoading = true;
@@ -139,7 +134,6 @@ export const productSlice = createSlice({
       .addCase(getProduct.rejected, (state, action) => {
         state.getProductLoading = false;
         state.getProductError = action.payload ?? 'Product retrieval failed';
-        toast.error(state.getProductError);
       })
       .addCase(deleteProduct.pending, (state) => {
         state.deleteProductLoading = true;
@@ -149,12 +143,10 @@ export const productSlice = createSlice({
         state.deleteProductLoading = false;
         state.deleteProductError = null;
         state.products = state.products.filter((product) => product._id !== action.payload.product._id);
-        toast.success('Product deleted successfully');
       })
       .addCase(deleteProduct.rejected, (state, action) => {
         state.deleteProductLoading = false;
         state.deleteProductError = action.payload ?? 'Product deletion failed';
-        toast.error(state.deleteProductError);
       });
   },
 });

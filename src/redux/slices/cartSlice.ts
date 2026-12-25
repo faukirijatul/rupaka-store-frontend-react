@@ -1,5 +1,4 @@
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import { toast } from 'react-toastify';
 
 import { getErrorMessage } from '@/lib/apiError';
 import {

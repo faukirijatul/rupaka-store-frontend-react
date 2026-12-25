@@ -1,10 +1,6 @@
 import type { AuthResponse, User } from '@/types';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import userReducer, { getUser, loginUser, logoutUser, registerUser, type UserState, updateUser } from '@/redux/slices/userSlice';
-
-vi.mock('react-toastify', () => ({
-  toast: { success: vi.fn(), error: vi.fn() },
-}));
 
 const userFixture: User = {
   _id: 'u1',

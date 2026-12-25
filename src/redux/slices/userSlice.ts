@@ -1,5 +1,4 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { toast } from 'react-toastify';
 
 import { getErrorMessage } from '@/lib/apiError';
 import {
@@ -116,12 +115,10 @@ const authSlice = createSlice({
       .addCase(registerUser.fulfilled, (state) => {
         state.registerLoading = false;
         state.registerError = null;
-        toast.success('User registered successfully');
       })
       .addCase(registerUser.rejected, (state, action) => {
         state.registerLoading = false;
         state.registerError = action.payload ?? 'Register failed';
-        toast.error(state.registerError);
       })
       .addCase(loginUser.pending, (state) => {
         state.loginLoading = true;
@@ -132,12 +129,10 @@ const authSlice = createSlice({
         state.loginError = null;
         state.isAuthenticated = true;
         state.user = action.payload.user;
-        toast.success('Login successful');
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loginLoading = false;
         state.loginError = action.payload ?? 'Login failed';
-        toast.error(state.loginError);
       })
       .addCase(getUser.pending, (state) => {
         state.getUserLoading = true;
@@ -164,12 +159,10 @@ const authSlice = createSlice({
         state.logoutError = null;
         state.isAuthenticated = false;
         state.user = null;
-        toast.success('User logged out successfully');
       })
       .addCase(logoutUser.rejected, (state, action) => {
         state.logoutLoading = false;
         state.logoutError = action.payload ?? 'Logout failed';
-        toast.error(state.logoutError);
       })
       .addCase(updateUser.pending, (state) => {
         state.updateUserLoading = true;
@@ -179,12 +172,10 @@ const authSlice = createSlice({
         state.updateUserLoading = false;
         state.updateUserError = null;
         state.user = action.payload.user;
-        toast.success('Profile updated successfully');
       })
       .addCase(updateUser.rejected, (state, action) => {
         state.updateUserLoading = false;
         state.updateUserError = action.payload ?? 'Update user failed';
-        toast.error(state.updateUserError);
       });
   },
 });
