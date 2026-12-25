@@ -160,24 +160,23 @@ the product page.
 
 ### `PlaceOrder` - `/place-order`
 
-| Aspect  | Detail                                                                                                         |
-| ------- | -------------------------------------------------------------------------------------------------------------- |
-| State   | `createOrderLoading` from `state.order`; `cartData`, `deliveryFee`, `getAmount` from context                   |
-| Form    | Full name, email, street, city, state, zip code (optional), country, phone - native `required` except zip code |
-| Totals  | `amount = getAmount()`, `totalAmount = amount + deliveryFee`                                                   |
-| Payment | Selection cards, default `"online"`                                                                            |
-| COD     | `dispatch(createOrder(data))` → on `fulfilled` `navigate("/orders")`                                           |
-| Online  | `dispatch(createOrderStripe(data))`; the slice redirects to the Stripe URL                                     |
-| Submit  | Disabled while `createOrderLoading`; label switches to "Placing Order..."                                      |
+| Aspect  | Detail                                                                                                                               |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| State   | `createOrderLoading` from `state.order`; `cartData`, `amount` from Redux; `sessionStorage` draft (`rupaka_checkout_draft`)           |
+| Form    | Labeled inputs: full name, email, destination autocomplete (RajaOngkir V2), street, city, province/state, zip code, country, phone     |
+| Totals  | `amount = selectCartAmount`, `deliveryFee = selectedRate.cost`, `totalAmount = amount + deliveryFee`                                 |
+| Payment | Selection cards, default `"online"` (unauthenticated submit saves draft and redirects to `/login?redirect=/place-order`)             |
+| COD     | `dispatch(createOrder(data))` → on `fulfilled` clears draft & `navigate("/orders")`                                                  |
+| Online  | `dispatch(createOrderStripe(data))`; backend returns Midtrans Snap `redirect_url` for full-page redirect                             |
+| Submit  | Disabled while `createOrderLoading`, loading cart/rates, or before a courier rate is selected                                        |
 
 ### `Success` - `/success`
 
-| Aspect       | Detail                                                                                                                     |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| Input        | `orderId` and `session_id` from `useSearchParams()`                                                                        |
-| Effect       | `dispatch(verifyPayment({ orderId, session_id }))` on mount                                                                |
-| States       | Verifying (double spinner), verified (animated check + order id + "View Orders"), failed (animated cross + "Back to Cart") |
-| State source | `verifyPaymentLoading`, `verifyPaymentSuccess`, `verifyPaymentError`                                                       |
+| Aspect | Detail                                                                                                                   |
+| ------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Input  | `orderId` (or Midtrans `order_id`) from `useSearchParams()`                                                              |
+| Effect | Calls `checkPaymentStatus(orderId)` (`GET /api/v1/orders/:orderId/payment-status`) on mount                              |
+| States | Loading, Paid (clears cart + confirmation), Pending (VA/QRIS/e-wallet with Refresh Status button), Failed / Expired      |
 
 ### `Orders` - `/orders`
 

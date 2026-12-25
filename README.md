@@ -2,7 +2,8 @@
 
 Customer-facing and admin frontend for **Rupaka**, an online clothing store. The application covers
 product discovery, a server-backed cart with guest fallback, profile management, checkout with Cash
-on Delivery or Stripe, customer order history, and a full admin console for products and orders.
+on Delivery or Midtrans Snap redirect, RajaOngkir V2 shipping & tracking, customer order history,
+and a full admin console for products and orders.
 
 |                |                                                                                 |
 | -------------- | ------------------------------------------------------------------------------- |
@@ -56,8 +57,11 @@ Related: [Backend repository](https://github.com/faukirijatul/ecommerce-backend-
 - **Form validation** - all 7 forms use **react-hook-form** + **zodResolver** with centralized Zod schemas
   in `src/schemas/`. Validation errors appear under each input with `border-red-500`.
 
-- **Checkout** - delivery form with react-hook-form + zod validation, order summary, COD and Stripe flows,
-  and a `/success` page that verifies the Stripe payment and shows a verified/failed state.
+- **Checkout & shipping** - delivery form with labeled inputs, `sessionStorage` draft persistence,
+  RajaOngkir V2 destination autocomplete & courier selection, COD and Midtrans Snap redirect flows,
+  and a `/success` page showing Paid / Pending / Failed states.
+- **Order tracking** - admins can save AWB tracking numbers in `/admin/orders`, and both admins and
+  customers can track shipment manifest history via RajaOngkir V2.
 - **Order history** - customer timeline of orders with status colours, shipping details, totals and
   per-item links back to the product page.
 - **Admin console** - protected `/admin` layout with sidebar navigation, order table with status

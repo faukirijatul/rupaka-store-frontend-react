@@ -125,11 +125,11 @@ export const getOrderById = createAsyncThunk<OrderResponse, string, { rejectValu
 
 export const updateOrderStatus = createAsyncThunk<
   OrderResponse,
-  { orderId: string; status: OrderStatus },
+  { orderId: string; status: OrderStatus; trackingNumber?: string },
   { rejectValue: string }
->('order/updateOrderStatus', async ({ orderId, status }, { rejectWithValue }) => {
+>('order/updateOrderStatus', async ({ orderId, status, trackingNumber }, { rejectWithValue }) => {
   try {
-    const response = await updateOrderStatusService(orderId, status);
+    const response = await updateOrderStatusService(orderId, status, trackingNumber);
     return response;
   } catch (error) {
     return rejectWithValue(getErrorMessage(error, 'Update order status failed'));
