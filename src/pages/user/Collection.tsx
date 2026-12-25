@@ -4,6 +4,7 @@ import { FaChevronDown } from 'react-icons/fa';
 import { MdNavigateBefore, MdNavigateNext } from 'react-icons/md';
 
 import { Title } from '@/components/ui/Title';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { ProductItem } from '@/components/product/ProductItem';
 import { ProductItemSkeleton } from '@/components/skeletons/ProductItemSkeleton';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
@@ -214,22 +215,21 @@ export function Collection() {
         <div className="flex justify-between text-base sm:text-2xl mb-4">
           <Title text1="ALL" text2="COLLECTIONS" />
           {/* Sorter */}
-          <select
-            className="border-2 border-gray-300 text-sm px-2"
-            aria-label="Sort products"
-            value={`${filters.sortBy}-${filters.sortOrder}`}
-            onChange={(e) => handleSort(e.target.value)}
-          >
-            <option value="createdAt-desc">Default</option>
-            <option value="name-asc">Name: A to Z</option>
-            <option value="name-desc">Name: Z to A</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="sold-asc">Sold: Low to High</option>
-            <option value="sold-desc">Sold: High to Low</option>
-            <option value="createdAt-desc">Latest</option>
-            <option value="createdAt-asc">Oldest</option>
-          </select>
+          <Select value={`${filters.sortBy}-${filters.sortOrder}`} onValueChange={handleSort}>
+            <SelectTrigger aria-label="Sort products" className="w-48">
+              <SelectValue placeholder="Sort by" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="createdAt-desc">Latest (Default)</SelectItem>
+              <SelectItem value="createdAt-asc">Oldest</SelectItem>
+              <SelectItem value="name-asc">Name: A to Z</SelectItem>
+              <SelectItem value="name-desc">Name: Z to A</SelectItem>
+              <SelectItem value="price-asc">Price: Low to High</SelectItem>
+              <SelectItem value="price-desc">Price: High to Low</SelectItem>
+              <SelectItem value="sold-asc">Sold: Low to High</SelectItem>
+              <SelectItem value="sold-desc">Sold: High to Low</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
         {/* Products */}{' '}
         {getAllProductsLoading ? (
