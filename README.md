@@ -67,10 +67,10 @@ Related: [Backend repository](https://github.com/faukirijatul/ecommerce-backend-
 - **Admin console** - protected `/admin` layout with sidebar navigation, order table with status
   filters/sorting/pagination and inline status updates, plus product creation with drag-and-drop
   image ordering and per-size quantities.
-- **UX polish** - Tailwind-based responsive layout, React Toastify notifications, skeleton loaders
-  for every async surface (collection, product, cart, orders), explicit empty states when the API
-  returns no products (no `undefined.map` crashes), and simple black/white/grey toast styling with
-  a solid border.
+- **UX polish** - Tailwind-based responsive layout, **Radix UI** accessible primitives (`Dialog`,
+  `AlertDialog`, `Sheet`, `DropdownMenu`, `Select`, `Label`, `Badge`, `Button`, `Input`),
+  React Toastify notifications, skeleton loaders for every async surface, and explicit empty states
+  when the API returns no products.
 - **SEO** - static head tags (Open Graph, Twitter card, structured data), per-route metadata via
   `SeoManager`, `robots.txt`, a sitemap, a web manifest and a branded 1200×630 social image.
 - **Load-time budget** - preloaded LCP image, route-level code splitting, Cloudinary delivery
@@ -93,8 +93,11 @@ Related: [Backend repository](https://github.com/faukirijatul/ecommerce-backend-
 | `react-icons`          | ^5.5.0  | Icon set used across the UI                            |
 | `date-fns`             | ^4.1.0  | Order date formatting (`dd MMM yyyy, HH:mm`)           |
 | `react-hook-form`      | ^7.94.0 | Form state management for all forms                    |
-| `zod`                  | ^4.6.7  | Schema validation for all forms                       |
+| `zod`                  | ^4.6.7  | Schema validation for all forms                        |
 | `@hookform/resolvers`  | ^7.0.26 | Connects Zod schemas to react-hook-form                |
+| `@radix-ui/react-*`    | latest  | Accessible UI primitives (`Dialog`, `AlertDialog`, `Sheet`, `DropdownMenu`, `Select`, `Label`, `Popover`, `Slot`) |
+| `lucide-react`         | latest  | Clean icons used inside Radix UI primitives            |
+| `class-variance-authority` / `clsx` / `tailwind-merge` | latest | Variant and class merging utilities (`src/lib/utils.ts`) |
 
 ### Development dependencies
 
