@@ -2,9 +2,9 @@ import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { Title } from './Title';
-import { ProductItem } from './ProductItem';
-import { ProductItemSkeleton } from './ProductItemSkeleton';
+import { Title } from '@/components/ui/Title';
+import { ProductItem } from '@/components/product/ProductItem';
+import { ProductItemSkeleton } from '@/components/skeletons/ProductItemSkeleton';
 import { moveToTop } from '@/lib/moveToTop';
 import type { Product, ProductsResponse } from '@/types';
 

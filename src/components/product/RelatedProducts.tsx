@@ -1,8 +1,8 @@
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 
-import { Title } from './Title';
-import { ProductItem } from './ProductItem';
+import { Title } from '@/components/ui/Title';
+import { ProductItem } from '@/components/product/ProductItem';
 import type { Product, ProductsResponse } from '@/types';
 
 export interface RelatedProductsProps {

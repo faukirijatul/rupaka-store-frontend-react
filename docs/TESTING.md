@@ -205,10 +205,10 @@ of the full provider (which would dispatch network thunks):
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { ShopContext, type ShopContextValue } from '../context/ShopContext';
+import { Redux uiSlice + lib/shopConstants.ts, type Redux uiSlice + lib/shopConstants.tsValue } from '../context/Redux uiSlice + lib/shopConstants.ts';
 import CartTotal from './CartTotal';
 
-const buildContextValue = (overrides: Partial<ShopContextValue> = {}): ShopContextValue => ({
+const buildContextValue = (overrides: Partial<Redux uiSlice + lib/shopConstants.tsValue> = {}): Redux uiSlice + lib/shopConstants.tsValue => ({
   currency: 'Rp',
   deliveryFee: 20000,
   search: '',
@@ -220,11 +220,11 @@ const buildContextValue = (overrides: Partial<ShopContextValue> = {}): ShopConte
   ...overrides,
 });
 
-const renderCartTotal = (overrides: Partial<ShopContextValue> = {}) =>
+const renderCartTotal = (overrides: Partial<Redux uiSlice + lib/shopConstants.tsValue> = {}) =>
   render(
-    <ShopContext.Provider value={buildContextValue(overrides)}>
+    <Redux Provider value={buildContextValue(overrides)}>
       <CartTotal />
-    </ShopContext.Provider>
+    </Redux Provider>
   );
 
 describe('CartTotal', () => {
@@ -316,7 +316,7 @@ overrides the fields relevant to the scenario - the rest stays production-accura
 | ----------------------------- | ---------------------------------------------------------------------------------- |
 | Isolate Axios in a slice test | `vi.mock("axios")` and stub the created instance's `get`/`post`/`put`/`delete`     |
 | Avoid toast side effects      | `vi.mock("react-toastify", ...)`                                                   |
-| Provide context               | Render `ShopContext.Provider` with a hand-built value                              |
+| Provide context               | Render `Redux Provider` with a hand-built value                              |
 | Provide Redux                 | `configureStore` + `preloadedState` (never import the real store)                  |
 | Provide routing               | `MemoryRouter` + `Routes` with every path a redirect could target                  |
 | Stub navigation side effects  | `vi.spyOn(window.location, "replace")` for the Stripe redirect; restore afterwards |
@@ -359,7 +359,7 @@ untested page components will fail every run.
 - No tests for `Product`, `Collection`, `Cart`, `PlaceOrder`, `Success`, `Orders`, `AllOrders` or
   `CreateProduct`.
 - No reducer tests for `productSlice` or `orderSlice`.
-- No tests for `ShopContextProvider` cart-merge logic or `SearchBar` URL synchronisation.
+- No tests for `App (guest-cart sync) + Redux uiSlice` cart-merge logic or `SearchBar` URL synchronisation.
 - No integration test that renders `App` against a mocked API layer.
 - Coverage thresholds are not configured, so `npm run test:coverage` reports numbers without failing
   the build.

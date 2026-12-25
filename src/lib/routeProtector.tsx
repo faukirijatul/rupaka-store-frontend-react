@@ -1,7 +1,7 @@
 import { Navigate } from 'react-router-dom';
 import type { ReactNode } from 'react';
 
-import { Loading } from '@/components/Loading';
+import { Loading } from '@/components/ui/Loading';
 import { useAppSelector } from '@/redux/hooks';
 
 interface RouteProps {

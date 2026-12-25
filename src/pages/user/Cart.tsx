@@ -2,9 +2,9 @@ import { useNavigate } from 'react-router-dom';
 import { AiOutlineDelete } from 'react-icons/ai';
 import { toast } from 'react-toastify';
 
-import { Title } from '@/components/Title';
-import { CartTotal } from '@/components/CartTotal';
-import { CartSkeleton } from '@/components/CartSkeleton';
+import { Title } from '@/components/ui/Title';
+import { CartTotal } from '@/components/cart/CartTotal';
+import { CartSkeleton } from '@/components/skeletons/CartSkeleton';
 import { CURRENCY } from '@/lib/shopConstants';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { removeFromCart, removeFromLocalCart, updateCartItem, updateLocalCart } from '@/redux/slices/cartSlice';

@@ -102,8 +102,8 @@ export const updateUser = createAsyncThunk<AuthResponse, UpdateUserPayload, { re
   }
 );
 
-const authSlice = createSlice({
-  name: 'auth',
+const userSlice = createSlice({
+  name: 'user',
   initialState,
   reducers: {},
   extraReducers: (builder) => {
@@ -180,4 +180,4 @@ const authSlice = createSlice({
   },
 });
 
-export default authSlice.reducer;
+export default userSlice.reducer;

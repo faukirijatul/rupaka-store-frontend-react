@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'react-toastify';
 
-import { Title } from '@/components/Title';
+import { Title } from '@/components/ui/Title';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { getUser, updateUser } from '@/redux/slices/userSlice';
 import { updateUserSchema } from '@/schemas';

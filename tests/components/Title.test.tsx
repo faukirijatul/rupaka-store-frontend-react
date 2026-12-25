@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { Title } from '@/components/Title';
+import { Title } from '@/components/ui/Title';
 
 describe('Title', () => {
   it('renders both text parts', () => {

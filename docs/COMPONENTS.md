@@ -15,7 +15,7 @@ which slice/context it uses, and which API calls it triggers.
 
 ## Layout and navigation
 
-### `pages/user/layout/Layout.tsx`
+### `layouts/Layout.tsx`
 
 Customer shell rendered for every route under `/`.
 
@@ -31,7 +31,7 @@ Customer shell rendered for every route under `/`.
 - Uses `<Outlet />` from React Router 7 to render the matched child route.
 - Applies responsive horizontal padding once, so pages do not repeat it.
 
-### `pages/admin/layout/AdminLayout.tsx`
+### `layouts/AdminLayout.tsx`
 
 Admin shell rendered inside `AdminRoute`.
 
@@ -39,17 +39,17 @@ Admin shell rendered inside `AdminRoute`.
   and the `Outlet` area with responsive margins.
 - Background `bg-gray-50` to visually separate the console from the storefront.
 
-### `components/Navbar.tsx`
+### `components/layout/Navbar.tsx`
 
 | Aspect     | Detail                                                                                                                                                                                                                              |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Brand      | `/` link renders `<Logo />` (mark + wordmark) at `h-9 w-9` / `text-2xl`, scaling to `h-10 w-10` / `text-3xl` from `md`                                                                                                              |
-| Data       | `user`, `logoutLoading` from `state.user`; `cartData`, `setSearch`, `setShowSearch`, `showSearch` from `useShopContext()`                                                                                                           |
+| Data       | `user`, `logoutLoading` from `state.user`; `cartData`, `setSearch`, `setShowSearch`, `showSearch` from `useAppSelector / CURRENCY / DELIVERY_FEE`                                                                                                           |
 | Behaviour  | Active-link styling via `NavLink`; search icon toggles the `SearchBar` and clears the query; cart badge shows `Σ quantity`; user menu offers Profile + (Admin Panel ‖ Orders) + Logout; mobile hamburger opens a full-screen drawer |
 | Navigation | Login link carries `?redirect=<current path>` so `Login` can return the user to where they were                                                                                                                                     |
 | Logout     | `dispatch(logoutUser())`                                                                                                                                                                                                            |
 
-### `components/SearchBar.tsx`
+### `components/layout/SearchBar.tsx`
 
 | Aspect     | Detail                                                                                                                                                         |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -57,7 +57,7 @@ Admin shell rendered inside `AdminRoute`.
 | Behaviour  | Hidden when `showSearch` is false. Keeps a local input value, syncs from the URL when it changes, submits on Enter or the search icon, clears on the ✕ button. |
 | Navigation | From any other page → `/collection?search=<encoded>`. On `/collection` → replaces the `search` param in place.                                                 |
 
-### `components/Footer.tsx`
+### `components/layout/Footer.tsx`
 
 Static footer with three columns and a copyright bar:
 
@@ -79,7 +79,7 @@ Every internal link calls `moveToTop()` before navigating, and the bar renders
 | `Logo`               | `className`, `markClassName`, `textClassName` (all optional)     | Brand lockup: the blue gradient "R" mark (same artwork as `public/favicon.svg`) + the "Rupaka" wordmark. The SVG mark is `aria-hidden`, so the visible wordmark is the accessible name. Gradient ids come from `useId()`, keeping them unique when the logo appears twice on a page                                                                                                                                                                                                                                                                                                                        | Navbar, Footer, AdminNavbar                                                             |
 | `Title`              | `text1: string`, `text2: string`                                 | Two-tone inline `<h2>` heading with a divider rule; `text1` in grey, `text2` bold grey-800                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | Collection, Cart, Orders, Profile, PlaceOrder, CreateProduct, AllOrders, About, Contact |
 | `SeoManager`         | - (reads `useLocation()` and `state.product.product`)            | Renders nothing; writes title, description, `robots`, canonical, Open Graph and JSON-LD through `applySeo()` on every route change                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | `Layout`, `AdminLayout`                                                                 |
-| `CartTotal`          | - (reads `useShopContext()`)                                     | "CART TOTALS" panel: subtotal, shipping fee, total, formatted with `toLocaleString("id")`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Cart, PlaceOrder                                                                        |
+| `CartTotal`          | - (reads `useAppSelector / CURRENCY / DELIVERY_FEE`)                                     | "CART TOTALS" panel: subtotal, shipping fee, total, formatted with `toLocaleString("id")`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Cart, PlaceOrder                                                                        |
 | `ProductItem`        | `productId`, `image`, `name`, `price`, `sold`                    | Product card: Cloudinary-optimised lazy image (500×500 transform, `aspect-square`), name (2-line clamp), price, sold counter. Missing images fall back to an "Image coming soon" tile. When `user.role === "admin"` it adds **Edit** (→ `/admin/create/:id`) and **Delete** (opens `DeleteConfirmation`). Uses a wrapper `div` with `aspect-square` to ensure thumbnails stay square regardless of image load state. The selected (active) thumbnail gets a solid `border-2 border-gray-700`. The thumbnail grid adapts per page: 5 columns on `LatestCollection`/`BestSeller`, 4 columns on `Collection`. | Collection, LatestCollection, BestSeller, RelatedProducts                               |
 | `DeleteConfirmation` | `productId`, `productName`, `onConfirm`, `onCancel`, `isLoading` | Fixed overlay modal: "Confirm Deletion", product name, cancel and destructive confirm buttons (`Deleting...` while loading)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | `ProductItem`                                                                           |
 | `moveToTop()` (lib)  | -                                                                | `window.scrollTo({ top: 0, behavior: "smooth" })`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Navbar links, ProductItem navigation, Orders/AllOrders detail links, Footer             |
@@ -267,8 +267,8 @@ shift.
 | Module                            | Export                          | Responsibility                                                                                                                                      |
 | --------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `lib/routeProtector.tsx`          | `AdminRoute`, `AuthRoute`       | Client-side route gating based on `state.user` (see [ARCHITECTURE.md](ARCHITECTURE.md#routing))                                                     |
-| `context/ShopContext.tsx`         | `ShopContext`, `useShopContext` | Typed context object; throws when consumed outside the provider                                                                                     |
-| `context/ShopContextProvider.tsx` | `ShopContextProvider`           | Supplies `currency`, `deliveryFee`, `search`, `showSearch`, `cartData`, `getAmount`; merges the guest cart after login and hydrates the server cart |
+| `redux/slices/uiSlice.ts + lib/shopConstants.ts`         | `Redux uiSlice + lib/shopConstants.ts`, `useRedux uiSlice + lib/shopConstants.ts` | Typed context object; throws when consumed outside the provider                                                                                     |
+| `context/App (guest-cart sync) + Redux uiSlice.tsx` | `App (guest-cart sync) + Redux uiSlice`           | Supplies `currency`, `deliveryFee`, `search`, `showSearch`, `cartData`, `getAmount`; merges the guest cart after login and hydrates the server cart |
 
 ---
 
@@ -278,10 +278,10 @@ shift.
 | ------------------------------------------ | --------------------------------------------------------------------------------------------- |
 | Add a storefront route                     | `src/App.tsx`                                                                                 |
 | Add an admin route                         | `src/App.tsx` (inside the `/admin` `AdminRoute` branch)                                       |
-| Change the delivery fee or currency        | `src/context/ShopContextProvider.tsx`                                                         |
+| Change the delivery fee or currency        | `src/context/App (guest-cart sync) + Redux uiSlice.tsx`                                                         |
 | Change page size / sort options            | `src/pages/user/Collection.tsx`, `src/pages/admin/AllOrders.tsx`                              |
 | Add a product field to the admin form      | `src/pages/admin/CreateProduct.tsx`, `src/types/index.ts`, `src/redux/slices/productSlice.ts` |
 | Add an API call                            | `src/redux/slices/*.ts`                                                                       |
 | Adjust order status colours                | `src/pages/user/Orders.tsx`, `src/pages/admin/AllOrders.tsx`                                  |
-| Change the brand logo mark (header/footer) | `src/components/Logo.tsx` (keep the artwork in sync with `public/favicon.svg`)                |
+| Change the brand logo mark (header/footer) | `src/components/ui/Logo.tsx` (keep the artwork in sync with `public/favicon.svg`)                |
 | Change toast behaviour                     | `src/main.tsx` (`ToastContainer` props)                                                       |

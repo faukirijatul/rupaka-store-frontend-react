@@ -7,7 +7,7 @@ import { optimizeImage } from '@/lib/cloudinary';
 import { moveToTop } from '@/lib/moveToTop';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { deleteProduct } from '@/redux/slices/productSlice';
-import { DeleteConfirmation } from './admin/DeleteConfirmation';
+import { DeleteConfirmation } from '@/components/admin/DeleteConfirmation';
 
 export interface ProductItemProps {
   productId: string;

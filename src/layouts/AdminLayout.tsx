@@ -2,7 +2,7 @@ import { Outlet } from 'react-router-dom';
 
 import { AdminNavbar } from '@/components/admin/AdminNavbar';
 import { AdminSidebar } from '@/components/admin/AdminSidebar';
-import { SeoManager } from '@/components/SeoManager';
+import { SeoManager } from '@/components/layout/SeoManager';
 
 export function AdminLayout() {
   return (

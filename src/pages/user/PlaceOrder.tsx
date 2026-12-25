@@ -3,8 +3,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate } from 'react-router-dom';
 
-import { Title } from '@/components/Title';
-import { CartTotal } from '@/components/CartTotal';
+import { Title } from '@/components/ui/Title';
+import { CartTotal } from '@/components/cart/CartTotal';
 import { DELIVERY_FEE } from '@/lib/shopConstants';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { createOrder, createOrderStripe } from '@/redux/slices/orderSlice';

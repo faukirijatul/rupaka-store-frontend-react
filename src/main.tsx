@@ -2,7 +2,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 
 import './index.css';
-import { Storefront, StorefrontContent } from './components/Storefront';
+import { Storefront, StorefrontContent } from './components/layout/Storefront';
 import store, { createStore } from './redux/store';
 import type { Product } from './types';
 

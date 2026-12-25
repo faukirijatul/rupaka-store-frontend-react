@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
-import { RelatedProducts } from '@/components/RelatedProducts';
-import { ProductSkeleton } from '@/components/ProductSkeleton';
+import { RelatedProducts } from '@/components/product/RelatedProducts';
+import { ProductSkeleton } from '@/components/skeletons/ProductSkeleton';
 import { CURRENCY } from '@/lib/shopConstants';
 import { optimizeImage } from '@/lib/cloudinary';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';

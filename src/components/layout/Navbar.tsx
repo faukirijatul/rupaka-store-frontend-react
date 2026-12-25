@@ -7,7 +7,7 @@ import { CiUser } from 'react-icons/ci';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { setSearch, setShowSearch } from '@/redux/slices/uiSlice';
 import { logoutUser } from '@/redux/slices/userSlice';
-import { Logo } from './Logo';
+import { Logo } from '@/components/ui/Logo';
 
 const navLinks = [
   { to: '/', label: 'Home' },

@@ -3,8 +3,8 @@ import { Route, Routes } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 import { Home } from './pages/user/Home';
-import { Layout } from './pages/user/layout/Layout';
-import { Loading } from './components/Loading';
+import { Layout } from './layouts/Layout';
+import { Loading } from './components/ui/Loading';
 import { Product } from './pages/user/Product';
 import { AdminRoute, AuthRoute } from './lib/routeProtector';
 import { useAppDispatch, useAppSelector } from './redux/hooks';
@@ -38,9 +38,7 @@ const PlaceOrder = lazy(() => import('./pages/user/PlaceOrder').then((mod) => ({
 const Orders = lazy(() => import('./pages/user/Orders').then((mod) => ({ default: mod.Orders })));
 const Success = lazy(() => import('./pages/user/Success').then((mod) => ({ default: mod.Success })));
 const Profile = lazy(() => import('./pages/user/Profile').then((mod) => ({ default: mod.Profile })));
-const AdminLayout = lazy(() =>
-  import('./pages/admin/layout/AdminLayout').then((mod) => ({ default: mod.AdminLayout }))
-);
+const AdminLayout = lazy(() => import('./layouts/AdminLayout').then((mod) => ({ default: mod.AdminLayout })));
 const CreateProduct = lazy(() => import('./pages/admin/CreateProduct').then((mod) => ({ default: mod.CreateProduct })));
 const AllProducts = lazy(() => import('./pages/admin/AllProducts').then((mod) => ({ default: mod.AllProducts })));
 const AllOrders = lazy(() => import('./pages/admin/AllOrders').then((mod) => ({ default: mod.AllOrders })));

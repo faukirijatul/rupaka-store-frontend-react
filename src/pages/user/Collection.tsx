@@ -3,9 +3,9 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { FaChevronDown } from 'react-icons/fa';
 import { MdNavigateBefore, MdNavigateNext } from 'react-icons/md';
 
-import { Title } from '@/components/Title';
-import { ProductItem } from '@/components/ProductItem';
-import { ProductItemSkeleton } from '@/components/ProductItemSkeleton';
+import { Title } from '@/components/ui/Title';
+import { ProductItem } from '@/components/product/ProductItem';
+import { ProductItemSkeleton } from '@/components/skeletons/ProductItemSkeleton';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { getAllProducts } from '@/redux/slices/productSlice';
 import { setSearch as setReduxSearch } from '@/redux/slices/uiSlice';

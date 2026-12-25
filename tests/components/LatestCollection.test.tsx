@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { describe, expect, it, vi } from 'vitest';
 
-import { LatestCollection } from '@/components/LatestCollection';
+import { LatestCollection } from '@/components/product/LatestCollection';
 import store from '@/redux/store';
 
 vi.mock('axios');

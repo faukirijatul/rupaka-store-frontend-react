@@ -28,7 +28,7 @@ Provider order matters:
 | ----- | --------------------- | ------------------------------------------------------------------------------------------ |
 | 1     | Redux `Provider`      | The context provider below reads the store (`useAppSelector`), so it must be inside Redux. |
 | 2     | `BrowserRouter`       | Pages and the context provider use router hooks (`useNavigate`, `useLocation`).            |
-| 3     | `ShopContextProvider` | Depends on both Redux (`user`, `cart`) and the router, and wraps every page subtree.       |
+| 3     | `App (guest-cart sync) + Redux uiSlice` | Depends on both Redux (`user`, `cart`) and the router, and wraps every page subtree.       |
 | 4     | `ToastContainer`      | Sits as a sibling of `App` so toasts survive route changes.                                |
 
 Product HTML is always anonymous and safe for public CDN caching. After hydration, the local cart
@@ -112,7 +112,7 @@ Notes:
 | Catalog, single product, admin CRUD     | `product` slice                 | Shared request status + list cache                             |
 | Cart items                              | `cart` slice (+ `localStorage`) | Needs offline behaviour for guests                             |
 | Orders, checkout, admin order table     | `order` slice                   | Multiple list variants (`orders`, `userOrders`)                |
-| Currency, delivery fee, search UI state | `ShopContext`                   | Constants + ephemeral UI flags; avoids slice churn for toggles |
+| Currency, delivery fee, search UI state | `Redux uiSlice + lib/shopConstants.ts`                   | Constants + ephemeral UI flags; avoids slice churn for toggles |
 | Derived cart total                      | `getAmount()` in the provider   | Pure derivation from `cart.items`                              |
 
 ### Async pattern
@@ -209,7 +209,7 @@ Login page → dispatch(loginUser(formData)).unwrap()
   ├── admin → navigate(redirect ?? "/admin/orders")
   └── user  → navigate(redirect ?? "/")
 
-ShopContextProvider re-runs because `user` changed:
+App (guest-cart sync) + Redux uiSlice re-runs because `user` changed:
   ├── localStorage["cartItems"] non-empty → dispatch(bulkAddToCart(...))
   │     ├── fulfilled → toast.success("Local cart synced with server") + localStorage removed
   │     └── rejected  → toast.error("Failed to sync cart")
@@ -302,7 +302,7 @@ const parsed: unknown = JSON.parse(stored);
 return Array.isArray(parsed) ? (parsed as CartItem[]) : [];
 ```
 
-Both the slice initial state and `ShopContextProvider` use this helper, so a corrupt key results in
+Both the slice initial state and `App (guest-cart sync) + Redux uiSlice` use this helper, so a corrupt key results in
 an empty cart instead of a crash.
 
 ---
